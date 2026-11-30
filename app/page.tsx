@@ -40,7 +40,7 @@ const TASKS = [
   { icon: "design", title: "庭デザイン", desc: "専門家への依頼方法と費用", href: "/service/garden-design/" },
   { icon: "wateien", title: "和庭園", desc: "坪庭から本格庭園まで", href: "/service/japanese-garden/" },
   { icon: "kanri", title: "年間管理", desc: "月別メンテナンスカレンダー", href: "/service/maintenance/" },
-  { icon: "ikegaki", title: "生垣", desc: "刈り込み回数が少ない5種", href: "/plant/hedge/" },
+  { icon: "ikegaki", title: "生垣", desc: "生垣に使われる5種を比較", href: "/plant/hedge/" },
   { icon: "symbol", title: "シンボルツリー", desc: "樹種の選び方", href: "/plant/symbol-tree/" },
   { icon: "zasso", title: "雑草対策", desc: "庭の雑草対策", href: "/guide/weed-control/" },
 ];

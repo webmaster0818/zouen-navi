@@ -29,6 +29,7 @@ export default async function PlantPage({ params }: Props) {
   const plant = plantsData.find((p) => p.slug === slug);
   if (!plant) notFound();
 
+  const plantSources = ("sources" in plant ? (plant.sources as { name: string; url: string }[]) : []) ?? [];
   const recCompanies = companiesData.filter((c) =>
     plant.recommendedCompanies.includes(c.slug)
   );
@@ -73,9 +74,6 @@ export default async function PlantPage({ params }: Props) {
                 )}
                 <div className="flex-1">
                   <h3 className="font-bold text-gray-800 text-lg">{p.name}</h3>
-                  {"trim" in p && p.trim && (
-                    <p className="text-xs text-[#15803D] font-bold mt-1">刈り込み回数の目安：{p.trim}</p>
-                  )}
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-2 mt-2 text-sm">
                     <div className="bg-[#F0FDF4] rounded-lg p-2">
                       <span className="text-[#15803D] font-bold text-xs">特徴</span>
@@ -123,6 +121,19 @@ export default async function PlantPage({ params }: Props) {
             ))}
           </div>
         </div>
+
+        {plantSources.length > 0 && (
+          <div className="mb-8 text-sm text-gray-600">
+            <h2 className="font-bold text-gray-800 text-lg mb-3">出典</h2>
+            <ul className="list-disc pl-5 space-y-1">
+              {plantSources.map((s) => (
+                <li key={s.url}>
+                  <a href={s.url} target="_blank" rel="noopener noreferrer" className="text-[#15803D] underline">{s.name}</a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
 
         {/* Recommended Companies */}
         <div className="bg-white rounded-2xl shadow-sm border border-green-100 p-6">
