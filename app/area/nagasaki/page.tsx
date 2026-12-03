@@ -6,8 +6,8 @@ import AreaCompanyTable, { findReview, infoValue } from "@/app/components/AreaCo
 import AreaLinks from "@/app/components/AreaLinks";
 
 const PAGE_URL = "https://zouen-navi.com/area/nagasaki/";
-const UPDATED_LABEL = "2026年9月30日";
-const UPDATED_ISO = "2026-09-30";
+const UPDATED_LABEL = "2026年12月3日";
+const UPDATED_ISO = "2026-12-03";
 const TITLE = "長崎の造園・庭の手入れ業者の選び方｜口コミと実績の読み方";
 
 export const metadata: Metadata = {
@@ -29,6 +29,7 @@ const toc = [
   { id: "nagasaki-basis", label: "「評判がよい」ことは何の根拠になるか" },
   { id: "nagasaki-answer", label: "口コミから判断できること、判断できないこと" },
   { id: "nagasaki-read", label: "星の数より確認すべき箇所" },
+  { id: "nagasaki-ad", label: "利用者の感想と広告を区別する" },
   { id: "nagasaki-photo", label: "施工事例の写真で確認すべき点" },
   { id: "nagasaki-claim", label: "自己申告の情報と第三者が確認できる情報" },
   { id: "nagasaki-pick", label: "この条件に適した3サービス" },
@@ -309,6 +310,29 @@ export default function AreaNagasakiPage() {
         </p>
       </section>
 
+      <section id="nagasaki-ad" className="scroll-mt-20 mb-12">
+        <h2 className="text-xl font-bold text-text-primary border-l-4 border-primary pl-3 mb-5">
+          利用者の感想と広告を区別する
+        </h2>
+        <p className="text-[15px] leading-8 text-text-secondary mb-5">
+          消費者庁によると、広告であるにもかかわらず広告であることを隠す「ステルスマーケティング」は、令和5年10月1日から景品表示法違反となりました。インターネット上の表示では、SNS投稿やレビュー投稿も対象です。規制の対象は商品・サービスを供給する事業者（広告主）で、個人の感想等の広告でないものは対象外とされています。
+        </p>
+        <p className="text-[15px] leading-8 text-text-secondary mb-5">
+          消費者庁のQ&amp;Aは、口コミ投稿を条件に割引する場合、内容の指示がなく割引程度の対価であれば、通常は「事業者の表示」に当たらないとしています。一方、「星5」を付けることやサービスを推奨するコメントをすることを条件とする場合は「事業者の表示」に当たり、そのことを明瞭にしなければ告示に違反するとしています。星の数を読むときは、投稿に広告の表示や投稿の条件が書かれていないかも確認してください。
+        </p>
+        <p className="text-xs text-text-muted leading-6">
+          出典：消費者庁「
+          <a href="https://www.caa.go.jp/policies/policy/representation/fair_labeling/stealth_marketing/" target="_blank" rel="noopener noreferrer" className="text-primary underline underline-offset-2">
+            令和5年10月1日からステルスマーケティングは景品表示法違反となります。
+          </a>
+          」、同「
+          <a href="https://www.caa.go.jp/policies/policy/representation/fair_labeling/faq/stealth_marketing/" target="_blank" rel="noopener noreferrer" className="text-primary underline underline-offset-2">
+            ステルスマーケティングに関するQ&amp;A
+          </a>
+          」（2026年12月3日確認）
+        </p>
+      </section>
+
       <section id="nagasaki-photo" className="scroll-mt-20 mb-12">
         <h2 className="text-xl font-bold text-text-primary border-l-4 border-primary pl-3 mb-5">
           施工事例の写真で確認すべき点
@@ -352,6 +376,13 @@ export default function AreaNagasakiPage() {
             </div>
           ))}
         </div>
+        <p className="text-[15px] leading-8 text-text-secondary mt-5">
+          建設業許可の有無は、国土交通省の
+          <a href="https://etsuran2.mlit.go.jp/TAKKEN/kensetuKensaku.do" target="_blank" rel="noopener noreferrer" className="text-primary underline underline-offset-2 mx-1">
+            建設業者検索
+          </a>
+          で確認できます。検索画面では、都道府県に「長崎県」、業種に「園」（造園工事業）を指定できます（2026年12月3日確認）。
+        </p>
         <p className="text-[15px] leading-8 text-text-secondary mt-5">
           資格と許可の確認方法は
           <Link href="/area/chiba/" className="text-primary underline underline-offset-2 mx-1">
@@ -473,7 +504,7 @@ export default function AreaNagasakiPage() {
           掲載サービスを比較する
         </Link>
         <p className="mt-3 text-xs text-text-muted">
-          本ページにはPR（広告）を含む場合があります。掲載情報は{UPDATED_LABEL}時点のものです。
+          本ページにはPR（広告）を含む場合があります。サービスの掲載情報は2026年9月30日時点のものです。
         </p>
       </div>
     </article>
