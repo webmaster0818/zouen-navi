@@ -20,6 +20,8 @@ type CompanyExtra = {
     reviewLink?: { href: string; label: string };
     source: string;
   };
+  // 冒頭の答えに続けて出す補足の節（公式で確認できた事実だけ・出典と確認日つき）
+  sections?: { id: string; heading: string; paragraphs: string[]; source: string }[];
   faqs?: { q: string; a: string }[];
   ctaNote?: string;
   // 公式サイトに掲載されている口コミの転載（原文のまま・表示順・出典URLと確認日つき）
@@ -158,6 +160,16 @@ export default async function CompanyPage({ params }: Props) {
             <p className="text-xs text-gray-500">{extra.answer.source}</p>
           </section>
         )}
+
+        {extra.sections?.map((s) => (
+          <section key={s.id} id={s.id} className="bg-white rounded-2xl shadow-sm p-6 md:p-8 mb-6 border border-green-100">
+            <h2 className="text-xl font-bold text-gray-800 mb-3">{s.heading}</h2>
+            {s.paragraphs.map((p) => (
+              <p key={p} className="text-gray-700 leading-relaxed mb-3">{p}</p>
+            ))}
+            <p className="text-xs text-gray-500">{s.source}</p>
+          </section>
+        ))}
 
         {extra.officialReviews && (
           <section id="official-reviews" className="bg-white rounded-2xl shadow-sm p-6 md:p-8 mb-6 border border-green-100">
