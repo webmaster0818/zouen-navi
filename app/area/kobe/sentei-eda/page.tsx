@@ -30,9 +30,9 @@ const c: SubsidyConfig = {
   crumb: "剪定枝の出し方",
   title: TITLE,
   jsonLdDescription: "神戸市で家庭の剪定枝を燃えるごみに出すときの長さ・重さ、太い枝・幹の扱い、一時多量ごみとクリーンセンターへの持ち込みの基準を、市の公式ページにもとづいて整理しています。",
-  updatedIso: "2026-11-02",
-  updatedLabel: "2026年11月2日",
-  checked: "2026年11月2日",
+  updatedIso: "2026-12-07",
+  updatedLabel: "2026年12月7日",
+  checked: "2026年11月2日（風致地区・市民の木・県民まちなみ緑化事業は2026年12月7日）",
   lead: [
     "神戸市で庭木を剪定したとき、切った枝は「燃えるごみ」としてクリーンステーションに出せます。ただし、袋に入れる長さと重さ、太い枝・幹の扱いには決まりがあります。",
     "量が多い場合は市の収集に出せず、自分で持ち込むか、作業した業者に引き取ってもらうことになります。本ページでは、神戸市FAQと「ごみを自分で持ち込む場合（有料）」「ごみ処理の相談窓口（市では収集しないもの）」（2026年11月2日確認）の記載をもとに整理します。",
@@ -70,6 +70,30 @@ const c: SubsidyConfig = {
       note: "布施畑環境センターへの一時多量ごみの持ち込みは、予約手続きが必要とされています。",
     },
     {
+      id: "sb-kobe-seido",
+      title: "神戸市で庭木を切る前に確かめる制度",
+      body: (
+        <P>
+          剪定枝の出し方とは別に、神戸市には庭木の伐採や手入れに関わる市の制度があります。木を切る場所や木の種類によっては、作業の前に確認や相談が必要です。
+        </P>
+      ),
+      cards: [
+        { h: "風致地区での伐採", b: "風致地区内で高さ1.5メートル以上の木竹を伐採する際には、基本的に市長の許可が必要です。枯損・危険木の伐採は許可が不要な例として挙げられています。" },
+        { h: "市民の木・市民の森", b: "市が指定した「市民の木」（現在52本）と「市民の森」（現在48か所）は、剪定や樹木の治療など日常管理以外の作業に特別助成があります。所有者は適正な管理に努めるとされています。" },
+        { h: "生垣・植樹の県の補助", b: "兵庫県の「県民まちなみ緑化事業」は、植樹や生垣の設置などを行う住民団体等の緑化を補助します。神戸市内の一般緑化の問い合わせ先は、県まちづくり部都市政策課緑化政策班（078-362-3563）です。" },
+      ],
+      after: (
+        <>
+          手続きの詳細は
+          <L href="/area/kobe/fuchi-chiku/">神戸市の風致地区で木竹を伐採するときの許可</L>
+          と
+          <L href="/area/kobe/shimin-no-ki/">神戸市の市民の木・市民の森の助成</L>
+          で整理しています。
+        </>
+      ),
+      note: "出典：神戸市「風致地区の許可基準」（最終更新日 2026年2月24日）、神戸市「市民の木、市民の森」（最終更新日 2026年11月17日）、兵庫県「県民まちなみ緑化事業の募集」（更新日 2026年11月9日）。いずれも2026年12月7日確認。",
+    },
+    {
       id: "sb-request",
       title: "業者に剪定を頼む前に決めておくこと",
       body: (
@@ -104,12 +128,15 @@ const c: SubsidyConfig = {
     { org: "神戸市", title: "「木の枝（植木の剪定枝など）」は何ごみで捨てればいいですか？", url: "https://faq.city.kobe.lg.jp/faq/show/1959?site_domain=default" },
     { org: "神戸市", title: "ごみを自分で持ち込む場合（有料）", url: "https://www.city.kobe.lg.jp/a70503/kurashi/recycle/gomi/dashikata/mochikomi-yuryo.html" },
     { org: "神戸市", title: "ごみ処理の相談窓口（市では収集しないもの）", url: "https://www.city.kobe.lg.jp/a04164/kurashi/recycle/gomi/dashikata/sodanmadoguchi.html" },
+    { org: "神戸市", title: "風致地区の許可基準", url: "https://www.city.kobe.lg.jp/a53249/kurashi/machizukuri/flower/midoriseido/fuchi_kyokakijun.html" },
+    { org: "神戸市", title: "市民の木、市民の森", url: "https://www.city.kobe.lg.jp/a53249/kurashi/machizukuri/flower/josei/shiminnoki.html" },
+    { org: "兵庫県", title: "県民まちなみ緑化事業の募集", url: "https://web.pref.hyogo.lg.jp/ks18/wd20_000000005.html" },
   ],
   related: [
     { href: "/guide/green-waste/", label: "剪定枝・刈った草の処分方法" },
     { href: "/area/kobe/", label: "神戸の造園・庭の手入れ業者" },
     { href: "/guide/hedge-care/", label: "生垣の剪定" },
-    { href: "/service/pruning/", label: "庭木の剪定を業者に頼む" },
+    { href: "/service/pruning/", label: "神戸で庭木の剪定を業者に頼む前に：費用と時期" },
   ],
   cta: "剪定を頼むときは、枝の処分を見積もりに含めるかを最初に決めておくと、作業後に枝が残りません。",
 };

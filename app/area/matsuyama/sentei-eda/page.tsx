@@ -30,9 +30,9 @@ const c: SubsidyConfig = {
   title: TITLE,
   jsonLdDescription:
     "松山市（松山・北条地域）で植木や枝を出すときの区分（可燃ごみ・粗大ごみ・埋立ごみ・市が収集しないごみ）を、市のごみ分別はやわかり帳（家庭用）の「木」の排出方法にもとづいて整理しています。",
-  updatedIso: "2026-11-05",
-  updatedLabel: "2026年11月5日",
-  checked: "2026年11月5日",
+  updatedIso: "2026-12-07",
+  updatedLabel: "2026年12月7日",
+  checked: "2026年11月5日（緑のまちづくり奨励金は2026年12月7日）",
   lead: [
     "松山市で庭木を剪定したとき、直径や厚さが15cm以内の枝は、長さを50cm程度に切れば可燃ごみとして出せます。枝の太さと切れる長さによって、粗大ごみ・埋立ごみ・市が収集しないごみに分かれます。",
     "本ページでは、松山市「ごみ分別はやわかり帳(家庭用)」のページに掲載の冊子（2026年11月5日確認）の「木」の排出方法の記載をもとに、出し方と業者に頼む前の確認事項を整理します。",
@@ -68,6 +68,28 @@ const c: SubsidyConfig = {
       ),
     },
     {
+      id: "sb-matsuyama-shoreikin",
+      title: "生け垣・庭木を植えるときの松山市の奨励金",
+      body: (
+        <P>
+          剪定のあとに生け垣や庭木を新しく植える場合、松山市には「緑のまちづくり奨励金」があります。市税を滞納していない方が、市内の民有地に生け垣、庭木、壁面緑化またはコミュニティモデル花壇を設置する場合に交付されます。
+        </P>
+      ),
+      cards: [
+        { h: "設置前に申請", b: "奨励金は事前申請です。植える前に申請します。" },
+        { h: "生け垣の条件", b: "道路に接した場所に延長3m以上の生け垣を設置することが条件の一つです。" },
+        { h: "問い合わせ先", b: "松山市 公園管理課（電話 089-948-6854）。" },
+      ],
+      after: (
+        <>
+          交付額と条件の詳細は
+          <L href="/area/matsuyama/ikegaki-shoreikin/">松山市の緑のまちづくり奨励金</L>
+          で整理しています。
+        </>
+      ),
+      note: "出典：松山市「緑のまちづくり奨励金制度」（更新日：2025年7月11日）。2026年12月7日確認。",
+    },
+    {
       id: "sb-request",
       title: "業者に剪定を頼む前に決めておくこと",
       body: (
@@ -94,12 +116,13 @@ const c: SubsidyConfig = {
   sources: [
     { org: "松山市", title: "ごみ分別はやわかり帳(家庭用)", url: "https://www.city.matsuyama.ehime.jp/kurashi/gomi/dashikata/bunbetsu_jiten_katei.html" },
     { org: "松山市", title: "ごみ分別はやわかり帳（家庭用・全ページ）", url: "https://www.city.matsuyama.ehime.jp/kurashi/gomi/dashikata/bunbetsu_jiten_katei.files/R7.4gomibunbetsuhayawakaricho.pdf" },
+    { org: "松山市", title: "緑のまちづくり奨励金制度", url: "https://www.city.matsuyama.ehime.jp/shisetsu/koen/ryokuka/syoureikin.html" },
   ],
   related: [
     { href: "/guide/green-waste/", label: "剪定枝・刈った草の処分方法" },
     { href: "/area/matsuyama/", label: "松山の造園・庭の手入れ業者" },
     { href: "/guide/stump-removal/", label: "切り株の処分" },
-    { href: "/service/pruning/", label: "庭木の剪定を業者に頼む" },
+    { href: "/service/pruning/", label: "松山で庭木の剪定を業者に頼む前に：費用と時期" },
   ],
   cta: "剪定を頼むときは、枝の処分を見積もりに含めるかを最初に決めておくと、作業後に枝が残りません。",
 };
