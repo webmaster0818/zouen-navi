@@ -19,6 +19,11 @@ export default function ReviewIndex() {
         <Link href="/review/oniwa-master/" className="text-primary underline">お庭レスキュープロ（旧お庭マスター）の口コミ・評判</Link>
         で整理しています。
       </p>
+      <p className="text-[15px] leading-8 text-text-secondary mb-4">
+        運営会社・公式料金・対応エリアは
+        <Link href="/company/oniwa-master/" className="text-primary underline">お庭レスキュープロ（旧お庭マスター）の会社情報・料金</Link>
+        にまとめています。
+      </p>
       <p className="text-[15px] leading-8 text-text-secondary mb-8">
         実際にGoogleマップへ投稿された口コミと、各社の公開情報をもとに、造園・お庭サービスや比較サイトを中立的に検証します。掲載している口コミは、すべて実際に投稿された口コミまたは公式サイトに掲載された利用者の声です。
       </p>

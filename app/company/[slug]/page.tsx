@@ -18,6 +18,8 @@ type CompanyExtra = {
     heading: string;
     paragraphs: string[];
     reviewLink?: { href: string; label: string };
+    // reviewLink に続けて出す関連ページへのリンク（1行ずつ）
+    moreLinks?: { href: string; label: string }[];
     source: string;
   };
   // 冒頭の答えに続けて出す補足の節（公式で確認できた事実だけ・出典と確認日つき）
@@ -157,6 +159,13 @@ export default async function CompanyPage({ params }: Props) {
                 </Link>
               </p>
             )}
+            {extra.answer.moreLinks?.map((l) => (
+              <p key={l.href} className="text-sm mb-3">
+                <Link href={l.href} className="text-[#15803D] underline underline-offset-2">
+                  {l.label}
+                </Link>
+              </p>
+            ))}
             <p className="text-xs text-gray-500">{extra.answer.source}</p>
           </section>
         )}
