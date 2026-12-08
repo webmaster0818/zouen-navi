@@ -117,6 +117,12 @@ export default function PruningRankingPage() {
           })}
         </div>
 
+        <p className="text-sm text-gray-600 mb-8">
+          くらしのマーケットの口コミの見方・損害賠償補償・キャンセル料は
+          <Link href="/review/kurashi-market/" className="text-[#15803D] underline underline-offset-2">くらしのマーケットの評判と口コミ</Link>
+          で解説しています。
+        </p>
+
         {/* Tips */}
         <div className="bg-[#F0FDF4] rounded-xl p-6 mb-6 border border-green-200">
           <h2 className="font-bold text-[#15803D] text-lg mb-3">剪定業者選びの3つのポイント</h2>
