@@ -45,7 +45,7 @@ const pickReasons: Record<string, string> = {
   "oniwa-master":
     "自社では施工せず、要望に合う業者を無料で紹介する仕組みで、受付は24時間365日とされています。紹介型であるため、植栽後の保証を誰が引き受けるのか、つまり紹介元の窓口なのか、実際に植栽した加盟業者なのかを、契約前に区別して確認する必要があります。枯れた場合の連絡先がどちらになるのかもあわせてご確認ください。見積もりは無料（一部調査費用は別途）と公表されています。運営は株式会社アシストです。",
   "oniwa-110":
-    "全国の加盟店を紹介・手配する形式で、剪定・伐採・抜根などに加えて植栽にも対応しています。運営する上場企業が請負賠償保険に加入しているとされていますが、こうした保険は一般に作業中の事故で生じた損害に備えるものであり、植栽した木が後に枯れた場合の扱いとは別の問題です。両者を混同せず、植栽の保証については施工する加盟店に条件をご確認ください。運営はシェアリングテクノロジー株式会社（東証上場・証券コード3989）です。",
+    "全国の加盟店を紹介・手配する形式で、剪定・伐採・抜根などに加えて植栽にも対応しています。運営する上場企業が請負賠償保険に加入しているとされていますが、こうした保険は一般に作業中の事故で生じた損害に備えるものであり、植栽した木が後に枯れた場合の扱いとは別の問題です。両者を混同せず、植栽の保証については施工する加盟店に条件をご確認ください。運営はシェアリングテクノロジー株式会社（東証グロース市場上場・証券コード3989）です。",
   "houzz":
     "造園・ガーデンデザイナー、エクステリア・外構、植栽の専門家を地域・サービス別に検索でき、事例写真と星評価付きの口コミが掲載されています。植栽を含む庭づくりを専門家に依頼する場合、保証やアフターサービスの条件は専門家ごとに異なるため、候補を絞った段階で、それぞれに同じ項目を確認して比較する使い方ができます。2009年に米国で創業し、日本では2015年4月にサービスを開始しています。",
 };
@@ -458,6 +458,15 @@ export default function AreaOitaPage() {
                 <h3 className="font-bold text-text-primary mb-2">{r.companyName}</h3>
                 <p className="text-sm text-text-muted mb-3 leading-7">運営：{infoValue(r, "運営")}</p>
                 <p className="text-[15px] leading-8 text-text-secondary mb-4">{pickReasons[slug]}</p>
+                {slug === "oniwa-110" && (
+                  <p className="text-xs leading-6 text-text-muted mb-4">
+                    出典：シェアリングテクノロジー株式会社
+                    <a href="https://www.sharing-tech.co.jp/ir/stockholders/" target="_blank" rel="noopener noreferrer" className="text-primary underline underline-offset-2 mx-1">「株主向け情報」</a>
+                    （証券コード3989）、
+                    <a href="https://www.sharing-tech.co.jp/history/" target="_blank" rel="noopener noreferrer" className="text-primary underline underline-offset-2 mx-1">「沿革」</a>
+                    （2022年4月に東京証券取引所グロース市場へ移行）。2026年12月8日確認。
+                  </p>
+                )}
                 <div className="flex flex-wrap gap-4 text-sm">
                   <Link href={`/review/${r.slug}/`} className="text-primary underline underline-offset-2">
                     口コミ・評判を見る

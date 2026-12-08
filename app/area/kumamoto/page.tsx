@@ -46,7 +46,7 @@ const pickReasons: Record<string, string> = {
   "townlife":
     "希望条件を入力すると、複数社からプランと見積もりを無料で取り寄せられます。プラン請求・見積もりは無料と公表されているため、検討段階で費用が発生しない範囲が明確です。",
   "oniwa-110":
-    "現地調査・見積もりは無料（条件あり）と公表されています。「条件あり」と明記されている点は、無料となる範囲を問い合わせ時に確認する手がかりになります。運営はシェアリングテクノロジー株式会社（東証上場・証券コード3989）で、請負賠償保険に加入しているとされています。",
+    "現地調査・見積もりは無料（条件あり）と公表されています。「条件あり」と明記されている点は、無料となる範囲を問い合わせ時に確認する手がかりになります。運営はシェアリングテクノロジー株式会社（東証グロース市場上場・証券コード3989）で、請負賠償保険に加入しているとされています。",
 };
 
 const payHow = [
@@ -366,6 +366,15 @@ export default function AreaKumamotoPage() {
                 <h3 className="font-bold text-text-primary mb-2">{r.companyName}</h3>
                 <p className="text-sm text-text-muted mb-3 leading-7">運営：{infoValue(r, "運営")}</p>
                 <p className="text-[15px] leading-8 text-text-secondary mb-4">{pickReasons[slug]}</p>
+                {slug === "oniwa-110" && (
+                  <p className="text-xs leading-6 text-text-muted mb-4">
+                    出典：シェアリングテクノロジー株式会社
+                    <a href="https://www.sharing-tech.co.jp/ir/stockholders/" target="_blank" rel="noopener noreferrer" className="text-primary underline underline-offset-2 mx-1">「株主向け情報」</a>
+                    （証券コード3989）、
+                    <a href="https://www.sharing-tech.co.jp/history/" target="_blank" rel="noopener noreferrer" className="text-primary underline underline-offset-2 mx-1">「沿革」</a>
+                    （2022年4月に東京証券取引所グロース市場へ移行）。2026年12月8日確認。
+                  </p>
+                )}
                 <div className="flex flex-wrap gap-4 text-sm">
                   <Link href={`/review/${r.slug}/`} className="text-primary underline underline-offset-2">
                     口コミ・評判を見る

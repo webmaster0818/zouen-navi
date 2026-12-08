@@ -98,7 +98,7 @@ const c: SubsidyConfig = {
     { href: "/guide/green-waste/", label: "剪定枝・刈った草の処分方法" },
     { href: "/area/hiroshima/", label: "広島の造園・庭の手入れ業者" },
     { href: "/area/hiroshima/hozonju-hojo/", label: "広島市の美しい樹木・樹林保存事業補助金" },
-    { href: "/service/pruning/", label: "庭木の剪定を業者に頼む" },
+    { href: "/service/pruning/", label: "広島で刈り込みを業者に頼むとき（多量の枝が出る場合）：費用と時期" },
   ],
   cta: "剪定を頼むときは、枝の処分を見積もりに含めるかを最初に決めておくと、作業後に枝が残りません。",
 };

@@ -100,7 +100,7 @@ const c: SubsidyConfig = {
     { href: "/guide/green-waste/", label: "剪定枝・刈った草の処分方法" },
     { href: "/area/takamatsu/", label: "高松の造園・庭の手入れ業者" },
     { href: "/guide/fallen-leaves/", label: "落ち葉の掃除と処分" },
-    { href: "/service/pruning/", label: "庭木の剪定を業者に頼む" },
+    { href: "/service/pruning/", label: "高松で庭木の剪定を業者に頼む前に：費用と適した時期" },
   ],
   cta: "剪定を頼むときは、枝の処分を見積もりに含めるかを最初に決めておくと、作業後に枝が残りません。",
 };

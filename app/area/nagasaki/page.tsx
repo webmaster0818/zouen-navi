@@ -45,7 +45,7 @@ const pickReasons: Record<string, string> = {
   "epark":
     "「植木屋・造園業者・庭師」のカテゴリから業者を探すことができ、各業者のページに料金表・営業時間・対応エリア・利用者の声が掲載されています。利用者の声が業者ごとに分かれて掲載されているため、どの業者に対する評価かを把握しやすい構成です。運営は株式会社REsta（BEST株式会社の子会社）です。",
   "oniwa-110":
-    "全国の加盟店を紹介・手配する形式で、草刈り・草むしり・剪定・伐採・抜根・芝刈り・植栽などに対応しています。窓口と実際に作業する加盟店が分かれる形態のため、評価の対象がどちらであるかを意識して読む必要があります。運営は東証上場のシェアリングテクノロジー株式会社（証券コード3989）で、請負賠償保険に加入しているとされています。",
+    "全国の加盟店を紹介・手配する形式で、草刈り・草むしり・剪定・伐採・抜根・芝刈り・植栽などに対応しています。窓口と実際に作業する加盟店が分かれる形態のため、評価の対象がどちらであるかを意識して読む必要があります。運営は東証グロース市場に上場するシェアリングテクノロジー株式会社（証券コード3989）で、請負賠償保険に加入しているとされています。",
   "mitsumoa":
     "条件を入力すると複数の業者から見積もりが届き、費用・口コミ・評判を比較して選べます。依頼後は業者とチャットで打ち合わせができるため、掲載されている評価のみで決めず、実際にやり取りを行ってから判断しやすくなります。",
 };
@@ -416,6 +416,15 @@ export default function AreaNagasakiPage() {
                 <h3 className="font-bold text-text-primary mb-2">{r.companyName}</h3>
                 <p className="text-sm text-text-muted mb-3 leading-7">運営：{infoValue(r, "運営")}</p>
                 <p className="text-[15px] leading-8 text-text-secondary mb-4">{pickReasons[slug]}</p>
+                {slug === "oniwa-110" && (
+                  <p className="text-xs leading-6 text-text-muted mb-4">
+                    出典：シェアリングテクノロジー株式会社
+                    <a href="https://www.sharing-tech.co.jp/ir/stockholders/" target="_blank" rel="noopener noreferrer" className="text-primary underline underline-offset-2 mx-1">「株主向け情報」</a>
+                    （証券コード3989）、
+                    <a href="https://www.sharing-tech.co.jp/history/" target="_blank" rel="noopener noreferrer" className="text-primary underline underline-offset-2 mx-1">「沿革」</a>
+                    （2022年4月に東京証券取引所グロース市場へ移行）。2026年12月8日確認。
+                  </p>
+                )}
                 <div className="flex flex-wrap gap-4 text-sm">
                   <Link href={`/review/${r.slug}/`} className="text-primary underline underline-offset-2">
                     口コミ・評判を見る

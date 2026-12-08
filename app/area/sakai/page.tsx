@@ -42,7 +42,7 @@ const picks = ["oniwa-110", "hikaku-biz", "mitsumoa"] as const;
 
 const pickReasons: Record<string, string> = {
   "oniwa-110":
-    "運営はシェアリングテクノロジー株式会社（東証上場・証券コード3989）で、全国47都道府県の加盟店を紹介・手配する形式です。受付は24時間365日です。現地調査・見積もりは無料（条件あり）と公表しており、請負賠償保険に加入しているとされています。紹介元の法人が明確であるため、施工者とは別の連絡先があります。",
+    "運営はシェアリングテクノロジー株式会社（東証グロース市場上場・証券コード3989）で、全国47都道府県の加盟店を紹介・手配する形式です。受付は24時間365日です。現地調査・見積もりは無料（条件あり）と公表しており、請負賠償保険に加入しているとされています。紹介元の法人が明確であるため、施工者とは別の連絡先があります。",
   "hikaku-biz":
     "発注者の利用は無料で、運営21年・登録事業者10万社超と公表されています。造園のほか門・塀・フェンス・デッキなどの区分も扱うため、作業がどの区分に該当するかを整理してから相談したい場合に適しています。",
   "mitsumoa":
@@ -355,6 +355,15 @@ export default function AreaSakaiPage() {
                 <h3 className="font-bold text-text-primary mb-2">{r.companyName}</h3>
                 <p className="text-sm text-text-muted mb-3 leading-7">運営：{infoValue(r, "運営")}</p>
                 <p className="text-[15px] leading-8 text-text-secondary mb-4">{pickReasons[slug]}</p>
+                {slug === "oniwa-110" && (
+                  <p className="text-xs leading-6 text-text-muted mb-4">
+                    出典：シェアリングテクノロジー株式会社
+                    <a href="https://www.sharing-tech.co.jp/ir/stockholders/" target="_blank" rel="noopener noreferrer" className="text-primary underline underline-offset-2 mx-1">「株主向け情報」</a>
+                    （証券コード3989）、
+                    <a href="https://www.sharing-tech.co.jp/history/" target="_blank" rel="noopener noreferrer" className="text-primary underline underline-offset-2 mx-1">「沿革」</a>
+                    （2022年4月に東京証券取引所グロース市場へ移行）。2026年12月8日確認。
+                  </p>
+                )}
                 <div className="flex flex-wrap gap-4 text-sm">
                   <Link href={`/review/${r.slug}/`} className="text-primary underline underline-offset-2">
                     口コミ・評判を見る

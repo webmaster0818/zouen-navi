@@ -42,7 +42,7 @@ const picks = ["oniwa-110", "townlife", "mitsumoa"] as const;
 
 const pickReasons: Record<string, string> = {
   "oniwa-110":
-    "コールセンターが24時間365日受け付けており、全国の加盟店を紹介・手配する形式で、草刈り・草むしり・剪定・伐採・抜根・芝刈り・植栽などに対応しています。期日が決まった時点で、時間帯を問わず窓口に条件を伝えられるため、逆算の起点を早く設定したい場合に有用です。現地調査・見積もりは無料（条件あり）とされています。実際に作業するのは加盟店であるため、期日に対応できるかどうかは手配された加盟店にご確認ください。運営は東証上場のシェアリングテクノロジー株式会社（証券コード3989）です。",
+    "コールセンターが24時間365日受け付けており、全国の加盟店を紹介・手配する形式で、草刈り・草むしり・剪定・伐採・抜根・芝刈り・植栽などに対応しています。期日が決まった時点で、時間帯を問わず窓口に条件を伝えられるため、逆算の起点を早く設定したい場合に有用です。現地調査・見積もりは無料（条件あり）とされています。実際に作業するのは加盟店であるため、期日に対応できるかどうかは手配された加盟店にご確認ください。運営は東証グロース市場に上場するシェアリングテクノロジー株式会社（証券コード3989）です。",
   "townlife":
     "希望条件を入力すると、複数社からプラン・見積もりを無料で取り寄せられます。外構（エクステリア）専用の請求窓口があり、庭・外構のプランを比較検討できます。期日までに一定の余裕があり、売却や入居の前に庭の形状そのものを整備し直したいといった、工事を伴う依頼を比較したい場合に適した形式です。届いた会社ごとに連絡の速さに差があるという声もあるため、期日を条件に記載したうえで、返信の速さも比較の材料にしてください。運営はタウンライフ株式会社です。",
   "mitsumoa":
@@ -414,6 +414,15 @@ export default function AreaNishinomiyaPage() {
                 <h3 className="font-bold text-text-primary mb-2">{r.companyName}</h3>
                 <p className="text-sm text-text-muted mb-3 leading-7">運営：{infoValue(r, "運営")}</p>
                 <p className="text-[15px] leading-8 text-text-secondary mb-4">{pickReasons[slug]}</p>
+                {slug === "oniwa-110" && (
+                  <p className="text-xs leading-6 text-text-muted mb-4">
+                    出典：シェアリングテクノロジー株式会社
+                    <a href="https://www.sharing-tech.co.jp/ir/stockholders/" target="_blank" rel="noopener noreferrer" className="text-primary underline underline-offset-2 mx-1">「株主向け情報」</a>
+                    （証券コード3989）、
+                    <a href="https://www.sharing-tech.co.jp/history/" target="_blank" rel="noopener noreferrer" className="text-primary underline underline-offset-2 mx-1">「沿革」</a>
+                    （2022年4月に東京証券取引所グロース市場へ移行）。2026年12月8日確認。
+                  </p>
+                )}
                 <div className="flex flex-wrap gap-4 text-sm">
                   <Link href={`/review/${r.slug}/`} className="text-primary underline underline-offset-2">
                     口コミ・評判を見る

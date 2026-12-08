@@ -99,7 +99,7 @@ const c: SubsidyConfig = {
     { href: "/guide/green-waste/", label: "剪定枝・刈った草の処分方法" },
     { href: "/area/kurashiki/", label: "倉敷の造園・庭の手入れ業者" },
     { href: "/area/kurashiki/ryokka-josei/", label: "倉敷市の民有地緑化補助金" },
-    { href: "/service/pruning/", label: "庭木の剪定を業者に頼む" },
+    { href: "/service/pruning/", label: "倉敷で量の多い剪定を業者に頼むとき：費用と時期" },
   ],
   cta: "剪定を頼むときは、枝の処分を見積もりに含めるかを最初に決めておくと、作業後に枝が残りません。",
 };
