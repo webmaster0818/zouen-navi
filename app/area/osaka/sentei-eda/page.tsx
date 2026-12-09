@@ -99,7 +99,7 @@ const c: SubsidyConfig = {
     { href: "/guide/green-waste/", label: "剪定枝・刈った草の処分方法" },
     { href: "/area/osaka/", label: "大阪の造園・庭の手入れ業者" },
     { href: "/area/osaka/hozonju-josei/", label: "大阪市の保存樹・保存樹林の助成" },
-    { href: "/service/pruning/", label: "庭木の剪定を業者に頼む" },
+    { href: "/service/pruning/", label: "大阪で剪定を業者に頼むとき（30cmを超える枝や多量の枝が出る場合）：費用と時期" },
   ],
   cta: "剪定を頼むときは、枝の処分を見積もりに含めるかを最初に決めておくと、作業後に枝が残りません。",
 };

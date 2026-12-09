@@ -100,7 +100,7 @@ const c: SubsidyConfig = {
     { href: "/guide/green-waste/", label: "剪定枝・刈った草の処分方法" },
     { href: "/area/nishinomiya/", label: "西宮の造園・庭の手入れ業者" },
     { href: "/guide/fallen-leaves/", label: "落ち葉の掃除と処分" },
-    { href: "/service/pruning/", label: "庭木の剪定を業者に頼む" },
+    { href: "/service/pruning/", label: "西宮で剪定を業者に頼むとき（市で収集しない枝の引き取りも）：費用と時期" },
   ],
   cta: "西宮市では枝をごみの日に出せないため、剪定を頼むときは枝の引き取りを見積もりに含めるかを最初に決めておきます。",
 };

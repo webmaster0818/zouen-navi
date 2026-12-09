@@ -103,7 +103,7 @@ const c: SubsidyConfig = {
     { href: "/area/sakai/", label: "堺の造園・庭の手入れ業者" },
     { href: "/area/sakai/kinenju/", label: "堺市の記念樹プレゼントと緑化樹配付" },
     { href: "/guide/fallen-leaves/", label: "落ち葉の掃除と処分" },
-    { href: "/service/pruning/", label: "庭木の剪定を業者に頼む" },
+    { href: "/service/pruning/", label: "堺で剪定を業者に頼むとき（1回3袋（束）を超える枝が出る場合）：費用と時期" },
   ],
   cta: "剪定を頼むときは、枝の処分を見積もりに含めるかを最初に決めておくと、作業後に枝が残りません。",
 };

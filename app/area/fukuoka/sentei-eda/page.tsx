@@ -102,7 +102,7 @@ const c: SubsidyConfig = {
     { href: "/guide/green-waste/", label: "剪定枝・刈った草の処分方法" },
     { href: "/area/fukuoka/", label: "福岡の造園・庭の手入れ業者" },
     { href: "/area/fukuoka/hozonju/", label: "福岡市の保存樹の剪定・治療の補助" },
-    { href: "/service/pruning/", label: "庭木の剪定を業者に頼む" },
+    { href: "/service/pruning/", label: "福岡で剪定を業者に頼むとき（市の工場に持ち込めない枝の引き取りも）：費用と時期" },
   ],
   cta: "福岡市では剪定枝を市の工場に持ち込めないため、量が多いときは枝の引き取りを見積もりに含めるかを最初に決めておきます。",
 };
