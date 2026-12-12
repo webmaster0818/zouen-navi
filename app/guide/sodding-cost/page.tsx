@@ -202,6 +202,8 @@ export default function SoddingCostPage() {
       <Related
         links={[
           { href: "/guide/lawn-care/", label: "芝生の手入れガイド" },
+          { href: "/guide/artificial-turf-cost/", label: "人工芝の施工を業者に頼む費用" },
+          { href: "/guide/lawn-mowing-cost/", label: "芝刈りを業者に頼む料金" },
           { href: "/cost/price/", label: "造園・庭の手入れの費用" },
           { href: "/guide/weed-control/", label: "庭の雑草対策" },
           { href: "/guide/drainage/", label: "庭の水はけが悪いときの原因と対処" },

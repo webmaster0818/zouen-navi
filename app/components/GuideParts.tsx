@@ -210,3 +210,29 @@ export function articleJsonLd(o: { title: string; description: string; updatedIs
     ],
   };
 }
+
+export function DataTable({ head, rows, min = 640 }: { head: string[]; rows: string[][]; min?: number }) {
+  return (
+    <div className="overflow-x-auto rounded-2xl border border-border">
+      <table className="w-full text-sm" style={{ minWidth: min }}>
+        <thead>
+          <tr className="bg-surface-alt">
+            {head.map((h) => (
+              <th key={h} scope="col" className="text-left font-semibold text-text-primary px-4 py-3">{h}</th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((r, idx) => (
+            <tr key={r[0] + r[1]} className={idx % 2 ? "bg-surface-alt" : "bg-surface"}>
+              <th scope="row" className="text-left align-top font-semibold text-text-primary px-4 py-3">{r[0]}</th>
+              {r.slice(1).map((c, i) => (
+                <td key={i} className="px-4 py-3 align-top text-text-secondary leading-7">{c}</td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}

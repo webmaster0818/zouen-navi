@@ -256,6 +256,8 @@ export default function TreeDoctorPage() {
           { href: "/guide/dead-tree/", label: "庭木が枯れたかどうかの見分け方" },
           { href: "/guide/pest-disease/", label: "庭木の害虫と病気" },
           { href: "/guide/pine-care/", label: "庭の松の手入れ" },
+          { href: "/guide/zouen-ginoushi/", label: "造園技能士とは" },
+          { href: "/guide/zouen-sekou-kanri/", label: "造園施工管理技士とは" },
           { href: "/guide/tree-size-reduction/", label: "大きくなりすぎた庭木を小さくする" },
         ]}
       />

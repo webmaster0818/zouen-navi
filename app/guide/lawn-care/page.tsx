@@ -378,6 +378,8 @@ export default function LawnCarePage() {
             { href: "/cost/diy/", label: "DIY庭づくりガイド" },
             { href: "/plant/low-maintenance/", label: "手入れが容易な庭木のおすすめ" },
             { href: "/guide/sodding-cost/", label: "芝張りの費用" },
+            { href: "/guide/lawn-mowing-cost/", label: "芝刈りを業者に頼む料金" },
+            { href: "/guide/artificial-turf-cost/", label: "人工芝の施工を業者に頼む費用" },
           ].map((l) => (
             <li key={l.href}>
               <Link

@@ -215,6 +215,7 @@ export default function PinePruningCostPage() {
       <Related
         links={[
           { href: "/guide/pine-care/", label: "庭の松の手入れ" },
+          { href: "/guide/gardener-daily-rate/", label: "植木屋・庭師の日当の目安" },
           { href: "/guide/silver-center-pine/", label: "シルバー人材センターに松の剪定を頼む料金" },
           { href: "/guide/tall-tree-felling-cost/", label: "特殊伐採の費用" },
           { href: "/guide/green-waste/", label: "剪定枝・刈った草の処分方法" },

@@ -51,6 +51,11 @@ export const GUIDE_LINKS = [
   { href: "/guide/pine-pruning-cost/", label: "松の剪定を業者に頼む費用" },
   { href: "/guide/silver-center-pine/", label: "シルバー人材センターに松の剪定を頼む料金" },
   { href: "/guide/herbicide-spraying-cost/", label: "除草剤の散布を業者に頼む費用" },
+  { href: "/guide/artificial-turf-cost/", label: "人工芝の施工を業者に頼む費用" },
+  { href: "/guide/lawn-mowing-cost/", label: "芝刈りを業者に頼む料金" },
+  { href: "/guide/zouen-ginoushi/", label: "造園技能士とは" },
+  { href: "/guide/zouen-sekou-kanri/", label: "造園施工管理技士とは" },
+  { href: "/guide/gardener-daily-rate/", label: "植木屋・庭師の日当の目安" },
   { href: "/review/", label: "口コミ・評判まとめ" },
 ];
 
