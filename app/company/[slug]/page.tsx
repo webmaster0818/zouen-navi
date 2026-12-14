@@ -26,6 +26,8 @@ type CompanyExtra = {
   sections?: { id: string; heading: string; paragraphs: string[]; source: string }[];
   faqs?: { q: string; a: string }[];
   ctaNote?: string;
+  // ASP 発行の計測コード（発行時のまま・<a> の中身の文言だけ変更可）。ある社は CTA の公式リンクをこのコードに置き換える（2026-12-14）
+  affiliateHtml?: string;
   // 公式サイトに掲載されている口コミの転載（原文のまま・表示順・出典URLと確認日つき）
   officialReviews?: {
     heading: string;
@@ -249,7 +251,12 @@ export default async function CompanyPage({ params }: Props) {
           <h2 className="text-xl font-bold mb-2">{displayName}に無料で相談する</h2>
           <p className="text-green-100 text-sm mb-4">{extra.ctaNote ?? "見積もりは無料です。依頼条件の詳細は公式サイトにてご確認ください。"}</p>
           <div className="flex flex-col sm:flex-row gap-3 justify-center">
-            {company.officialUrl && (
+            {extra.affiliateHtml ? (
+              <span
+                className="zouen-aff-cta bg-[#F59E0B] hover:bg-amber-500 text-white font-bold px-8 py-3 rounded-full transition-all [&_a]:text-white [&_a]:no-underline"
+                dangerouslySetInnerHTML={{ __html: extra.affiliateHtml }}
+              />
+            ) : company.officialUrl && (
             <a
               href={company.officialUrl}
               target="_blank"
