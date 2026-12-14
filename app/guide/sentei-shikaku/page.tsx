@@ -194,6 +194,7 @@ export default function SenteiShikakuPage() {
           { href: "/guide/tree-doctor-exam/", label: "樹木医になるには" },
           { href: "/guide/zouen-kouji-gyou/", label: "造園工事業とは" },
           { href: "/guide/pine-pruning-cost/", label: "松の剪定を業者に頼む費用" },
+          { href: "/guide/garden-designer-shikaku/", label: "ガーデンデザイナーの資格" },
         ]}
       />
 
