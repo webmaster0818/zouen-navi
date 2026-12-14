@@ -298,6 +298,10 @@ export default function ZouenGinoushiPage() {
     "label": "樹木医に相談する場面"
   },
   {
+    "href": "/guide/sentei-shikaku/",
+    "label": "剪定の資格"
+  },
+  {
     "href": "/area/chiba/",
     "label": "資格と許可の確認方法"
   },

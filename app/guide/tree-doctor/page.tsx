@@ -258,6 +258,7 @@ export default function TreeDoctorPage() {
           { href: "/guide/pine-care/", label: "庭の松の手入れ" },
           { href: "/guide/zouen-ginoushi/", label: "造園技能士とは" },
           { href: "/guide/zouen-sekou-kanri/", label: "造園施工管理技士とは" },
+          { href: "/guide/tree-doctor-exam/", label: "樹木医になるには" },
           { href: "/guide/tree-size-reduction/", label: "大きくなりすぎた庭木を小さくする" },
         ]}
       />

@@ -238,6 +238,7 @@ export default function SilverCenterPage() {
           { href: "/guide/garden-safety/", label: "庭作業の事故を防ぐ" },
           { href: "/guide/garden-downsizing/", label: "庭じまいという選択" },
           { href: "/guide/silver-center-pine/", label: "シルバー人材センターに松の剪定を頼む料金" },
+          { href: "/guide/silver-center-weeding/", label: "シルバー人材センターに草むしり・草刈りを頼む料金" },
         ]}
       />
 

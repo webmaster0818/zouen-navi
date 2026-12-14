@@ -312,6 +312,10 @@ export default function ZouenSekouKanriPage() {
     "label": "造園技能士とは"
   },
   {
+    "href": "/guide/zouen-kouji-gyou/",
+    "label": "造園工事業とは"
+  },
+  {
     "href": "/guide/tree-doctor/",
     "label": "樹木医に相談する場面"
   },
