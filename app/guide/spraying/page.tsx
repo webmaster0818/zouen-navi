@@ -179,7 +179,7 @@ const faqs = [
   },
   {
     q: "散布の費用や、おすすめの薬剤を知りたいです。",
-    a: "本ページでは、特定の薬剤や料金は扱っていません。どの薬剤が使用できるかは、木の種類と発生している病害虫によって決まり、ラベルの適用で確認するものです。作業の費用の考え方は料金のページで解説しています。業者に依頼する場合は、使用する薬剤の名称と適用を作業前に提示してもらってください。",
+    a: "本ページでは、特定の薬剤や料金は扱っていません。どの薬剤が使用できるかは、木の種類と発生している病害虫によって決まり、ラベルの適用で確認するものです。消毒の料金は、庭木の消毒を業者に頼む費用のページで公式の料金表示を比べています。業者に依頼する場合は、使用する薬剤の名称と適用を作業前に提示してもらってください。",
   },
 ];
 
@@ -439,6 +439,10 @@ export default function SprayingPage() {
           <Link href="/service/maintenance/" className="text-primary underline underline-offset-2 mx-1">
             庭木の年間メンテナンスカレンダー
           </Link>
+          、消毒の料金は
+          <Link href="/guide/garden-tree-spraying-cost/" className="text-primary underline underline-offset-2 mx-1">
+            庭木の消毒を業者に頼む費用
+          </Link>
           、作業の費用の考え方は
           <Link href="/cost/price/" className="text-primary underline underline-offset-2 mx-1">
             庭工事の料金相場
@@ -492,6 +496,7 @@ export default function SprayingPage() {
         <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           {[
             { href: "/guide/pest-disease/", label: "庭木の害虫と病気の見分け方" },
+            { href: "/guide/garden-tree-spraying-cost/", label: "庭木の消毒を業者に頼む費用" },
             { href: "/guide/garden-safety/", label: "庭作業の事故を防ぐ" },
             { href: "/guide/neighbor-branch/", label: "越境した枝と根" },
             { href: "/service/maintenance/", label: "庭木の年間メンテナンスカレンダー" },

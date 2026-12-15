@@ -60,6 +60,7 @@ export const GUIDE_LINKS = [
   { href: "/guide/tree-doctor-exam/", label: "樹木医になるには" },
   { href: "/guide/sentei-shikaku/", label: "剪定の資格" },
   { href: "/guide/garden-designer-shikaku/", label: "ガーデンデザイナーの資格" },
+  { href: "/guide/garden-tree-spraying-cost/", label: "庭木の消毒を業者に頼む費用" },
   { href: "/guide/gardener-daily-rate/", label: "植木屋・庭師の日当の目安" },
   { href: "/review/", label: "口コミ・評判まとめ" },
 ];
