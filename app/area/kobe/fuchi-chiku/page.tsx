@@ -29,9 +29,9 @@ const c: SubsidyConfig = {
   crumb: "風致地区の伐採許可",
   title: TITLE,
   jsonLdDescription: "神戸市の風致地区内で木竹を伐採する場合の許可について、高さ1.5メートルの目安、許可不要となる場合、許可の基準、必要書類（木竹伐採設計説明書・伐採計画図）、標準処理期間、完了届、問い合わせ先を、神戸市「風致地区の許可基準」と「風致地区内行為許可申請のあらまし（第10版）」にもとづいて整理しています。",
-  updatedIso: "2026-11-18",
-  updatedLabel: "2026年11月18日",
-  checked: "2026年11月18日",
+  updatedIso: "2026-12-15",
+  updatedLabel: "2026年12月15日",
+  checked: "2026年11月18日（木の枝の出し方は2026年12月15日）",
   lead: [
     "神戸市の風致地区内で木竹の伐採を行う際は、「風致地区内における建築等の規制に関する条例」にもとづき、市長の許可が必要です。" +
       "市のページ「風致地区の許可基準」は、高さ1.5メートル以上の木竹を伐採する際には基本的に許可が必要としています。",
@@ -66,6 +66,22 @@ const c: SubsidyConfig = {
       cardsAlt: true,
     },
     {
+      id: "sb-kobe-eda",
+      title: "伐採・剪定で出た枝の出し方（神戸市）",
+      body: (
+        <P>
+          神戸市のよくある質問では、植木の剪定枝などの木の枝は「燃えるごみ」とされています。地域で決められたクリーンステーションに、週2回決められた曜日の朝5:00〜8:00までに出します。
+        </P>
+      ),
+      cards: [
+        { h: "切り方と袋", b: "複数出すときは50cm以下に切ってから指定袋に入れます。一袋に入れる量は5kgまでです。" },
+        { h: "太い枝・幹", b: "太い枝・幹は「大型ごみ」として出します。" },
+        { h: "一度に大量に出さない", b: "市は一度に大量に出さないよう案内しています。伐採で多量の枝や幹が出る場合は、引き取りを見積もりに含めるかを業者と決めておきます。" },
+      ],
+      cardsAlt: true,
+      note: "出典：神戸市FAQ「「木の枝（植木の剪定枝など）」は何ごみで捨てればいいですか？」（更新日時 2026/06/02）。2026年12月15日確認。",
+    },
+    {
       id: "sb-request",
       title: "伐採を業者に頼むときに伝える事項",
       cards: [
@@ -94,6 +110,7 @@ const c: SubsidyConfig = {
     { org: "神戸市", title: "風致地区の許可基準", url: "https://www.city.kobe.lg.jp/a53249/kurashi/machizukuri/flower/midoriseido/fuchi_kyokakijun.html" },
     { org: "神戸市", title: "風致地区内行為許可申請のあらまし（第10版・PDF）", url: "https://www.city.kobe.lg.jp/documents/22905/fuchiaramashi10.pdf" },
     { org: "神戸市", title: "風致地区の許可申請などの様式", url: "https://www.city.kobe.lg.jp/a53249/kurashi/machizukuri/flower/midoriseido/fuchi_sinsei.html" },
+    { org: "神戸市", title: "「木の枝（植木の剪定枝など）」は何ごみで捨てればいいですか？", url: "https://faq.city.kobe.lg.jp/faq/show/1959?site_domain=default" },
   ],
   related: [
     { href: "/area/kobe/", label: "神戸の造園・庭の手入れ業者" },
