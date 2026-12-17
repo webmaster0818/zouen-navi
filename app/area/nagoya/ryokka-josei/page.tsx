@@ -4,7 +4,7 @@ import SubsidyPage, { type SubsidyConfig } from "@/app/components/SubsidyPage";
 import { L, P } from "@/app/components/GuideParts";
 
 const PAGE_URL = "https://zouen-navi.com/area/nagoya/ryokka-josei/";
-const TITLE = "名古屋市のみどりの補助金で生垣をつくる｜生垣のみは延長15m以上・1m当たり5千円以内、令和8年度の締切";
+const TITLE = "名古屋市のみどりの補助金で生垣をつくる｜生垣のみは延長15m以上・1m当たり5千円以内、令和8年度の受付は終了";
 const DESC =
   "名古屋市の「みどりの補助金（民有地緑化助成事業）」は、生垣設置のみの場合、延長15m以上・接道緑化率60％以上が条件で、工事費の2分の1以内かつ1m当たり5千円以内を助成します。令和8年度の受付は終了しています（2026年12月17日確認）。次の募集に向けた手続きの順序と業者への伝え方を整理します。";
 
