@@ -8,8 +8,8 @@ import {
 } from "@/app/components/GuideParts";
 
 const PAGE_URL = "https://zouen-navi.com/guide/hedge-subsidy/";
-const UPDATED_LABEL = "2026年11月10日";
-const UPDATED_ISO = "2026-11-10";
+const UPDATED_LABEL = "2026年12月17日";
+const UPDATED_ISO = "2026-12-17";
 const TITLE = "政令市・中核市の生垣・緑化助成の一覧｜金額・条件・申請の順番（2026年11月1日確認）";
 const DESC =
   "政令市10市と中核市6市の生垣・庭木の植栽の助成、23市の保存樹の助成を、各市・外郭団体の公式ページで2026年11月1日・3日・4日・6日・9日に確認した内容で一覧にしました。助成額、延長や高さの条件、申請先、着工前の申請などの共通の注意点を整理します。";
@@ -47,7 +47,7 @@ const hedgeRows: Row[] = [
   { city: "川崎市", href: "/area/kawasaki/ikegaki-josei/", name: "生垣づくり助成", amount: "新設経費・塀撤去費それぞれの1/2（1m当たり5,000円以内、延長100mまで）", cond: "公道に面する場所。延長5m以上、樹高80cm以上、1m当たり3本以上が基本", where: "川崎市公園緑地協会" },
   { city: "相模原市", href: "/area/sagamihara/ikegaki-josei/", name: "生垣設置奨励金", amount: "1m当たり5,000円。戸建は限度額10万円、共同住宅は30万円", cond: "市街化区域等の住宅。幅4m以上の公道等に面し、延長3m以上、高さおおむね90cm以上", where: "相模原市まち・みどり公社" },
   { city: "新潟市", href: "/area/niigata/ryokuchi-kyotei/", name: "生垣等設置費補助金", amount: "工事費の1/2、上限5万円", cond: "緑地協定の区域・緑化地区に限る。延長3m以上、高さ1.0m以上、1m当たり2本以上", where: "各区役所建設課" },
-  { city: "名古屋市", href: "/area/nagoya/ryokka-josei/", name: "みどりの補助金（民有地緑化助成事業）", amount: "生垣のみは工事費の1/2以内かつ1m当たり5千円以内（総額3万円以上500万円以下）", cond: "生垣のみは延長15m以上・接道緑化率60％以上。令和8年度の事前相談は11月30日まで", where: "名古屋市緑地維持課" },
+  { city: "名古屋市", href: "/area/nagoya/ryokka-josei/", name: "みどりの補助金（民有地緑化助成事業）", amount: "生垣のみは工事費の1/2以内かつ1m当たり5千円以内（総額3万円以上500万円以下）", cond: "生垣のみは延長15m以上・接道緑化率60％以上。令和8年度の受付は終了（2026年12月17日確認）", where: "名古屋市緑地維持課" },
   { city: "浜松市", href: "/area/hamamatsu/ikegaki-naegi/", name: "風致地区内住宅生垣用苗木交付制度", amount: "苗木の現物交付（1mにつき3本まで、合計100本まで）", cond: "風致地区内の戸建て住宅。延長が連続して2m以上、1mにつき2本以上", where: "浜松市緑政課" },
   { city: "福岡市", href: "/area/fukuoka/ryokka-josei/", name: "緑化助成事業（福岡市緑のまちづくり協会）", amount: "道路から見える範囲の緑化施工費用の1/2（1m²当たりの限度あり、上限20万円）。ブロック塀の撤去費用は対象外", cond: "市内の戸建住宅。幅員4m以上の公衆用道路から見える新たな緑化（単木・生垣など）で緑化面積5m²以上。受付は4月1日〜2月15日", where: "福岡市緑のまちづくり協会" },
   { city: "熊本市", href: "/area/kumamoto/tsunagari-mori/", name: "つながりの森づくり補助金", amount: "生垣は1m当たり3,500円と見積額の1/2の低いほう（上限7万円、緑化重点地区10万円）。樹木は樹高別に1本5,000〜25,000円（個人住宅上限10万円）", cond: "生垣は樹高1m以上・延長5m以上。個人住宅の樹木は高さ2m以上を3本以上。申請は各年度4月1日〜2月28日", where: "熊本市花とみどり協働課" },
