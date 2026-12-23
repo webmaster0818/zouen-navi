@@ -29,15 +29,15 @@ const c: SubsidyConfig = {
   crumb: "名木古木の助成",
   title: TITLE,
   jsonLdDescription: "横浜市の名木古木保存事業の指定基準と、樹木診断・治療・管理への助成の内容・申請期限を、市の公式ページにもとづいて整理しています。",
-  updatedIso: "2026-11-03",
-  updatedLabel: "2026年11月3日",
-  checked: "2026年11月3日",
+  updatedIso: "2026-12-23",
+  updatedLabel: "2026年12月23日",
+  checked: "2026年12月23日",
   lead: [
     "横浜市には、古くから町の象徴として親しまれてきた樹木を「名木古木」に指定し、診断・治療・剪定などの管理の費用を助成する制度があります。" +
       "市のページによると、令和7年10月1日現在で1025件の樹木が名木古木に指定されています。",
     "対象は指定を受けた樹木に限られ、一般の庭木の剪定には使えません。敷地に樹齢の長い大木がある場合や、すでに指定を受けている場合に、" +
       "剪定や樹木医の診断を業者に頼む前に確認しておきたい制度です。本ページでは、横浜市の「名木古木保存事業について」「名木古木の指定について」" +
-      "「名木古木の助成について」（いずれも2026年11月3日確認）の記載をもとに整理します。",
+      "「名木古木の助成について」（いずれも2026年12月23日確認）の記載をもとに整理します。",
   ],
   factsTitle: "制度の要点",
   facts: [
@@ -50,7 +50,7 @@ const c: SubsidyConfig = {
     { k: "問い合わせ", v: "横浜市 みどり環境局公園緑地部環境活動事業課（電話 045-671-3447）" },
   ],
   factsNote:
-    "出典：横浜市「名木古木の助成について」「名木古木の指定について」「名木古木保存事業について」（いずれも最終更新日 2026年4月16日、2026年11月3日確認）。",
+    "出典：横浜市「名木古木の助成について」「名木古木の指定について」「名木古木保存事業について」（いずれも最終更新日 2026年4月16日、2026年12月23日確認）。",
   sections: [
     {
       id: "sb-criteria",
@@ -70,6 +70,23 @@ const c: SubsidyConfig = {
       ],
       cardsAlt: true,
       note: "「地域の木」は、樹齢おおむね30年以上で地域の景観を形成し、地域の自治会等からの推薦があることなどが条件です。",
+    },
+    {
+      id: "sb-ward",
+      title: "名木古木の区別の件数と多い樹種（1025件の内訳）",
+      body: (
+        <P>
+          令和7年10月1日現在の指定1025件を区別に見ると、港北区が121件で最も多く、旭区86件、金沢区79件、磯子区76件、緑区75件、中区74件、青葉区72件が続きます。
+          樹種はイチョウ184件とケヤキ159件で、全体の約3分の1を占めます。
+        </P>
+      ),
+      cards: [
+        { h: "60件台・50件台の区", b: "都筑区63件、神奈川区60件、戸塚区60件、鶴見区51件、港南区51件です。" },
+        { h: "40件未満の区", b: "泉区37件、保土ケ谷区33件、南区29件、栄区20件、瀬谷区20件、西区18件です。" },
+        { h: "3位以下の樹種", b: "クスノキ75件、スダジイ68件、タブノキ64件、シラカシ55件、カヤ40件、カキノキ24件、アカガシ22件、モチノキ17件です。" },
+      ],
+      cardsAlt: true,
+      note: "出典：横浜市「名木古木に指定されている樹木一覧」（最終更新日 2026年4月16日、2026年12月23日確認）。樹種の割合は同ページの件数から本ページで計算したものです。所有者の同意が得られた樹木は、同ページの区ごとの一覧表と位置図で所在地を確認できます。",
     },
     {
       id: "sb-amount",
@@ -138,12 +155,14 @@ const c: SubsidyConfig = {
     { org: "横浜市", title: "名木古木の助成について", url: "https://www.city.yokohama.lg.jp/kurashi/machizukuri-kankyo/midori-koen/midori_up/3ryokuka/meiboku_koboku/meiboku_jyosei.html" },
     { org: "横浜市", title: "名木古木の指定について", url: "https://www.city.yokohama.lg.jp/kurashi/machizukuri-kankyo/midori-koen/midori_up/3ryokuka/meiboku_koboku/meiboku_shitei.html" },
     { org: "横浜市", title: "名木古木保存事業について", url: "https://www.city.yokohama.lg.jp/kurashi/machizukuri-kankyo/midori-koen/midori_up/3ryokuka/meiboku_koboku/meibokukoboku.html" },
+    { org: "横浜市", title: "名木古木に指定されている樹木一覧", url: "https://www.city.yokohama.lg.jp/kurashi/machizukuri-kankyo/midori-koen/midori_up/3ryokuka/meiboku_koboku/meiboku_ichiran.html" },
   ],
   related: [
     { href: "/guide/hedge-subsidy/", label: "政令市・中核市の生垣・緑化助成の一覧" },
     { href: "/area/yokohama/", label: "横浜の造園・庭の手入れ業者" },
     { href: "/area/yokohama/ikegaki-josei/", label: "横浜市の生垣設置助成" },
     { href: "/guide/tree-doctor/", label: "樹木医への相談" },
+    { href: "/service/pruning/", label: "横浜の自宅の庭木など、名木古木以外の剪定を業者に頼むとき：費用と時期" },
   ],
   cta: "名木古木の剪定や診断に助成を使う場合は、申請期限（毎年度12月末）と同じ種類の助成は3年間に一度という条件を確認してから、業者に見積もりを依頼してください。",
 };
