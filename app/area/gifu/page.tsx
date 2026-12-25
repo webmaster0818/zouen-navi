@@ -6,8 +6,8 @@ import AreaCompanyTable, { findReview, infoValue } from "@/app/components/AreaCo
 import AreaLinks from "@/app/components/AreaLinks";
 
 const PAGE_URL = "https://zouen-navi.com/area/gifu/";
-const UPDATED_LABEL = "2026年9月30日";
-const UPDATED_ISO = "2026-09-30";
+const UPDATED_LABEL = "2026年12月25日";
+const UPDATED_ISO = "2026-12-25";
 const TITLE = "岐阜の造園・庭の手入れ業者の選び方｜返信がない場合の待ち方と対応";
 
 export const metadata: Metadata = {
@@ -42,7 +42,7 @@ const picks = ["kurashi-market", "oniwa-madoguchi", "houzz"] as const;
 
 const pickReasons: Record<string, string> = {
   "kurashi-market":
-    "見積もりを取らずに料金が決まる形式で、サービスごとに料金が表示されています。金額を決めるためのやり取りが少ない構成のため、見積もりの返信を待つ時間が発生しにくい特徴があります。完了後に口コミ・評価を投稿でき、万一に備えた損害賠償補償制度も用意されています。",
+    "見積もりを取らずに料金が決まる形式で、サービスごとに料金が表示されています。金額を決めるためのやり取りが少ない構成のため、見積もりの返信を待つ時間が発生しにくい特徴があります。完了後に口コミ・評価を投稿できます。損害賠償補償制度は2026年12月31日午後4時までのため、予約の前に、店舗が加入する保険をご確認ください（2026年12月25日確認）。",
   "oniwa-madoguchi":
     "「ガーデン業者サーチ」で全国の造園・園芸・外構業者を探せる情報・比較サイトです。依頼者が業者を選んで直接連絡する形式のため、連絡経路が一本化され、どこで連絡が止まっているかを把握しやすくなります。運営は株式会社ガーデンメーカー（愛知県稲沢市馬場1-96）で、庭の手入れ専門の全国チェーン「smileガーデン」も展開しています。",
   "houzz":
@@ -462,7 +462,7 @@ export default function AreaGifuPage() {
           掲載サービスを比較する
         </Link>
         <p className="mt-3 text-xs text-text-muted">
-          本ページにはPR（広告）を含む場合があります。掲載情報は{UPDATED_LABEL}時点のものです。
+          本ページにはPR（広告）を含む場合があります。掲載情報は、個別に確認日を記載したものを除き2026年9月30日時点のものです。
         </p>
       </div>
     </article>

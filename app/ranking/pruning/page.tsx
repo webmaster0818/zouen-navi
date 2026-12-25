@@ -118,7 +118,7 @@ export default function PruningRankingPage() {
         </div>
 
         <p className="text-sm text-gray-600 mb-8">
-          くらしのマーケットの口コミの見方・損害賠償補償・キャンセル料は
+          くらしのマーケットの口コミの見方・損害賠償補償制度（2026年12月31日午後4時まで）・キャンセル料は
           <Link href="/review/kurashi-market/" className="text-[#15803D] underline underline-offset-2">くらしのマーケットの評判と口コミ</Link>
           で解説しています。
         </p>

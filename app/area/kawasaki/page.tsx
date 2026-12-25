@@ -6,8 +6,8 @@ import AreaCompanyTable, { findReview, infoValue } from "@/app/components/AreaCo
 import AreaLinks from "@/app/components/AreaLinks";
 
 const PAGE_URL = "https://zouen-navi.com/area/kawasaki/";
-const UPDATED_LABEL = "2026年9月25日";
-const UPDATED_ISO = "2026-09-25";
+const UPDATED_LABEL = "2026年12月25日";
+const UPDATED_ISO = "2026-12-25";
 const TITLE = "川崎の造園・庭の手入れ業者の選び方｜作業完了日の確認と手直しの依頼方法";
 
 export const metadata: Metadata = {
@@ -45,7 +45,7 @@ const pickReasons: Record<string, string> = {
   "oniwa-master":
     "自社では施工せず、要望に合う業者を無料で紹介する仕組みで、受付は24時間365日とされています。運営は株式会社アシストです。紹介型であるため、作業した会社とのやり取りが進まない場合に、紹介元の窓口に相談できる点が利点です。公式サイトに掲載されている口コミは過去分が中心のため、現在の対応内容は見積もりの際にご確認ください。",
   "kurashi-market":
-    "地域の登録業者を検索して依頼する仕組みで、作業の完了後に利用者が口コミ・評価を投稿できます。評価が後から残る仕組みは、作業完了後のやり取りにも関係します。損害賠償補償制度も用意されています。ただし、キャンセル処理や業者の遅刻など、トラブル時の運営対応に不満を示す口コミもあります。制度の対象範囲と連絡先は、申し込む前にご確認ください。",
+    "地域の登録業者を検索して依頼する仕組みで、作業の完了後に利用者が口コミ・評価を投稿できます。評価が後から残る仕組みは、作業完了後のやり取りにも関係します。損害賠償補償制度は2026年12月31日午後4時までのため、予約の前に、店舗が加入する保険をご確認ください（2026年12月25日確認）。また、キャンセル処理や業者の遅刻など、トラブル時の運営対応に不満を示す口コミもあります。トラブル時の連絡先は、申し込む前にご確認ください。",
 };
 
 const inspectPoints = [
@@ -395,7 +395,7 @@ export default function AreaKawasakiPage() {
           掲載サービスを比較する
         </Link>
         <p className="mt-3 text-xs text-text-muted">
-          本ページにはPR（広告）を含む場合があります。掲載情報は{UPDATED_LABEL}時点のものです。
+          本ページにはPR（広告）を含む場合があります。掲載情報は、個別に確認日を記載したものを除き2026年9月25日時点のものです。
         </p>
       </div>
     </article>

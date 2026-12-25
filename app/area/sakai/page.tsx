@@ -6,8 +6,8 @@ import AreaCompanyTable, { findReview, infoValue } from "@/app/components/AreaCo
 import AreaLinks from "@/app/components/AreaLinks";
 
 const PAGE_URL = "https://zouen-navi.com/area/sakai/";
-const UPDATED_LABEL = "2026年9月25日";
-const UPDATED_ISO = "2026-09-25";
+const UPDATED_LABEL = "2026年12月25日";
+const UPDATED_ISO = "2026-12-25";
 const TITLE = "堺の造園・庭の手入れ業者の選び方｜認識の相違に備える記録の残し方";
 
 export const metadata: Metadata = {
@@ -98,7 +98,7 @@ const outside = [
   },
   {
     h: "補償や保険が関わる場合",
-    b: "作業中に物品が破損した、隣家に被害が及んだといった場合は、どの保険が適用されるかという問題になります。掲載サービスの中には、損害賠償補償制度を設けていると公表しているものや、請負賠償保険に加入していると公表しているものがあります。適用の条件と範囲は各社で異なるため、内容は各社にご確認ください。",
+    b: "作業中に物品が破損した、隣家に被害が及んだといった場合は、どの保険が適用されるかという問題になります。掲載サービスの中には、請負賠償保険に加入していると公表しているものがあります。くらしのマーケットの損害賠償補償制度は2026年12月31日午後4時までです（2026年12月25日確認）。適用の条件と範囲は各社で異なるため、内容は各社にご確認ください。",
   },
   {
     h: "記録がなければ、どの窓口でも解決が進みにくくなります",
@@ -452,7 +452,7 @@ export default function AreaSakaiPage() {
           掲載サービスを比較する
         </Link>
         <p className="mt-3 text-xs text-text-muted">
-          本ページにはPR（広告）を含む場合があります。掲載情報は{UPDATED_LABEL}時点のものです。
+          本ページにはPR（広告）を含む場合があります。掲載情報は、個別に確認日を記載したものを除き2026年9月25日時点のものです。
         </p>
       </div>
     </article>

@@ -6,8 +6,8 @@ import AreaCompanyTable, { findReview, infoValue } from "@/app/components/AreaCo
 import AreaLinks from "@/app/components/AreaLinks";
 
 const PAGE_URL = "https://zouen-navi.com/area/sendai/";
-const UPDATED_LABEL = "2026年9月20日";
-const UPDATED_ISO = "2026-09-20";
+const UPDATED_LABEL = "2026年12月25日";
+const UPDATED_ISO = "2026-12-25";
 const TITLE = "仙台の造園・庭の手入れ業者の選び方｜立ち会いができない場合の依頼方法";
 
 export const metadata: Metadata = {
@@ -42,7 +42,7 @@ const pickReasons: Record<string, string> = {
   "oniwa-master":
     "受付は24時間365日で、自社では施工せず、要望に合う業者を無料で紹介する形式です。遠方から連絡する場合、日中に電話をかけ直す時間がないことも多いため、受付時間の制約が少ない窓口は相談を始めやすくなります。",
   "kurashi-market":
-    "作業内容ごとに料金が事前に表示され、見積もりを取らずに依頼内容を確定できます。現地に立ち会って見積もりを受け取ることが難しい場合、条件が事前に確定する形式は判断しやすい構成です。完了後に口コミを投稿でき、損害賠償補償制度も設けられています。",
+    "作業内容ごとに料金が事前に表示され、見積もりを取らずに依頼内容を確定できます。現地に立ち会って見積もりを受け取ることが難しい場合、条件が事前に確定する形式は判断しやすい構成です。完了後に口コミを投稿できます。損害賠償補償制度は2026年12月31日午後4時までのため、予約の前に、店舗が加入する保険をご確認ください（2026年12月25日確認）。",
   epark:
     "「植木屋・造園業者・庭師」のカテゴリから業者を探すことができ、各業者のページに料金表・営業時間・対応エリア・利用者の声が掲載されています。電話で予約できる窓口のため、現地の状況を口頭で補足しながら進めたい場合に適しています。",
 };
@@ -358,7 +358,7 @@ export default function AreaSendaiPage() {
           掲載サービスを比較する
         </Link>
         <p className="mt-3 text-xs text-text-muted">
-          本ページにはPR（広告）を含む場合があります。掲載情報は{UPDATED_LABEL}時点のものです。
+          本ページにはPR（広告）を含む場合があります。掲載情報は、個別に確認日を記載したものを除き2026年9月20日時点のものです。
         </p>
       </div>
     </article>

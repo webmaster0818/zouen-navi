@@ -6,8 +6,8 @@ import AreaCompanyTable, { findReview, infoValue } from "@/app/components/AreaCo
 import AreaLinks from "@/app/components/AreaLinks";
 
 const PAGE_URL = "https://zouen-navi.com/area/shizuoka/";
-const UPDATED_LABEL = "2026年9月25日";
-const UPDATED_ISO = "2026-09-25";
+const UPDATED_LABEL = "2026年12月25日";
+const UPDATED_ISO = "2026-12-25";
 const TITLE = "静岡の造園・庭の手入れ業者の選び方｜問い合わせ手段の選び方と最初のやり取り";
 
 export const metadata: Metadata = {
@@ -43,7 +43,7 @@ const pickReasons: Record<string, string> = {
   "epark":
     "「植木屋・造園業者・庭師」のカテゴリから業者を探すことができ、各業者のページに料金表・営業時間・対応エリア・利用者の声が掲載されています。電話で予約できる窓口のため、文字で伝えにくい状況を口頭で補足しながら進めたい場合に適しています。業者ごとに営業時間が掲載されているため、連絡すべき時間帯を事前に確認できます。",
   "kurashi-market":
-    "作業内容ごとに料金が事前に表示され、見積もりを取らずに依頼内容を確定できます。最初のやり取りを省いて進められる形式で、依頼する作業が明確な場合は手間が少なくなります。完了後に口コミを投稿でき、損害賠償補償制度も設けられています。",
+    "作業内容ごとに料金が事前に表示され、見積もりを取らずに依頼内容を確定できます。最初のやり取りを省いて進められる形式で、依頼する作業が明確な場合は手間が少なくなります。完了後に口コミを投稿できます。損害賠償補償制度は2026年12月31日午後4時までのため、予約の前に、店舗が加入する保険をご確認ください（2026年12月25日確認）。",
   "oniwa-madoguchi":
     "造園・剪定・伐採・草刈りなどの情報発信と、全国の業者を検索できる機能を持つ情報・比較サイトです。問い合わせの前に、どのような作業があり、どのような業者が候補になるかを確認する用途に適しています。運営元は庭の手入れ専門の全国チェーンも展開しています。",
 };
@@ -402,7 +402,7 @@ export default function AreaShizuokaPage() {
           掲載サービスを比較する
         </Link>
         <p className="mt-3 text-xs text-text-muted">
-          本ページにはPR（広告）を含む場合があります。掲載情報は{UPDATED_LABEL}時点のものです。
+          本ページにはPR（広告）を含む場合があります。掲載情報は、個別に確認日を記載したものを除き2026年9月25日時点のものです。
         </p>
       </div>
     </article>

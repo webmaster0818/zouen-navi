@@ -6,8 +6,8 @@ import AreaCompanyTable, { findReview, infoValue } from "@/app/components/AreaCo
 import AreaLinks from "@/app/components/AreaLinks";
 
 const PAGE_URL = "https://zouen-navi.com/area/kumamoto/";
-const UPDATED_LABEL = "2026年9月25日";
-const UPDATED_ISO = "2026-09-25";
+const UPDATED_LABEL = "2026年12月25日";
+const UPDATED_ISO = "2026-12-25";
 const TITLE = "熊本の造園・庭の手入れ業者の選び方｜支払いの方法と契約が決まる時点";
 
 export const metadata: Metadata = {
@@ -42,7 +42,7 @@ const picks = ["kurashi-market", "townlife", "oniwa-110"] as const;
 
 const pickReasons: Record<string, string> = {
   "kurashi-market":
-    "作業内容ごとに料金が事前に表示され、見積もりを取らずに依頼内容を確定できます。金額が確定してから依頼する形式のため、当日に金額の相談が発生しにくい構成です。完了後に口コミを投稿でき、損害賠償補償制度も設けられています。",
+    "作業内容ごとに料金が事前に表示され、見積もりを取らずに依頼内容を確定できます。金額が確定してから依頼する形式のため、当日に金額の相談が発生しにくい構成です。完了後に口コミを投稿できます。損害賠償補償制度は2026年12月31日午後4時までのため、予約の前に、店舗が加入する保険をご確認ください（2026年12月25日確認）。",
   "townlife":
     "希望条件を入力すると、複数社からプランと見積もりを無料で取り寄せられます。プラン請求・見積もりは無料と公表されているため、検討段階で費用が発生しない範囲が明確です。",
   "oniwa-110":
@@ -463,7 +463,7 @@ export default function AreaKumamotoPage() {
           掲載サービスを比較する
         </Link>
         <p className="mt-3 text-xs text-text-muted">
-          本ページにはPR（広告）を含む場合があります。掲載情報は{UPDATED_LABEL}時点のものです。
+          本ページにはPR（広告）を含む場合があります。掲載情報は、個別に確認日を記載したものを除き2026年9月25日時点のものです。
         </p>
       </div>
     </article>

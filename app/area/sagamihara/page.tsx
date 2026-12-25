@@ -6,8 +6,8 @@ import AreaCompanyTable, { findReview, infoValue } from "@/app/components/AreaCo
 import AreaLinks from "@/app/components/AreaLinks";
 
 const PAGE_URL = "https://zouen-navi.com/area/sagamihara/";
-const UPDATED_LABEL = "2026年9月25日";
-const UPDATED_ISO = "2026-09-25";
+const UPDATED_LABEL = "2026年12月25日";
+const UPDATED_ISO = "2026-12-25";
 const TITLE = "相模原の造園・庭の手入れ業者の選び方｜作業当日の立ち会い方";
 
 export const metadata: Metadata = {
@@ -41,7 +41,7 @@ const picks = ["kurashi-market", "houzz", "oniwa-master"] as const;
 
 const pickReasons: Record<string, string> = {
   "kurashi-market":
-    "作業内容ごとに料金が事前に表示され、見積もりを取らずに依頼内容を確定できます。条件が事前に確定しているため、当日に金額や範囲の相談が発生しにくい形式です。完了後に口コミを投稿でき、損害賠償補償制度も設けられています。",
+    "作業内容ごとに料金が事前に表示され、見積もりを取らずに依頼内容を確定できます。条件が事前に確定しているため、当日に金額や範囲の相談が発生しにくい形式です。完了後に口コミを投稿できます。損害賠償補償制度は2026年12月31日午後4時までのため、予約の前に、店舗が加入する保険をご確認ください（2026年12月25日確認）。",
   "houzz":
     "造園・ガーデンデザイナー、エクステリア・外構、植栽の専門家を地域・サービス別に検索でき、事例写真と星評価付きの口コミが掲載されています。仕上がりの写真を事前に確認しておくと、当日に「想定と異なる」という事態が生じにくくなります。2009年に米国で創業し、日本では2015年4月にサービスを開始しています。",
   "oniwa-master":
@@ -402,7 +402,7 @@ export default function AreaSagamiharaPage() {
           掲載サービスを比較する
         </Link>
         <p className="mt-3 text-xs text-text-muted">
-          本ページにはPR（広告）を含む場合があります。掲載情報は{UPDATED_LABEL}時点のものです。
+          本ページにはPR（広告）を含む場合があります。掲載情報は、個別に確認日を記載したものを除き2026年9月25日時点のものです。
         </p>
       </div>
     </article>
