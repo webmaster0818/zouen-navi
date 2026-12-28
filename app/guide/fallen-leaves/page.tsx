@@ -2,22 +2,24 @@ import type { Metadata } from "next";
 import { OG_IMAGES } from "@/app/lib/og";
 import Link from "next/link";
 import Breadcrumb from "@/app/components/Breadcrumb";
+import { DataTable } from "@/app/components/GuideParts";
 
 const PAGE_URL = "https://zouen-navi.com/guide/fallen-leaves/";
-const UPDATED_LABEL = "2026年12月2日";
-const UPDATED_ISO = "2026-12-02";
+const UPDATED_LABEL = "2026年12月28日";
+const UPDATED_ISO = "2026-12-28";
+const META_TITLE = "落ち葉は燃えるゴミ？自治体別の出し方と吹き溜まり対策｜焼却は原則禁止";
 const TITLE = "庭の落ち葉の処理と吹き溜まり対策｜可燃ごみでの出し方・焼却の規制・集め方";
 
 export const metadata: Metadata = {
-  title: TITLE,
+  title: META_TITLE,
   description:
-    "庭の落ち葉は、多くの自治体で可燃ごみとして出せます（量の上限あり）。庭で燃やすことは廃棄物処理法で原則禁止です。吹き溜まりは壁際・門の内側など毎年同じ場所にできるため、そこと雨樋・側溝を優先して片づけます。",
+    "落ち葉は、大阪市・名古屋市・杉並区・武蔵村山市では燃えるゴミ（可燃ごみ・普通ごみ）として出せます。袋の指定と一度に出せる量は市区町村で違います。5市区の出し方の比較と、壁際や門の内側にできる吹き溜まりの対策をご説明します。",
   alternates: { canonical: PAGE_URL },
   openGraph: {
     images: OG_IMAGES,
     type: "article",
     url: PAGE_URL,
-    title: TITLE,
+    title: META_TITLE,
     description:
       "庭の落ち葉の処分方法（可燃ごみ・量の上限・焼却の規制）と、吹き溜まりができる場所、集め方を整理しています。",
   },
@@ -26,12 +28,20 @@ export const metadata: Metadata = {
 const toc = [
   { id: "fl-dispose", label: "落ち葉の処理方法（自治体の案内と法律）" },
   { id: "fl-outside", label: "落ち葉が問題となるのは庭の外に出た場合です" },
-  { id: "fl-timing", label: "まとめて一度に行うか、こまめに複数回行うか" },
+  { id: "fl-timing", label: "落ち葉の吹き溜まり対策（溜まる場所と片づける順番）" },
   { id: "fl-tools", label: "集め方と道具の選び方" },
   { id: "fl-use", label: "廃棄せずに活用する場合の条件" },
   { id: "fl-neighbor", label: "近隣との間で生じやすい問題" },
   { id: "fl-reduce", label: "毎年の量を減らすという考え方" },
   { id: "fl-faq", label: "よくある質問" },
+];
+
+const cityRows = [
+  ["大阪市", "普通ごみ", "「木の枝、木の葉」（最大の辺または径が30cm以内）の区分。中身の見える袋に入れ、普通ごみは1回の収集で45リットルの袋3袋程度まで"],
+  ["名古屋市", "可燃ごみ（草木類として資源化できない場合）", "家庭用可燃ごみ指定袋（10・20・45リットル）に入れる。事前申込制の草木類収集は令和8年度分が終了し、令和9年度は未定（2026年12月21日時点の市の案内）"],
+  ["杉並区", "可燃ごみ", "枝・落ち葉・草を合わせて45リットルの袋で3袋まで。4袋以上は有料・申込制"],
+  ["武蔵村山市", "可燃ごみ（燃やせるごみ）", "他の可燃ごみと分け、透明または半透明の袋に入れる。1回に40リットル程度の袋で3袋まで"],
+  ["札幌市", "「枝・葉・草」（収集期間外は燃やせるごみ）", "5月から12月初旬まで（地区により異なります）4週に1回収集。収集期間外は土を落とし、指定ごみ袋に入れて燃やせるごみの日に出す"],
 ];
 
 const disposeRows = [
@@ -191,7 +201,7 @@ const faqs = [
   },
   {
     q: "集めた落ち葉はどう処分すればよいですか。",
-    a: "多くの自治体では可燃ごみとして集積所に出せます。杉並区は、枝・落ち葉・草を合わせて45リットルの袋で3袋までとし、それ以上は清掃事務所への事前相談（有料・申込制）としています。武蔵村山市のように、落ち葉を他の可燃ごみと分けて透明・半透明の袋で出す自治体や、札幌市のように5月から12月初旬まで「枝・葉・草」という別の区分で収集する自治体もあります。このほか、作業を依頼した業者に引き取ってもらう、庭の中で活用するといった方法があります。出せる量やまとめ方は自治体によって異なるため、お住まいの市区町村の案内でご確認ください。庭で燃やすことは廃棄物処理法で原則禁止されており、煙や灰が近隣に及ぶため、この方法は取らないでください。",
+    a: "大阪市・名古屋市・杉並区・武蔵村山市では、可燃ごみ（普通ごみ）として出せます。杉並区は、枝・落ち葉・草を合わせて45リットルの袋で3袋までとし、それ以上は清掃事務所への事前相談（有料・申込制）としています。武蔵村山市のように、落ち葉を他の可燃ごみと分けて透明・半透明の袋で出す自治体や、札幌市のように5月から12月初旬まで「枝・葉・草」という別の区分で収集する自治体もあります。このほか、作業を依頼した業者に引き取ってもらう、庭の中で活用するといった方法があります。出せる量やまとめ方は自治体によって異なるため、お住まいの市区町村の案内でご確認ください。庭で燃やすことは廃棄物処理法で原則禁止されており、煙や灰が近隣に及ぶため、この方法は取らないでください。",
   },
   {
     q: "送風で寄せる道具を使ってもよいですか。",
@@ -243,8 +253,7 @@ export default function FallenLeavesPage() {
           <span>造園ナビ編集部</span>
         </div>
         <p className="text-[15px] leading-8 text-text-secondary">
-          落ち葉が燃えるごみ（可燃ごみ）になるかどうかは、市区町村ごとに決まっています。杉並区と武蔵村山市では、落ち葉は可燃ごみ（燃やせるごみ）として出せます。杉並区は枝・草と合わせて45リットルの袋で3袋まで（4袋以上は有料・申込制）、武蔵村山市は他の可燃ごみと分けて透明または半透明の袋に入れ、1回に40リットル程度の袋で3袋までとしています。
-          一方、札幌市は落ち葉を「枝・葉・草」という別の区分とし、5月から12月初旬まで（地区により異なります）4週に1回収集しています。収集がない12月中旬から4月までは、土を落として指定ごみ袋に入れ「燃やせるごみ」として出せます（いずれも2026年12月2日に各市区の公式ページで確認）。
+          落ち葉は、大阪市・名古屋市・杉並区・武蔵村山市では燃えるゴミ（可燃ごみ・普通ごみ）として出せます。区分と袋の指定、一度に出せる量は市区町村ごとに決まっており、札幌市のように5月から12月初旬まで「枝・葉・草」という別の区分で収集し、収集のない時期だけ燃やせるごみとする市もあります。
           庭で燃やすことは廃棄物処理法で原則禁止されています。
           吹き溜まりは、風向きと建物の形で壁際・門の内側・植え込みの陰・階段の下など毎年同じ場所にできるため、その場所と雨樋・側溝を優先して片づけます。
         </p>
@@ -274,7 +283,13 @@ export default function FallenLeavesPage() {
           落ち葉の処理方法（自治体の案内と法律）
         </h2>
         <p className="text-[15px] leading-8 text-text-secondary mb-5">
-          集めた落ち葉の出し方は自治体ごとに定められています。以下は自治体の案内の例と、焼却に関する法律の規定です。
+          集めた落ち葉の出し方は自治体ごとに定められています。5市区の家庭ごみの区分と出し方は次のとおりです。
+        </p>
+        <div className="mb-5">
+          <DataTable head={["市区", "落ち葉の区分", "袋・量・時期"]} rows={cityRows} min={640} />
+        </div>
+        <p className="text-[15px] leading-8 text-text-secondary mb-5">
+          量が多いときの扱いや、焼却に関する法律の規定は次のとおりです。
         </p>
         <div className="space-y-4">
           {disposeRows.map((x) => (
@@ -286,7 +301,15 @@ export default function FallenLeavesPage() {
           ))}
         </div>
         <p className="text-xs leading-6 text-text-muted mt-3">
-          出典：杉並区「
+          出典：大阪市「
+          <a href="https://www.city.osaka.lg.jp/kankyo/page/0000201907.html" target="_blank" rel="noopener noreferrer" className="underline">品目別収集区分一覧表（50音順）</a>
+          」「
+          <a href="https://www.city.osaka.lg.jp/kankyo/page/0000009139.html" target="_blank" rel="noopener noreferrer" className="underline">普通ごみ収集（収集日：週2回）</a>
+          」、名古屋市「
+          <a href="https://www.city.nagoya.jp/kurashi/gomi/1012183/1033464.html" target="_blank" rel="noopener noreferrer" className="underline">草木類の分け方・出し方</a>
+          」「
+          <a href="https://www.city.nagoya.jp/kurashi/gomi/1012183/1035058/1012201.html" target="_blank" rel="noopener noreferrer" className="underline">可燃ごみの分け方・出し方</a>
+          」、杉並区「
           <a href="https://www.city.suginami.tokyo.jp/s104/716.html" target="_blank" rel="noopener noreferrer" className="underline">可燃ごみの出し方</a>
           」（2026年4月1日更新）、武蔵村山市「
           <a href="https://www.city.musashimurayama.lg.jp/kurashi/gomi/1016435/1016457/1016454/1016467.html" target="_blank" rel="noopener noreferrer" className="underline">可燃ごみ（燃やせるごみ）</a>
@@ -296,7 +319,7 @@ export default function FallenLeavesPage() {
           <a href="https://laws.e-gov.go.jp/law/345AC0000000137" target="_blank" rel="noopener noreferrer" className="underline">廃棄物の処理及び清掃に関する法律</a>
           」第16条の2・同法施行令第14条、仙台市「
           <a href="https://www.city.sendai.jp/shido-jigyo/kurashi/machi/genryo/gomi/haikibutsu/kinshi.html" target="_blank" rel="noopener noreferrer" className="underline">廃棄物の野外焼却は法律で禁止されています</a>
-          」。杉並区・武蔵村山市・札幌市は2026年12月2日、法令・仙台市は2026年10月26日確認。
+          」。大阪市・名古屋市は2026年12月28日、杉並区・武蔵村山市・札幌市は2026年12月2日、法令・仙台市は2026年10月26日確認。
         </p>
       </section>
 
@@ -326,10 +349,10 @@ export default function FallenLeavesPage() {
 
       <section id="fl-timing" className="scroll-mt-20 mb-12">
         <h2 className="text-xl font-bold text-text-primary border-l-4 border-primary pl-3 mb-5">
-          まとめて一度に行うか、こまめに複数回行うか
+          落ち葉の吹き溜まり対策（溜まる場所と片づける順番）
         </h2>
         <p className="text-[15px] leading-8 text-text-secondary mb-5">
-          すべて落葉してから一度に片づけるほうが効率的に思えますが、場所によってはそれでは間に合いません。
+          吹き溜まりは、壁際・門の内側・植え込みの陰・階段の下など、風向きと建物の形によって毎年同じ場所にできます。庭全体を毎回掃くのではなく、吹き溜まりと水の通り道を先に片づけ、残りは落葉が終わってからまとめて集めます。
         </p>
         <ol className="space-y-4">
           {leafTiming.map((x, i) => (
@@ -502,7 +525,7 @@ export default function FallenLeavesPage() {
           掲載サービスを比較する
         </Link>
         <p className="mt-3 text-xs text-text-muted">
-          本ページにはPR（広告）を含む場合があります。掲載情報は{UPDATED_LABEL}時点のものです。
+          本ページにはPR（広告）を含む場合があります。掲載情報は2026年12月28日時点（杉並区・武蔵村山市・札幌市は2026年12月2日、法令・仙台市は2026年10月26日の確認）のものです。
         </p>
       </div>
     </article>

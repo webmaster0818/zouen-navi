@@ -7,21 +7,22 @@ import {
 } from "@/app/components/GuideParts";
 
 const PAGE_URL = "https://zouen-navi.com/guide/sentei-shikaku/";
-const UPDATED_LABEL = "2026年12月14日";
-const UPDATED_ISO = "2026-12-14";
+const UPDATED_LABEL = "2026年12月28日";
+const UPDATED_ISO = "2026-12-28";
+const META_TITLE = "緑地樹木剪定士・街路樹剪定士の受験資格と費用｜剪定の資格の違い";
 const TITLE = "剪定の資格｜街路樹剪定士・緑地樹木剪定士の受験資格と試験・費用、造園技能士との関係";
 const DESC =
-  "剪定の技能を示す資格には、日本造園建設業協会の街路樹剪定士・緑地樹木剪定士があります。街路樹剪定士の受験資格（1級造園技能士・2級取得後2年・実務7年以上）、試験内容、受験料（学科5,500円・実技11,000円）と、緑地樹木剪定士の受講料・受験料を公式ページ（2026年12月14日確認）で整理します。";
+  "緑地樹木剪定士は、有効な街路樹剪定士だけが受講・受験でき、費用は一般で受講料28,600円・受験料7,700円です。街路樹剪定士は1級造園技能士、2級取得後2年以上、実務7年以上のいずれかが受験の条件です。試験内容、更新料、造園技能士との関係を整理します（2026年12月14日確認）。";
 
 export const metadata: Metadata = {
-  title: TITLE,
+  title: META_TITLE,
   description: DESC,
   alternates: { canonical: PAGE_URL },
   openGraph: {
     images: OG_IMAGES,
     type: "article",
     url: PAGE_URL,
-    title: TITLE,
+    title: META_TITLE,
     description: "街路樹剪定士・緑地樹木剪定士の受験資格と試験、費用を日本造園建設業協会の公式ページをもとに整理しています。",
   },
 };
@@ -130,9 +131,9 @@ export default function SenteiShikakuPage() {
       <Breadcrumb items={[{ label: "庭づくりガイド" }, { label: "剪定の資格" }]} />
 
       <GuideHeader title={TITLE} updatedIso={UPDATED_ISO} updatedLabel={UPDATED_LABEL}>
-        剪定の技能を示す資格には、一般社団法人日本造園建設業協会が認定する「街路樹剪定士」と「緑地樹木剪定士」があります。国家検定「技能検定」の造園職種に合格した造園技能士は、街路樹剪定士の受験資格にもなっています。
-        街路樹剪定士の認定試験は、研修会の受講に加え、1級造園技能士、2級造園技能士で取得後2年以上の剪定業務経験、または植栽工事・剪定業務の実務経験7年以上のいずれかが条件です。受験料は学科5,500円・実技11,000円（税込）です。
-        緑地樹木剪定士は、有効な街路樹剪定士が受講・受験できる資格で、公園や緑地の樹木を対象にしています。
+        緑地樹木剪定士と街路樹剪定士は、どちらも一般社団法人日本造園建設業協会が認定する剪定の資格です。緑地樹木剪定士は公園や緑地の樹木を対象とし、受講・受験できるのは有効な街路樹剪定士に限られます。費用は一般で受講料28,600円、受験料7,700円、合格後の登録認定料が11,000円（いずれも税込。登録認定料は有効期限までの期間により減額）です。
+        先に取得する街路樹剪定士の認定試験は、研修会の受講に加え、1級造園技能士、2級造園技能士で取得後2年以上の剪定業務経験、または植栽工事・剪定業務の実務経験7年以上のいずれかが条件です。受験料は学科5,500円・実技11,000円（税込）です。
+        どちらの資格も有効期間は5年間で、街路樹剪定士の更新手続きで両方の資格を更新できます（更新料14,300円）。
       </GuideHeader>
 
       <Toc toc={toc} />
@@ -184,7 +185,7 @@ export default function SenteiShikakuPage() {
       </Section>
 
       <Section id="ss-sources" title="本ページで参照した資料">
-        <SourceList sources={sources} checked={UPDATED_LABEL} />
+        <SourceList sources={sources} checked="2026年12月14日" />
       </Section>
 
       <Related
@@ -200,7 +201,7 @@ export default function SenteiShikakuPage() {
 
       <Cta
         text="試験の日程・受験料は年度ごとに変わることがあります。受験の前に、日本造園建設業協会と各支部の最新の案内を確認してください。"
-        updatedLabel={UPDATED_LABEL}
+        updatedLabel="2026年12月14日"
       />
     </article>
   );

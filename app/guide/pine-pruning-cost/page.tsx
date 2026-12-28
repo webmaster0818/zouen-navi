@@ -2,26 +2,27 @@ import type { Metadata } from "next";
 import { OG_IMAGES } from "@/app/lib/og";
 import Breadcrumb from "@/app/components/Breadcrumb";
 import {
-  After, Bullets, Cards, Cta, FaqList, GuideHeader, L, Note, P, Related, Section, SourceList, Toc, articleJsonLd,
+  After, Bullets, Cards, Cta, DataTable, FaqList, GuideHeader, L, Note, P, Related, Section, SourceList, Toc, articleJsonLd,
   type Faq, type Item, type Source,
 } from "@/app/components/GuideParts";
 
 const PAGE_URL = "https://zouen-navi.com/guide/pine-pruning-cost/";
-const UPDATED_LABEL = "2026年11月22日";
-const UPDATED_ISO = "2026-11-22";
+const UPDATED_LABEL = "2026年12月28日";
+const UPDATED_ISO = "2026-12-28";
+const META_TITLE = "松の剪定料金の相場｜高さ2〜3mは1本16,200〜20,000円、業者20社の中央値18,000円";
 const TITLE = "松の剪定を業者に頼む費用｜高さ別の単価と、掲載業者20社の1本あたりの料金を集計";
 const DESC =
-  "松の剪定を業者に頼む費用を、ミツモアの高さ別の料金相場（2〜3mの松1本 16,200〜20,000円）と、同じページの業者20社の「高さ2〜3mの松1本当たり」の料金（当サイト集計：中央値18,000円・12,000〜24,000円）で整理しました（2026年11月22日確認）。業者を選ぶ際の確認点もご説明します。";
+  "松の剪定料金は、高さ2m以下で1本9,900〜11,000円、2〜3mで16,200〜20,000円、3〜4mで26,100〜31,900円が目安です（ミツモアの料金相場・2026年11月22日確認）。業者20社の料金の集計、本数別の計算例、見積もりの確認点をご説明します。";
 
 export const metadata: Metadata = {
-  title: TITLE,
+  title: META_TITLE,
   description: DESC,
   alternates: { canonical: PAGE_URL },
   openGraph: {
     images: OG_IMAGES,
     type: "article",
     url: PAGE_URL,
-    title: TITLE,
+    title: META_TITLE,
     description: "松の剪定を業者に頼む費用を、高さ別の料金相場と掲載業者20社の料金の集計で整理しています。",
   },
 };
@@ -45,6 +46,12 @@ const heightRows: HeightRow[] = [
   { height: "4〜5m", price: "40,000〜48,400円/本" },
   { height: "5〜6m", price: "55,000〜66,000円/本" },
   { height: "6〜7m", price: "70,000〜82,500円/本" },
+];
+
+const exampleRows = [
+  ["2m以下を2本", "19,800〜22,000円", "9,900円×2本〜11,000円×2本"],
+  ["2〜3mを2本", "32,400〜40,000円", "16,200円×2本〜20,000円×2本"],
+  ["2〜3mを2本と3〜4mを1本", "58,500〜71,900円", "32,400円＋26,100円〜40,000円＋31,900円"],
 ];
 
 type CountRow = { range: string; n: string };
@@ -112,9 +119,9 @@ export default function PinePruningCostPage() {
       <Breadcrumb items={[{ label: "庭づくりガイド" }, { label: "松の剪定を業者に頼む費用" }]} />
 
       <GuideHeader title={TITLE} updatedIso={UPDATED_ISO} updatedLabel={UPDATED_LABEL}>
-        松の剪定を業者に頼む費用は、松の高さで大きく変わります。2026年11月22日に確認したミツモアの料金相場では、高さ2〜3mの松が1本16,200〜20,000円、3〜4mが26,100〜31,900円です。
+        松の剪定料金の目安は、高さ2m以下の松が1本9,900〜11,000円、2〜3mが16,200〜20,000円、3〜4mが26,100〜31,900円です（ミツモアの料金相場・2026年11月22日確認）。
         同じページに掲載されている業者20社の「高さ2〜3mの松1本当たり」の料金を当サイトで集計すると、中央値は18,000円で、20社のうち10社が18,000円でした。
-        本ページでは、高さ別の単価、一般的な庭木との料金の差、業者を選ぶ際の確認点を整理します。
+        本ページでは、高さ別の単価、本数別の計算例、一般的な庭木との料金の差、業者を選ぶ際の確認点を整理します。
       </GuideHeader>
 
       <Toc toc={toc} />
@@ -149,6 +156,10 @@ export default function PinePruningCostPage() {
         <Note>
           高さが1m上がるごとに単価が上がり、3〜4mの松は2〜3mの松の約1.6倍、4〜5mの松は約2.5倍になっています（各帯の下限どうしを当サイトで比較）。
         </Note>
+        <P>
+          お庭に松が複数ある場合は、1本ごとの高さに合わせて単価を足し合わせます。上の表の単価を当サイトで合計した計算例は次のとおりです。枝葉の処分費や出張費などが別にかかるかどうかは、見積もりで確認します。
+        </P>
+        <DataTable head={["松の高さと本数", "合計の目安", "計算"]} rows={exampleRows} min={520} />
       </Section>
 
       <Section id="pp-count" title="掲載業者20社の料金を集計した結果">
@@ -185,7 +196,7 @@ export default function PinePruningCostPage() {
 
       <Section id="pp-other" title="一般的な庭木の剪定料金との差">
         <P last>
-          お庭110番の料金表では、庭木の剪定が3,300円〜/本（税込）、生垣の剪定が1,700円〜/m（税込）と表示されています（2026年11月22日確認）。ミツモアの松の剪定の相場は、最も低い2m以下の帯でも1本9,900円からです。松は芽や葉を1本ずつ整える作業が多く、樹形を保つ技術も必要になるため、ほかの庭木と同じ単価にはならないことが一般的です。見積もりで松だけ単価が高い場合は、松の作業内容（みどり摘み・もみあげなど）の説明を受けておくと安心です。
+          お庭110番の料金表では、庭木の剪定が3,300円〜/本（税込）、生垣の剪定が1,700円〜/m（税込）と表示されています（2026年12月28日確認）。ミツモアの松の剪定の相場は、最も低い2m以下の帯でも1本9,900円からです。松は芽や葉を1本ずつ整える作業が多く、樹形を保つ技術も必要になるため、ほかの庭木と同じ単価にはならないことが一般的です。見積もりで松だけ単価が高い場合は、松の作業内容（みどり摘み・もみあげなど）の説明を受けておくと安心です。
         </P>
       </Section>
 
@@ -209,7 +220,7 @@ export default function PinePruningCostPage() {
       </Section>
 
       <Section id="pp-sources" title="本ページで参照した資料">
-        <SourceList sources={sources} checked={UPDATED_LABEL} />
+        <SourceList sources={sources} checked="お庭110番は2026年12月28日、ほかは2026年11月22日" />
       </Section>
 
       <Related
@@ -225,7 +236,7 @@ export default function PinePruningCostPage() {
 
       <Cta
         text="松の剪定の費用は、高さ・本数・作業の内容で変わります。1本ごとの高さと依頼したい作業を伝えて、複数の業者から見積もりを取ることをおすすめします。"
-        updatedLabel={UPDATED_LABEL}
+        updatedLabel="2026年11月22日（お庭110番の料金は2026年12月28日）"
       />
     </article>
   );
