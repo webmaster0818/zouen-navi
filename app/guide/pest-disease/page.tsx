@@ -359,9 +359,9 @@ export default function PestDiseasePage() {
         <p className="text-xs leading-6 text-text-muted mt-3">
           出典：杉並区「
           <a href="https://www.city.suginami.tokyo.jp/s102/846.html" target="_blank" rel="noopener noreferrer" className="underline">樹木に発生する毛虫</a>
-          」（2024年3月8日更新）、国土交通省北海道開発局 旭川開発建設部「
-          <a href="https://www.hkd.mlit.go.jp/as/douro_keikaku/vkvvn800000013xn-att/ryokuka3_8.pdf" target="_blank" rel="noopener noreferrer" className="underline">道路緑化技術資料（病害虫）</a>
-          」（平成15年度版）。いずれも2026年10月24日確認。
+          」（2024年3月8日更新）、国土交通省北海道開発局 旭川開発建設部「道路緑化技術資料（病害虫）」（平成15年度版。
+          <a href="https://www.hkd.mlit.go.jp/" target="_blank" rel="noopener noreferrer" className="underline">国土交通省北海道開発局ウェブサイト</a>
+          ）。いずれも2026年10月24日確認。
         </p>
       </section>
 
