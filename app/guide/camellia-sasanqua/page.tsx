@@ -2,13 +2,14 @@ import type { Metadata } from "next";
 import { OG_IMAGES } from "@/app/lib/og";
 import Breadcrumb from "@/app/components/Breadcrumb";
 import {
-  After, Bullets, Cards, Cta, FaqList, GuideHeader, L, Note, P, Related, Section, SourceList, Steps, Toc, articleJsonLd,
+  After, Bullets, Cards, Cta, DataTable, FaqList, GuideHeader, L, Note, P, Related, Section, SourceList, Steps, Toc, articleJsonLd,
   type Faq, type Item, type Source,
 } from "@/app/components/GuideParts";
 
 const PAGE_URL = "https://zouen-navi.com/guide/camellia-sasanqua/";
-const UPDATED_LABEL = "2026年11月21日";
-const UPDATED_ISO = "2026-11-21";
+const UPDATED_LABEL = "2026年12月29日";
+const PREV_CHECKED = "2026年11月21日";
+const UPDATED_ISO = "2026-12-29";
 const TITLE = "ツバキ・サザンカの剪定時期と方法｜花芽が付く時期とチャドクガへの注意";
 const DESC =
   "ツバキ・サザンカの剪定は、ツバキが3月〜4月中旬、サザンカが花後〜4月上旬が目安です（江東区資料の表）。花芽は6月中旬〜7月中旬に枝先にでき始めるため、夏以降に枝先を切ると翌年の花が減ります。年2回発生するチャドクガの時期と、見つけた場合の扱い、業者に依頼する際の確認事項を自治体の資料をもとに整理します。";
@@ -28,8 +29,10 @@ export const metadata: Metadata = {
 
 const toc = [
   { id: "cs-time", label: "剪定の時期の目安" },
+  { id: "cs-compare", label: "ツバキとサザンカの違い（開花期・剪定時期・葉）" },
   { id: "cs-bud", label: "夏以降に枝先を切ると花が減る理由" },
   { id: "cs-how", label: "剪定の進め方" },
+  { id: "cs-size", label: "強く切る・小さくするときの切り方" },
   { id: "cs-chadokuga", label: "チャドクガの発生時期と注意点" },
   { id: "cs-found", label: "チャドクガを見つけた場合・触れてしまった場合" },
   { id: "cs-request", label: "業者に依頼する際の確認事項" },
@@ -49,6 +52,33 @@ const timeItems: Item[] = [
   {
     h: "時期は目安です",
     b: "表の注記には、時期はすべて目安であり、天候や日照条件などにより変化すると書かれています。お住まいの地域や木の状態によって前後します。",
+  },
+];
+
+const compareRows: string[][] = [
+  ["剪定時期", "3月〜4月中旬", "花後〜4月上旬"],
+  ["開花期", "11月中旬〜4月下旬", "11月下旬〜1月中旬"],
+  ["花芽ができる時期", "6月中旬〜7月中旬", "6月中旬〜7月中旬"],
+  ["花芽の位置", "枝先（頂芽）", "枝先（頂芽）"],
+  ["葉の見分け方", "サザンカより大きい", "ツバキより小型で、若葉の葉柄に毛がある"],
+];
+
+const sizeItems: Item[] = [
+  {
+    h: "サザンカの強い剪定は、葉がある位置で止めます",
+    b: "新潟県都市緑花センターは、サザンカは強めの剪定も十分可能な樹種としたうえで、できれば葉がある位置で切ること、それよりも、ふところ枝（木の内側に伸びる枝）になるものなど不要な枝を取り除くことが大切と回答しています。",
+  },
+  {
+    h: "ツバキの太い枝は、分かれ目で外します",
+    b: "同センターの回答では、ツバキは剪定に強い樹種ですが、太い枝を途中で切ると、切り口の近くから不定芽が多く出ます。枝分かれの部分で大きい枝を外し、小さい枝を残すと、自然な形に近づきます。",
+  },
+  {
+    h: "高くしたくない木は、目標の高さの少し手前で芯を止めます",
+    b: "ツバキを高木にしたくないという相談に、同センターは、決めた高さになる少し前に芯を止め、その後に伸びた芽のうち、混み合う部分や重なる枝を付け根から外すと回答しています。",
+  },
+  {
+    h: "剪定が遅れた場合は、6月中旬までを目安に急ぎます",
+    b: "6月中旬に寄せられたサザンカの剪定の相談に、同センターは、あまり遅くならないように急いで済ませればよいと回答しています。江東区の資料の表では、花芽ができ始めるのも6月中旬です。",
   },
 ];
 
@@ -107,6 +137,10 @@ const requestItems: Item[] = [
 
 const faqs: Faq[] = [
   {
+    q: "サザンカにつぼみや花がある時期に剪定してもよいですか。",
+    a: "つぼみは枝先に付いているため、枝先を切るとその冬の花が減ります。新潟県都市緑花センターは、花木の剪定は花後すぐが一般的な原則と回答しています。枯れ枝や病気の枝を除き、花が終わってから切ると花を残せます。",
+  },
+  {
     q: "ツバキとサザンカの剪定は、いつ行えばよいですか。",
     a: "江東区の資料の表では、ツバキ類は3月〜4月中旬、サザンカ類は花後〜4月上旬が剪定時期の目安とされています。いずれも花芽分化期が6月中旬〜7月中旬で、花芽は枝先に付くとされているため、花が終わってから夏前までに行います。",
   },
@@ -121,6 +155,19 @@ const faqs: Faq[] = [
   {
     q: "チャドクガの抜け殻にも注意が必要ですか。",
     a: "横浜市衛生研究所によると、幼虫が脱ぎ捨てた外皮にもたくさんの毒針が付いており、風で飛ぶこともあります。毛虫そのものが見えなくなった後も、葉や枝に触れる作業では注意が必要です。",
+  },
+];
+
+const newSources: Source[] = [
+  {
+    org: "公益財団法人 新潟県都市緑花センター",
+    title: "植物Q&Aシステム（サザンカ）",
+    url: "https://www.greenery-niigata.or.jp/useful/qa/system/detail.php?plant_id=268",
+  },
+  {
+    org: "公益財団法人 新潟県都市緑花センター",
+    title: "植物Q&Aシステム（ツバキ）",
+    url: "https://www.greenery-niigata.or.jp/useful/qa/system/detail.php?plant_id=413",
   },
 ];
 
@@ -151,8 +198,8 @@ export default function CamelliaSasanquaPage() {
 
       <GuideHeader title={TITLE} updatedIso={UPDATED_ISO} updatedLabel={UPDATED_LABEL}>
         <strong>サザンカの剪定時期は花後〜4月上旬、ツバキは3月〜4月中旬です。どちらも花芽は6月中旬〜7月中旬に枝先（頂芽）にでき始めるため、剪定は花が終わってから初夏までに済ませます</strong>（江東区の資料の表。開花期はサザンカ11月下旬〜1月中旬、ツバキ11月中旬〜4月下旬。2026年11月21日確認）。
-        ツバキ・サザンカの剪定は、ツバキが3月〜4月中旬、サザンカが花後〜4月上旬が目安です。花芽は6月中旬〜7月中旬に枝先にでき始めるため、夏以降に枝先を切り詰めると翌年の花が減ります。
-        本ページでは、江東区・横浜市・杉並区の資料をもとに、剪定の時期と進め方、年2回発生するチャドクガへの注意、業者に依頼する際の確認事項を整理します。
+        新潟県都市緑花センターも、花木の剪定や切り戻しは花後すぐが一般的な原則で、サザンカやツバキもそれに合わせればよいと回答しています（2026年12月29日確認）。冬に咲くサザンカは花が終わる1月中旬以降、春まで咲くツバキは春の花が終わってから切ると、咲いている花を落とさずに済みます。夏以降に枝先を切り詰めると、翌年の花が減ります。
+        本ページでは、江東区・横浜市・杉並区・新潟県都市緑花センターの資料をもとに、剪定の時期と進め方、年2回発生するチャドクガへの注意、業者に依頼する際の確認事項を整理します。
       </GuideHeader>
 
       <Toc toc={toc} />
@@ -162,6 +209,16 @@ export default function CamelliaSasanquaPage() {
           江東区が街路樹などの維持管理について示した資料には、主な花木の剪定時期と花芽分化期の表（出典：経済調査会「道路植栽の設計・施工・維持管理」）が掲載されています。ツバキ類・サザンカ類の記載は次のとおりです。
         </P>
         <Steps items={timeItems} />
+      </Section>
+
+      <Section id="cs-compare" title="ツバキとサザンカの違い（開花期・剪定時期・葉）">
+        <P>
+          同じツバキ科でも、花が終わる時期が違うため、剪定を始められる時期も変わります。剪定時期・開花期・花芽は江東区の資料の表、葉の違いは新潟県都市緑花センターの回答によります。
+        </P>
+        <DataTable head={["項目", "ツバキ", "サザンカ"]} rows={compareRows} min={520} />
+        <After>
+          どちらの木か分からない場合は、葉の大きさと、若葉の葉柄の毛、花が終わった時期を合わせて確認します。サザンカには春に咲く品種もあると、同センターは回答しています。
+        </After>
       </Section>
 
       <Section id="cs-bud" title="夏以降に枝先を切ると花が減る理由">
@@ -185,6 +242,11 @@ export default function CamelliaSasanquaPage() {
           <L href="/guide/hedge-care/">生垣の手入れ</L>
           で解説しています。
         </After>
+      </Section>
+
+      <Section id="cs-size" title="強く切る・小さくするときの切り方">
+        <P>新潟県都市緑花センターが公開している、サザンカ・ツバキの相談への回答を整理しました。新潟県での回答のため、地域によって時期は前後します。</P>
+        <Cards items={sizeItems} />
       </Section>
 
       <Section id="cs-chadokuga" title="チャドクガの発生時期と注意点">
@@ -217,7 +279,10 @@ export default function CamelliaSasanquaPage() {
       </Section>
 
       <Section id="cs-sources" title="本ページで参照した資料">
-        <SourceList sources={sources} checked={UPDATED_LABEL} />
+        <SourceList sources={newSources} checked={UPDATED_LABEL} />
+        <div className="mt-8">
+          <SourceList sources={sources} checked={PREV_CHECKED} />
+        </div>
       </Section>
 
       <Related

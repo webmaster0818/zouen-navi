@@ -2,16 +2,18 @@ import type { Metadata } from "next";
 import { OG_IMAGES } from "@/app/lib/og";
 import Breadcrumb from "@/app/components/Breadcrumb";
 import {
-  After, Bullets, Cards, Cta, FaqList, GuideHeader, L, Note, P, Related, Section, SourceList, Steps, Toc, articleJsonLd,
+  After, Bullets, Cards, Cta, DataTable, FaqList, GuideHeader, L, Note, P, Related, Section, SourceList, Steps, Toc, articleJsonLd,
   type Faq, type Item, type Source,
 } from "@/app/components/GuideParts";
 
 const PAGE_URL = "https://zouen-navi.com/guide/ume-pruning/";
-const UPDATED_LABEL = "2026年11月1日";
-const UPDATED_ISO = "2026-11-01";
-const TITLE = "梅の剪定時期と方法｜冬の整枝・収穫後の徒長枝と、花を楽しむ木の場合";
+const UPDATED_LABEL = "2026年12月29日";
+const PREV_CHECKED = "2026年11月1日";
+const UPDATED_ISO = "2026-12-29";
+const H1 = "梅の剪定時期と方法｜冬の整枝・収穫後の徒長枝と、花を楽しむ木の場合";
+const TITLE = "梅の剪定の仕方｜剪定時期と方法を冬（11〜1月）・花後・6月・夏の順に整理";
 const DESC =
-  "実を取る梅の剪定は、落葉後からつぼみが膨らむまでの冬が中心で、収穫後には勢いよく伸びた徒長枝をもとから外します（JA尾張中央）。花を楽しむ梅は開花後（3月上旬）が目安です（江東区資料の表）。切る枝の種類、「梅切らぬ馬鹿」の意味、クビアカツヤカミキリの見つけ方と伐採の注意を整理します。";
+  "梅の剪定の仕方を、冬（11〜1月）、極寒期の強い剪定、花後、6〜7月、夏（8〜9月）の時期別の表で整理しました。冬に外す枝と残す枝、徒長枝の扱い、花を楽しむ梅の時期、秋の剪定で花が減った例、クビアカツヤカミキリの見つけ方と伐採の注意も掲載しています。";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -22,12 +24,13 @@ export const metadata: Metadata = {
     type: "article",
     url: PAGE_URL,
     title: TITLE,
-    description: "梅の剪定時期と切る枝、花を楽しむ木の場合の時期、クビアカツヤカミキリへの注意を整理しています。",
+    description: "梅の剪定の仕方を時期別の表で示し、切る枝、花を楽しむ木の場合の時期、クビアカツヤカミキリへの注意を整理しています。",
   },
 };
 
 const toc = [
   { id: "um-purpose", label: "実を取るか、花を楽しむかで時期が変わります" },
+  { id: "um-calendar", label: "時期別の剪定の仕方（冬・花後・6〜7月・夏）" },
   { id: "um-winter", label: "冬の整枝・剪定で外す枝" },
   { id: "um-summer", label: "春から収穫後の手入れ" },
   { id: "um-flower", label: "花を楽しむ梅の剪定時期" },
@@ -36,6 +39,14 @@ const toc = [
   { id: "um-request", label: "業者に依頼する際の確認事項" },
   { id: "um-faq", label: "よくある質問" },
   { id: "um-sources", label: "本ページで参照した資料" },
+];
+
+const calendarRows: string[][] = [
+  ["11〜1月（冬の剪定）", "短い枝や中くらいの枝が出るように整える", "長い枝・徒長枝は、不要なら切り除き、残す枝は先端を切り戻す。混み合う場所は枝を間引く"],
+  ["1〜2月（極寒期）", "強く切って形を整える", "大きく広がった木の形を直す場合"],
+  ["2月末〜3月（花後）", "花を楽しむ鉢植えの梅を切り詰める", "植え替えの前に、花が付いた枝を少し残して切る"],
+  ["6〜7月", "混み合った枝を少し整理する", "中心部に影を作り、風通しを妨げる枝だけにする。骨格を作る剪定は落葉期に行う"],
+  ["8〜9月（夏の剪定）", "真上に伸びた枝と、下向きの枝を外す", "冬の剪定と合わせて年2回の作業になる"],
 ];
 
 const winterItems: Item[] = [
@@ -107,6 +118,14 @@ const requestItems: Item[] = [
 
 const faqs: Faq[] = [
   {
+    q: "梅を6月に剪定してもよいですか。",
+    a: "新潟県都市緑花センターは、6月に伸びた枝の相談に、木の中心部に影を作り風通しを妨げる枝を切るのはよいが、基本的な骨格を作る剪定は落葉期に行うと回答しています。6月は枝の整理にとどめ、形を大きく変える剪定は冬に行います。",
+  },
+  {
+    q: "大きく広がった梅を強く切るなら、いつがよいですか。",
+    a: "新潟県都市緑花センターは、強い剪定をするのであれば1月・2月の極寒期と回答しています。つぼみの付いた枝を切ると、その春の花は減ります。花を見たい木は、花が終わってから切るかどうかを業者と相談します。",
+  },
+  {
     q: "梅の剪定は、いつ行えばよいですか。",
     a: "実を取る梅は、JA尾張中央の資料では落葉後からつぼみが膨らむまでに整枝・せん定を行い、収穫後に徒長枝を外すとされています。花を楽しむ梅は、江東区の資料の表で開花後（3月上旬）が剪定時期の目安とされています。",
   },
@@ -121,6 +140,14 @@ const faqs: Faq[] = [
   {
     q: "梅の根元に木くずがたまっています。",
     a: "クビアカツヤカミキリなど、幹の中を食べる虫の可能性があります。東京都環境局は、根元や枝の分かれ目にたまったフラス（木屑と糞の混ざったもの）が発見の手掛かりになるとしています。お住まいの区市町村の環境担当窓口に連絡してください。",
+  },
+];
+
+const newSources: Source[] = [
+  {
+    org: "公益財団法人 新潟県都市緑花センター",
+    title: "植物Q&Aシステム（ウメ）",
+    url: "https://www.greenery-niigata.or.jp/useful/qa/system/detail.php?plant_id=74",
   },
 ];
 
@@ -159,9 +186,9 @@ export default function UmePruningPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <Breadcrumb items={[{ label: "庭づくりガイド" }, { label: "梅の剪定" }]} />
 
-      <GuideHeader title={TITLE} updatedIso={UPDATED_ISO} updatedLabel={UPDATED_LABEL}>
+      <GuideHeader title={H1} updatedIso={UPDATED_ISO} updatedLabel={UPDATED_LABEL}>
         実を取る梅の剪定は、落葉後からつぼみが膨らむまでの冬が中心で、収穫後には勢いよく伸びた徒長枝をもとから外します。花を楽しむ梅は、開花後の3月上旬が剪定時期の目安です。
-        本ページでは、JA尾張中央・江東区・日本植物生理学会・環境省・東京都の資料をもとに、切る枝の種類、時期、クビアカツヤカミキリへの注意を整理します。
+        本ページでは、JA尾張中央・新潟県都市緑花センター・江東区・日本植物生理学会・環境省・東京都の資料をもとに、切る枝の種類、時期、クビアカツヤカミキリへの注意を整理します。
       </GuideHeader>
 
       <Toc toc={toc} />
@@ -173,6 +200,21 @@ export default function UmePruningPage() {
         <Note>
           庭の梅が、実を取るために植えられた木か、花を見るための木かを先に確認しておくと、剪定の時期を決めやすくなります。品種が分からない場合は、業者に見てもらう際に相談します。
         </Note>
+      </Section>
+
+      <Section id="um-calendar" title="時期別の剪定の仕方（冬・花後・6〜7月・夏）">
+        <P>
+          新潟県都市緑花センターが公開している、梅の相談への回答を時期の順に整理しました。形を作る剪定は葉が落ちている冬、枝の整理は夏、と役割が分かれています。
+        </P>
+        <DataTable head={["時期", "切る目的", "切り方"]} rows={calendarRows} min={620} />
+        <After>
+          新潟県での回答のため、地域によって時期は前後します。JA尾張中央の資料では、冬の剪定は落葉後から、つぼみが膨らむまでに行うとされています。
+        </After>
+        <div className="mt-6">
+        <Note>
+          同センターには、毎年咲いていた梅が、秋に剪定した翌春はほとんど咲かなかったという相談があり、剪定が原因と思われると回答しています。花芽は夏にできるため、花を楽しむ木では、秋に枝を多く切ると花が減ります。
+        </Note>
+        </div>
       </Section>
 
       <Section id="um-winter" title="冬の整枝・剪定で外す枝">
@@ -238,7 +280,10 @@ export default function UmePruningPage() {
       </Section>
 
       <Section id="um-sources" title="本ページで参照した資料">
-        <SourceList sources={sources} checked={UPDATED_LABEL} />
+        <SourceList sources={newSources} checked={UPDATED_LABEL} />
+        <div className="mt-8">
+          <SourceList sources={sources} checked={PREV_CHECKED} />
+        </div>
       </Section>
 
       <Related

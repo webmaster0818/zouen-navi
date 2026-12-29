@@ -2,16 +2,18 @@ import type { Metadata } from "next";
 import { OG_IMAGES } from "@/app/lib/og";
 import Breadcrumb from "@/app/components/Breadcrumb";
 import {
-  After, Bullets, Cards, Cta, FaqList, GuideHeader, L, Note, P, Related, Section, SourceList, Toc, articleJsonLd,
+  After, Bullets, Cards, Cta, DataTable, FaqList, GuideHeader, L, Note, P, Related, Section, SourceList, Toc, articleJsonLd,
   type Faq, type Item, type Source,
 } from "@/app/components/GuideParts";
 
 const PAGE_URL = "https://zouen-navi.com/guide/sodding-cost/";
-const UPDATED_LABEL = "2026年11月21日";
-const UPDATED_ISO = "2026-11-21";
-const TITLE = "芝張りの費用｜2社の公式表示で比べた10㎡あたりの目安と、料金に含まれる作業の確認点";
+const UPDATED_LABEL = "2026年12月29日";
+const PREV_CHECKED = "2026年11月21日";
+const UPDATED_ISO = "2026-12-29";
+const H1 = "芝張りの費用｜2社の公式表示で比べた10㎡あたりの目安と、料金に含まれる作業の確認点";
+const TITLE = "芝張りの単価と費用｜1㎡・10㎡あたりの公式料金と、国の積算基準でみた人件費";
 const DESC =
-  "業者に芝張りを依頼する場合の費用を、くらしのマーケット（芝張りの相場 10平米 ¥10,000〜¥28,000）とお庭110番（芝張り施工 2,800円〜/㎡・税込）の公式表示（2026年11月21日確認）で比べました。料金に含まれる作業、見積もりで確認する項目、張り替えの場合の注意点を整理します。";
+  "業者に芝張りを依頼する場合の費用を、くらしのマーケット（芝張りの相場 10平米 ¥10,000〜¥28,000）とお庭110番（芝張り施工 2,800円〜/㎡・税込）の公式表示（2026年11月21日確認）で比べました。国土交通省の積算基準と労務単価から計算した、1㎡あたりの人件費も掲載しています。";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -22,12 +24,13 @@ export const metadata: Metadata = {
     type: "article",
     url: PAGE_URL,
     title: TITLE,
-    description: "芝張りの費用を2社の公式表示で比べ、料金に含まれる作業と見積もりの確認点を整理しています。",
+    description: "芝張りの単価と費用を2社の公式表示と国の積算基準で比べ、料金に含まれる作業と見積もりの確認点を整理しています。",
   },
 };
 
 const toc = [
   { id: "sd-price", label: "2社の公式表示で比べた芝張りの費用" },
+  { id: "sd-public", label: "公共工事の積算基準でみた芝張りの単価（1㎡あたりの人件費）" },
   { id: "sd-included", label: "料金に含まれる作業と、別になりやすい作業" },
   { id: "sd-estimate", label: "見積もりを依頼する前に伝えること" },
   { id: "sd-replace", label: "張り替えの場合の注意点" },
@@ -50,6 +53,22 @@ const priceRows: PriceRow[] = [
     per10: "28,000円〜（当サイトで 2,800円×10㎡ を計算した下限）",
     note: "「対応エリア・加盟店により記載価格や条件では対応できない場合がございます」と注記。現地調査の後に見積もり",
   },
+];
+
+const laborRows: string[][] = [
+  ["北海道", "24,400円", "21,500円", "約763円", "約1,083〜1,160円"],
+  ["宮城県", "26,600円", "23,600円", "約835円", "約1,186〜1,270円"],
+  ["東京都", "27,700円", "27,000円", "約926円", "約1,314〜1,407円"],
+  ["愛知県", "25,900円", "25,200円", "約865円", "約1,228〜1,314円"],
+  ["大阪府", "28,100円", "23,800円", "約857円", "約1,216〜1,302円"],
+  ["福岡県", "25,400円", "24,100円", "約834円", "約1,184〜1,267円"],
+];
+
+const publicFacts: string[] = [
+  "人の手間（1㎡あたり）は、世話役0.002人、造園工0.011人、普通作業員0.023人です。10㎡なら、造園工0.11人と普通作業員0.23人になります。",
+  "使う芝の量は、すき間なく張る「べた張り」が1㎡あたり1.0㎡、間を空けて張る「目地張り」が0.7㎡です。目地張りは芝の量が3割少なくなります。",
+  "目土（芝の上にかける土）は、どちらの張り方も1㎡あたり0.027㎥です。10㎡なら0.27㎥になります。",
+  "対象の芝は、こうらい芝と野芝です。",
 ];
 
 const includedItems: Item[] = [
@@ -92,6 +111,10 @@ const replaceItems: Item[] = [
 
 const faqs: Faq[] = [
   {
+    q: "芝張りの1㎡あたりの単価はいくらですか。",
+    a: "お庭110番の公式の表示は、芝張り施工2,800円〜/㎡（税込・2026年11月21日確認）です。国土交通省の積算基準と令和8年3月からの労務単価で計算した造園工と普通作業員の人件費は、東京都で1㎡あたり約926円、専門工事業者の諸経費を加えて約1,314〜1,407円です。この計算に芝の代金や整地の費用は含みません。",
+  },
+  {
     q: "芝張りを業者に頼むと、10㎡でいくらかかりますか。",
     a: "2026年11月21日に確認した公式の表示では、くらしのマーケットの芝張りの相場が10平米で¥10,000〜¥28,000、お庭110番の芝張り施工が2,800円〜/㎡（税込）でした。お庭110番の単価で10㎡を計算すると28,000円からになります。既存の芝の撤去、土壌改良、処分を加えると総額は変わるため、見積もりで確認してください。",
   },
@@ -109,6 +132,19 @@ const faqs: Faq[] = [
   },
 ];
 
+const newSources: Source[] = [
+  {
+    org: "国土交通省 大臣官房官庁営繕部",
+    title: "公共建築工事標準単価積算基準（令和8年改定）（PDF）",
+    url: "https://www.mlit.go.jp/gobuild/content/001733127.pdf",
+  },
+  {
+    org: "国土交通省 不動産・建設経済局",
+    title: "令和8年3月から適用する公共工事設計労務単価について（PDF）",
+    url: "https://www.mlit.go.jp/report/press/content/001981942.pdf",
+  },
+];
+
 const sources: Source[] = [
   { org: "くらしのマーケット", title: "芝張りを料金と口コミで比較！おすすめ事業者ランキング", url: "https://curama.jp/sodding/" },
   { org: "千葉市", title: "剪定枝等（木の枝・刈り草・葉）の再資源化事業", url: "https://www.city.chiba.jp/kankyo/junkan/shushugyomu/senteieda-recycle.html" },
@@ -122,7 +158,7 @@ export default function SoddingCostPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <Breadcrumb items={[{ label: "庭づくりガイド" }, { label: "芝張りの費用" }]} />
 
-      <GuideHeader title={TITLE} updatedIso={UPDATED_ISO} updatedLabel={UPDATED_LABEL}>
+      <GuideHeader title={H1} updatedIso={UPDATED_ISO} updatedLabel={UPDATED_LABEL}>
         業者に芝張りを依頼する費用は、2026年11月21日に確認した公式の表示で、くらしのマーケットが「芝張りの相場　10平米　¥10,000〜¥28,000」、お庭110番が「芝張り施工 2,800円〜/㎡（税込）」でした。
         お庭110番の単価で10㎡を計算すると28,000円からで、くらしのマーケットの相場の上端と同じ額になります。
         いずれも目安であり、既存の芝や雑草の撤去、土壌改良、処分を加えると総額は変わります。
@@ -167,6 +203,31 @@ export default function SoddingCostPage() {
         </Note>
       </Section>
 
+      <Section id="sd-public" title="公共工事の積算基準でみた芝張りの単価（1㎡あたりの人件費）">
+        <P>
+          国土交通省の「公共建築工事標準単価積算基準（令和8年改定）」は、芝張り1㎡あたりに必要な人の手間と材料の量を定めています。
+        </P>
+        <Bullets items={publicFacts} />
+        <div className="mt-6">
+        <P>
+          この手間に、令和8年3月から適用されている公共工事設計労務単価（8時間あたり）を掛けると、造園工と普通作業員の人件費は次のとおりです。
+        </P>
+        </div>
+        <DataTable
+          head={["都道府県", "造園工の単価", "普通作業員の単価", "1㎡あたりの人件費", "専門工事業者の諸経費（42〜52%）を加えた額"]}
+          rows={laborRows}
+          min={720}
+        />
+        <After>
+          計算式は「造園工の単価×0.011＋普通作業員の単価×0.023」で、当サイトが計算しました。世話役の人件費、芝と目土の代金、既存の芝の撤去や整地、運搬の費用は含みません。
+        </After>
+        <div className="mt-6">
+        <Note>
+          公共工事の予定価格を計算するための数字で、個人宅の料金を示すものではありません。見積書を見る際に、1㎡あたりの金額が人件費・芝の代金・整地や処分のどれで構成されているかを確認する手がかりになります。
+        </Note>
+        </div>
+      </Section>
+
       <Section id="sd-included" title="料金に含まれる作業と、別になりやすい作業">
         <Cards items={includedItems} />
         <After>
@@ -196,7 +257,10 @@ export default function SoddingCostPage() {
       </Section>
 
       <Section id="sd-sources" title="本ページで参照した資料">
-        <SourceList sources={sources} checked={UPDATED_LABEL} />
+        <SourceList sources={newSources} checked={UPDATED_LABEL} />
+        <div className="mt-8">
+          <SourceList sources={sources} checked={PREV_CHECKED} />
+        </div>
       </Section>
 
       <Related
@@ -212,7 +276,7 @@ export default function SoddingCostPage() {
 
       <Cta
         text="芝張りの総額は、面積と、既存の芝・雑草の撤去や土壌改良の有無で変わります。張る場所の状態を伝えて、複数の業者から見積もりを取ることをおすすめします。"
-        updatedLabel={UPDATED_LABEL}
+        updatedLabel={PREV_CHECKED}
       />
     </article>
   );

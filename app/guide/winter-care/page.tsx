@@ -2,13 +2,14 @@ import type { Metadata } from "next";
 import { OG_IMAGES } from "@/app/lib/og";
 import Breadcrumb from "@/app/components/Breadcrumb";
 import {
-  After, Bullets, Cards, Cta, FaqList, GuideHeader, L, Note, P, Related, Section, SourceList, Steps, Toc, articleJsonLd,
+  After, Bullets, Cards, Cta, DataTable, FaqList, GuideHeader, L, Note, P, Related, Section, SourceList, Steps, Toc, articleJsonLd,
   type Faq, type Item, type Source,
 } from "@/app/components/GuideParts";
 
 const PAGE_URL = "https://zouen-navi.com/guide/winter-care/";
-const UPDATED_LABEL = "2026年11月19日";
-const UPDATED_ISO = "2026-11-19";
+const UPDATED_LABEL = "2026年12月29日";
+const PREV_CHECKED = "2026年11月19日";
+const UPDATED_ISO = "2026-12-29";
 const TITLE = "冬の庭木の寒さ対策｜霜・寒風・乾燥への備えと、冬の間に行う手入れ";
 const DESC =
   "冬に庭木が傷む原因は、寒さそのものだけでなく、霜による根の浮き上がり、冷たい風による乾燥、雪の重みなど複数あります。寒さに弱い木の見分け方、冬の前に済ませておく備え、冬の間の水やりと点検、冬に行う手入れと避けるべき作業を整理します。";
@@ -28,13 +29,15 @@ export const metadata: Metadata = {
 
 const toc = [
   { id: "wc-cause", label: "冬に庭木が傷む原因は寒さだけではありません" },
+  { id: "wc-frost", label: "霜と氷の季節はいつまでか（7都市の平年値）" },
   { id: "wc-weak", label: "冬の備えが必要な木" },
   { id: "wc-before", label: "冬の前に済ませておく備え" },
   { id: "wc-during", label: "冬の間の水やりと点検" },
   { id: "wc-work", label: "冬に行う手入れと、避けるべき作業" },
+  { id: "wc-trees", label: "木の種類別・冬の手入れ（梅・サザンカ・ツバキ）" },
   { id: "wc-spring", label: "冬が明けてから確認すること" },
   { id: "wc-faq", label: "よくある質問" },
-  { id: "wc-sources", label: "本ページで参照した自治体の資料" },
+  { id: "wc-sources", label: "本ページで参照した公的機関・団体の資料" },
 ];
 
 const causeItems: Item[] = [
@@ -54,6 +57,22 @@ const causeItems: Item[] = [
     h: "冬の乾燥",
     b: "冬は雨が少ない地域があり、土の乾燥が見過ごされやすくなります。特に、軒下など雨が当たりにくい場所の木や、鉢植えは、冬でも水切れを起こすことがあります。",
   },
+];
+
+const frostRows: string[][] = [
+  ["仙台", "11月14日", "4月7日", "11月23日", "4月3日"],
+  ["東京", "12月23日", "2月14日", "12月24日", "3月5日"],
+  ["金沢", "12月4日", "3月28日（参考値）", "12月13日", "3月21日（参考値）"],
+  ["名古屋", "11月30日", "3月21日", "12月6日", "3月23日"],
+  ["大阪", "12月10日", "3月18日", "12月17日", "3月9日"],
+  ["広島", "12月19日", "3月8日", "12月16日", "3月9日"],
+  ["福岡", "12月13日", "3月12日", "12月17日", "2月27日"],
+];
+
+const treeRows: string[][] = [
+  ["梅", "11〜1月に冬の剪定。形を大きく直す強い剪定は1〜2月の極寒期", "枝の骨格を作る剪定は、葉が落ちている時期に行う"],
+  ["サザンカ", "花が終わったらすぐに剪定する", "寒風が当たる場所の木は冬囲いで守る"],
+  ["ツバキ", "春の花が終わるまで剪定を待つ", "ユキツバキは冬の乾いた寒風に弱い"],
 ];
 
 const weakItems: Item[] = [
@@ -136,7 +155,7 @@ const springItems: Item[] = [
   },
   {
     h: "覆いと結束の取り外し",
-    b: "寒さが和らいだら、覆いや雪囲いを外します。外す時期が遅れると、芽が伸びる妨げになったり、中に湿気がこもったりします。",
+    b: "霜が降りなくなったら、覆いや雪囲いを外します。外す時期が遅れると、芽が伸びる妨げになったり、中に湿気がこもったりします。",
   },
 ];
 
@@ -163,6 +182,59 @@ const faqs: Faq[] = [
   },
 ];
 
+const newSources: Source[] = [
+  {
+    org: "公益財団法人 新潟県都市緑花センター",
+    title: "植物Q&Aシステム（サザンカ）",
+    url: "https://www.greenery-niigata.or.jp/useful/qa/system/detail.php?plant_id=268",
+  },
+  {
+    org: "公益財団法人 新潟県都市緑花センター",
+    title: "植物Q&Aシステム（ツバキ）",
+    url: "https://www.greenery-niigata.or.jp/useful/qa/system/detail.php?plant_id=413",
+  },
+  {
+    org: "公益財団法人 新潟県都市緑花センター",
+    title: "植物Q&Aシステム（ウメ）",
+    url: "https://www.greenery-niigata.or.jp/useful/qa/system/detail.php?plant_id=74",
+  },
+  {
+    org: "気象庁（東京）",
+    title: "平年値（霜・雪・結氷の初終日と初冠雪日）",
+    url: "https://www.data.jma.go.jp/stats/etrn/view/nml_sfc_season.php?prec_no=44&block_no=47662",
+  },
+  {
+    org: "気象庁（仙台）",
+    title: "平年値（霜・雪・結氷の初終日と初冠雪日）",
+    url: "https://www.data.jma.go.jp/stats/etrn/view/nml_sfc_season.php?prec_no=34&block_no=47590&year=&month=&day=&view=",
+  },
+  {
+    org: "気象庁（金沢）",
+    title: "平年値（霜・雪・結氷の初終日と初冠雪日）",
+    url: "https://www.data.jma.go.jp/stats/etrn/view/nml_sfc_season.php?prec_no=56&block_no=47605&year=&month=&day=&view=",
+  },
+  {
+    org: "気象庁（名古屋）",
+    title: "平年値（霜・雪・結氷の初終日と初冠雪日）",
+    url: "https://www.data.jma.go.jp/stats/etrn/view/nml_sfc_season.php?prec_no=51&block_no=47636&year=&month=&day=&view=",
+  },
+  {
+    org: "気象庁（大阪）",
+    title: "平年値（霜・雪・結氷の初終日と初冠雪日）",
+    url: "https://www.data.jma.go.jp/stats/etrn/view/nml_sfc_season.php?prec_no=62&block_no=47772&year=&month=&day=&view=",
+  },
+  {
+    org: "気象庁（広島）",
+    title: "平年値（霜・雪・結氷の初終日と初冠雪日）",
+    url: "https://www.data.jma.go.jp/stats/etrn/view/nml_sfc_season.php?prec_no=67&block_no=47765&year=&month=&day=&view=",
+  },
+  {
+    org: "気象庁（福岡）",
+    title: "平年値（霜・雪・結氷の初終日と初冠雪日）",
+    url: "https://www.data.jma.go.jp/stats/etrn/view/nml_sfc_season.php?prec_no=82&block_no=47807&year=&month=&day=&view=",
+  },
+];
+
 const sources: Source[] = [
   {
     org: "富士市（みどりや花の育て方・2025年5月15日更新のページに掲載）",
@@ -179,6 +251,7 @@ export default function WinterCarePage() {
       <Breadcrumb items={[{ label: "庭づくりガイド" }, { label: "冬の庭木の寒さ対策" }]} />
 
       <GuideHeader title={TITLE} updatedIso={UPDATED_ISO} updatedLabel={UPDATED_LABEL}>
+        <strong>冬の庭木の寒さ対策は、植えて間もない木と、寒風が当たる常緑樹を先に囲うことから始めます。</strong>覆いを外す目安になる霜の終わりは、平年で東京が2月14日、名古屋が3月21日、仙台が4月7日です（気象庁の平年値。2026年12月29日確認）。
         <strong>冬（12月〜2月）は、葉を落とした落葉樹のすかし剪定（枝の間引き）を行う時期です。常緑樹のすかしと切り戻しは3〜4月上旬・6〜7月上旬・9月です</strong>（富士市「樹木の1年間の管理作業について」）。
         同資料は、冬の寒い時期の休眠期にある庭木に施す肥料を寒肥と呼び、年間の作業のうち重要なものとしています（2026年11月19日確認）。
         冬の庭木の傷みは、寒さに弱い樹種だけに起きるものではありません。霜で根が浮き上がる、冷たい風で葉が乾く、雪の重みで枝が折れるなど、原因は複数あります。
@@ -195,8 +268,23 @@ export default function WinterCarePage() {
         <Steps items={causeItems} />
       </Section>
 
+      <Section id="wc-frost" title="霜と氷の季節はいつまでか（7都市の平年値）">
+        <P>
+          囲いをかける時期と外す時期は、住んでいる地域の霜の期間から考えます。気象庁の平年値（1991〜2020年）では、同じ霜の終わりでも、東京と仙台で50日あまりの差があります。
+        </P>
+        <DataTable head={["地点", "霜の初日", "霜の終日", "結氷の初日", "結氷の終日"]} rows={frostRows} min={560} />
+        <After>
+          気象庁「平年値（霜・雪・結氷の初終日と初冠雪日）」を加工して作成しました。平年の日付のため、年によって前後します。金沢の終日は、気象庁が参考値としている値です。観測地点の値のため、同じ市内でも庭の場所によって異なります。
+        </After>
+      </Section>
+
       <Section id="wc-weak" title="冬の備えが必要な木">
         <Cards items={weakItems} />
+        <div className="mt-6">
+        <Note>
+          新潟県都市緑花センターには、4月に移植したサザンカが元気をなくしたという相談があり、寒風が当たる場所だったことから、冬の風が原因ではないかとして、冬囲いをすすめています。鉢植えのツバキの小苗を暖房のある室内に入れて枯らした相談では、乾きすぎが原因と思われると回答しています。鉢を屋内に移す場合は、暖房の風と土の乾きに注意します。
+        </Note>
+        </div>
         <After>
           植えたばかりの木の管理は
           <L href="/guide/tree-planting/">庭木を新しく植える</L>
@@ -240,6 +328,20 @@ export default function WinterCarePage() {
         </After>
       </Section>
 
+      <Section id="wc-trees" title="木の種類別・冬の手入れ（梅・サザンカ・ツバキ）">
+        <P>
+          冬に切ってよい木と、花が終わるまで待つ木があります。新潟県都市緑花センターの回答をもとに、冬に花が咲く、または花を控える3種類を整理しました。
+        </P>
+        <DataTable head={["木", "冬の剪定", "注意点"]} rows={treeRows} min={560} />
+        <After>
+          切る枝の選び方は
+          <L href="/guide/ume-pruning/">梅の剪定</L>
+          と
+          <L href="/guide/camellia-sasanqua/">ツバキ・サザンカの剪定</L>
+          で解説しています。
+        </After>
+      </Section>
+
       <Section id="wc-spring" title="冬が明けてから確認すること">
         <Cards items={springItems} alt />
         <Note>
@@ -256,8 +358,11 @@ export default function WinterCarePage() {
         <FaqList faqs={faqs} />
       </Section>
 
-      <Section id="wc-sources" title="本ページで参照した自治体の資料">
-        <SourceList sources={sources} checked={UPDATED_LABEL} />
+      <Section id="wc-sources" title="本ページで参照した公的機関・団体の資料">
+        <SourceList sources={newSources} checked={UPDATED_LABEL} />
+        <div className="mt-8">
+          <SourceList sources={sources} checked={PREV_CHECKED} />
+        </div>
       </Section>
 
       <Related
