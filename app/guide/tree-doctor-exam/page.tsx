@@ -7,8 +7,10 @@ import {
 } from "@/app/components/GuideParts";
 
 const PAGE_URL = "https://zouen-navi.com/guide/tree-doctor-exam/";
-const UPDATED_LABEL = "2026年12月14日";
-const UPDATED_ISO = "2026-12-14";
+const UPDATED_LABEL = "2026年12月29日";
+const UPDATED_ISO = "2026-12-29";
+// 日本緑化センターのページを確認した日（12/29 は税の項目だけを追加）
+const JPGREEN_CHECKED = "2026年12月14日";
 const TITLE = "樹木医になるには｜試験（第1次審査・樹木医研修）の受験資格と費用、樹木医補の優遇";
 const DESC =
   "樹木医になるには、日本緑化センターの第1次審査（選抜試験）に合格し、第2次審査（樹木医研修と資格審査）を経て登録します。受験資格は業務経歴5年以上、樹木医補は1年以上。令和8年度の日程、受験手数料19,000円・研修費120,000円、樹木医補の認定要件を公式ページ（2026年12月14日確認）で整理します。";
@@ -31,6 +33,7 @@ const toc = [
   { id: "te-flow", label: "樹木医になるまでの流れ" },
   { id: "te-req", label: "受験資格と試験の内容" },
   { id: "te-cost", label: "受験手数料・研修費と費用の合計" },
+  { id: "te-tax", label: "費用を自分で払った場合の税の扱い" },
   { id: "te-ho", label: "樹木医補とは" },
   { id: "te-faq", label: "よくある質問" },
   { id: "te-sources", label: "本ページで参照した資料" },
@@ -79,6 +82,18 @@ const sumRows = [
   ["樹木医補の認定を受けている方", "145,350円", "16,000円＋120,000円＋9,350円"],
 ];
 
+const taxRows = [
+  ["会社員が自分で払った", "特定支出控除（資格取得費・研修費）", "職務に直接必要と勤務先などが証明した支出が対象。その年の特定支出の合計が給与所得控除額の2分の1を超えた部分を、確定申告で差し引ける"],
+  ["勤務先が費用を出した", "給与として課税されない場合がある", "職務に直接必要な免許・資格を取得させるための研修会・講習会等の出席費用などとして適正なものに限る"],
+  ["個人事業主が払った", "必要経費", "業務の遂行に直接必要な技能・知識の習得や研修の費用で、通常必要とされるものに限る"],
+];
+
+const halfRows = [
+  ["220万円以下", "74万円", "37万円"],
+  ["400万円", "124万円", "62万円"],
+  ["600万円", "164万円", "82万円"],
+];
+
 const faqs: Faq[] = [
   {
     q: "樹木医は国家資格ですか。",
@@ -87,6 +102,10 @@ const faqs: Faq[] = [
   {
     q: "未経験でも樹木医の試験を受けられますか。",
     a: "第1次審査の応募には、樹木の調査・研究、診断・治療、保護・育成・管理などに関する業務経歴が5年以上必要です。樹木医補の認定を受けている場合は、認定後の業務経歴1年以上で応募できます。",
+  },
+  {
+    q: "樹木医の受験料や研修費は、確定申告で控除できますか。",
+    a: "会社員の場合は、給与所得者の特定支出控除の対象になることがあります。職務に直接必要な支出であると勤務先などが証明し、その年の特定支出の合計が給与所得控除額の2分の1を超えることが条件です。令和8年分の給与所得控除額は最低でも74万円のため、37万円を超える特定支出が必要です。個人事業主の場合は、業務の遂行に直接必要で通常必要とされる範囲の費用を、必要経費に算入します。",
   },
   {
     q: "試験はいつ行われますか。",
@@ -104,6 +123,13 @@ const sources: Source[] = [
   { org: "一般財団法人 日本緑化センター", title: "選抜試験と樹木医研修", url: "https://www.jpgreen.or.jp/treedoctor/treedoctor3.html" },
   { org: "一般財団法人 日本緑化センター", title: "都道府県別樹木医登録者数／樹木医研修受講応募者の皆さまへ", url: "https://www.jpgreen.or.jp/treedoctor/treedoctor1.html" },
   { org: "一般財団法人 日本緑化センター", title: "樹木医補資格認定制度", url: "https://www.jpgreen.or.jp/jyumokuiho/index.html" },
+];
+
+const taxSources: Source[] = [
+  { org: "国税庁", title: "No.1415 給与所得者の特定支出控除", url: "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1415.htm" },
+  { org: "国税庁", title: "No.1410 給与所得控除", url: "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1410.htm" },
+  { org: "国税庁", title: "No.2601 職務に必要な技術などを習得する費用を支出したとき", url: "https://www.nta.go.jp/taxes/shiraberu/taxanswer/gensen/2601.htm" },
+  { org: "国税庁", title: "所得税基本通達 37－24（技能の習得又は研修等のために支出した費用）", url: "https://www.nta.go.jp/law/tsutatsu/kihon/shotoku/05/09.htm" },
 ];
 
 export default function TreeDoctorExamPage() {
@@ -150,6 +176,34 @@ export default function TreeDoctorExamPage() {
         <Note>
           この合計には、つくば市での実習に通う往復の交通費と宿泊費は含まれていません。登録後は、5年ごとの登録更新のために樹木医CPDの単位取得が必要です。
         </Note>
+        <After>
+          庭木の診断や治療を樹木医に依頼する側の費用については、
+          <L href="/guide/tree-doctor/">樹木医に相談する場面</L>
+          で解説しています。保存樹などの指定を受けた木には、診断費や治療費を自治体が支援する制度もあります（
+          <L href="/area/fukuoka/hozonju/">福岡市の例</L>
+          、
+          <L href="/area/hamamatsu/hozonju/">浜松市の例</L>
+          ）。
+        </After>
+      </Section>
+
+      <Section id="te-tax" title="費用を自分で払った場合の税の扱い">
+        <P>
+          受験手数料や研修費の税の扱いは、費用を払った人の立場で変わります。国税庁の案内をもとに整理すると、次のとおりです。
+        </P>
+        <DataTable head={["費用を払った人", "税の扱い", "条件"]} rows={taxRows} min={600} />
+        <After>
+          会社員の特定支出控除は、支出の全額が差し引かれる制度ではありません。令和8年分の給与所得控除額と、超える必要のある金額（2分の1）は次のとおりです。
+        </After>
+        <div className="mt-5" />
+        <DataTable head={["給与の収入金額", "給与所得控除額（令和8年分）", "その2分の1"]} rows={halfRows} min={480} />
+        <After>
+          上の費用の合計148,350円だけでは、最も低い37万円にも届きません。控除を受けられるのは、職務に必要なほかの研修費や通勤費、転居費などの特定支出を合わせて、基準額を超えた年です。
+        </After>
+        <div className="mt-5" />
+        <Note>
+          特定支出控除には確定申告が必要で、明細書と、給与の支払者またはキャリアコンサルタントの証明書を添付します。勤務先から補てんされて所得税が課税されない部分や、教育訓練給付金が支給される部分は、特定支出に含まれません。自分の支出が対象になるかは、所轄の税務署に確認してください。
+        </Note>
       </Section>
 
       <Section id="te-ho" title="樹木医補とは">
@@ -166,7 +220,10 @@ export default function TreeDoctorExamPage() {
       </Section>
 
       <Section id="te-sources" title="本ページで参照した資料">
-        <SourceList sources={sources} checked={UPDATED_LABEL} />
+        <SourceList sources={sources} checked={JPGREEN_CHECKED} />
+        <div className="mt-6">
+          <SourceList sources={taxSources} checked={UPDATED_LABEL} />
+        </div>
       </Section>
 
       <Related
