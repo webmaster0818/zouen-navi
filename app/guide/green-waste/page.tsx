@@ -5,8 +5,8 @@ import Breadcrumb from "@/app/components/Breadcrumb";
 import { AREA_WASTE_PAGES } from "@/app/components/AreaLinks";
 
 const PAGE_URL = "https://zouen-navi.com/guide/green-waste/";
-const UPDATED_LABEL = "2026年11月23日";
-const UPDATED_ISO = "2026-11-23";
+const UPDATED_LABEL = "2026年12月30日";
+const UPDATED_ISO = "2026-12-30";
 const TITLE = "剪定枝・刈った草の処分方法｜自治体回収・持ち込み・業者引き取りの使い分け";
 
 export const metadata: Metadata = {
@@ -148,6 +148,10 @@ const faqs = [
     a: "複数回に分けて出す、処理施設へ自分で搬入する、作業を依頼した業者に引き取ってもらうといった選択肢があります。運搬手段がない場合や、期限が決まっている場合は、作業と処分をまとめて依頼するほうが現実的です。依頼する場合は、処分が見積もりに含まれているかをご確認ください。",
   },
   {
+    q: "業者が切った枝は、産業廃棄物になりますか。",
+    a: "環境省の審議会資料（平成19年）では、剪定枝・伐採木は一般廃棄物に区分されています。産業廃棄物になる木くずとして挙げられているのは、建設業のうち工作物の新築・改築・除去に伴って生じたものなどです。建て替えや解体と同時に木を伐採する場合は、処分の区分と費用が変わることがあるため、見積もりの段階でご確認ください（2026年12月30日確認）。",
+  },
+  {
     q: "抜いた根や切り株はどう処分しますか。",
     a: "土が付いたものは、枝葉と同じ扱いにならないことが一般的です。大きな切り株は自分で運搬することも難しいため、作業を依頼する段階で処分までを含めて相談することが確実です。",
   },
@@ -216,7 +220,9 @@ export default function GreenWastePage() {
           <a href="https://faq.city.kobe.lg.jp/faq/show/1959?site_domain=default" className="text-primary underline underline-offset-2" target="_blank" rel="noopener noreferrer">神戸市FAQ「「木の枝（植木の剪定枝など）」は何ごみで捨てればいいですか？」</a>
           ・
           <a href="https://www.city.nara.lg.jp/uploaded/attachment/214018.pdf" className="text-primary underline underline-offset-2" target="_blank" rel="noopener noreferrer">奈良市「奈良市のごみについて」（PDF）</a>
-          （いずれも2026年11月23日確認）
+          （いずれも2026年11月23日確認）、
+          <a href="https://www.env.go.jp/council/former2013/03haiki/y030-44/mat02_3.pdf" className="text-primary underline underline-offset-2" target="_blank" rel="noopener noreferrer">環境省 中央環境審議会「事業活動に伴って排出される一般廃棄物である木くずに係る廃棄物の区分について（意見具申（案））」（PDF）</a>
+          （2026年12月30日確認）
         </p>
       </header>
 
