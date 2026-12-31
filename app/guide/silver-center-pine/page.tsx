@@ -7,8 +7,9 @@ import {
 } from "@/app/components/GuideParts";
 
 const PAGE_URL = "https://zouen-navi.com/guide/silver-center-pine/";
-const UPDATED_LABEL = "2026年12月7日";
-const UPDATED_ISO = "2026-12-07";
+const UPDATED_LABEL = "2026年12月31日";
+const UPDATED_ISO = "2026-12-31";
+const CHECKED_LABEL = "2026年12月7日";
 const TITLE = "シルバー人材センターに松の剪定を頼む料金｜5センターの公式の単価と高さの上限を比較";
 const DESC =
   "シルバー人材センターの松の剪定料金は、1本単位ではなく「作業員1人の時間・日の単価×人数×作業時間」に、事務費・交通費・枝葉の処分費を加えて決まります。千葉市・市原市・松戸市・つくば市・金沢市の公式の単価、高さの上限、処分費を2026年12月7日に確認して比べました。";
@@ -31,6 +32,7 @@ const toc = [
   { id: "sp-pine", label: "松の剪定の料金はどう決まるか" },
   { id: "sp-gyosha", label: "業者の松の剪定料金との比べ方" },
   { id: "sp-check", label: "依頼の前に確認すること" },
+  { id: "sp-hoken", label: "作業中に物を壊された場合の保険" },
   { id: "sp-faq", label: "よくある質問" },
   { id: "sp-sources", label: "本ページで参照した資料" },
 ];
@@ -135,6 +137,7 @@ const sources: Source[] = [
   { org: "公益社団法人つくば市シルバー人材センター", title: "家庭の仕事（お庭・植木の手入れ）", url: "https://www.tsukuba-sjc.or.jp/job/house/01.html" },
   { org: "公益社団法人金沢市シルバー人材センター", title: "よくあるご質問", url: "https://webc.sjc.ne.jp/kanazawa/job2_8" },
   { org: "ミツモア", title: "松の剪定おすすめ業者【口コミ・費用で比較】（松の剪定の料金相場）", url: "https://meetsmore.com/services/pine-pruning" },
+  { org: "厚生労働省・公益社団法人全国シルバー人材センター事業協会", title: "シルバー人材センターの適正就業ガイドライン（2016年9月9日・PDF）", url: "https://www.mhlw.go.jp/file/05-Shingikai-12602000-Seisakutoukatsukan-Sanjikanshitsu_Roudouseisakutantou/shiryou7_2.pdf", checked: "2026年12月31日" },
 ];
 
 export default function SilverCenterPinePage() {
@@ -218,12 +221,24 @@ export default function SilverCenterPinePage() {
         <Bullets items={tellItems} />
       </Section>
 
+      <Section id="sp-hoken" title="作業中に物を壊された場合の保険">
+        <P>
+          厚生労働省と全国シルバー人材センター事業協会のガイドライン（2016年9月）は、会員が作業中に他人の体や物に損害を与えた場合に備え、センターが賠償責任保険に加入する必要があるとしています。
+        </P>
+        <P>
+          同じ資料が示す一般的な契約の内容は、物の損害が1事故につき1,000万円程度まで、体の損害が3,000万円から1億円までです。会員の自己負担額（免責額）は1,000円から10,000円程度とされています。
+        </P>
+        <P last>
+          金額は2016年時点の一般的な例で、センターごとの契約とは異なる場合があります。松の近くに灯籠や塀、隣家のカーポートなどがあるときは、見積もりの際に、補償の上限と、壊れた場合の連絡先を確認します。
+        </P>
+      </Section>
+
       <Section id="sp-faq" title="よくある質問">
         <FaqList faqs={faqs} />
       </Section>
 
       <Section id="sp-sources" title="本ページで参照した資料">
-        <SourceList sources={sources} checked={UPDATED_LABEL} />
+        <SourceList sources={sources} checked={CHECKED_LABEL} />
       </Section>
 
       <Related
@@ -238,7 +253,7 @@ export default function SilverCenterPinePage() {
 
       <Cta
         text="シルバー人材センターの料金は、単価・人数・作業時間と、事務費などの扱いで変わります。松の高さが上限に収まるかを確かめ、総額の見積もりを業者と比べて依頼先を決めることをおすすめします。"
-        updatedLabel={UPDATED_LABEL}
+        updatedLabel={CHECKED_LABEL}
       />
     </article>
   );

@@ -2,16 +2,18 @@ import type { Metadata } from "next";
 import { OG_IMAGES } from "@/app/lib/og";
 import Link from "next/link";
 import Breadcrumb from "@/app/components/Breadcrumb";
+import { DataTable, SourceList, type Source } from "@/app/components/GuideParts";
 
 const PAGE_URL = "https://zouen-navi.com/guide/lawn-care/";
-const UPDATED_LABEL = "2026年9月17日";
-const UPDATED_ISO = "2026-09-17";
-const TITLE = "芝生の手入れガイド｜芝刈り・目土・エアレーションと年間の流れ";
+const UPDATED_LABEL = "2026年12月31日";
+const UPDATED_ISO = "2026-12-31";
+const H1 = "芝生の手入れガイド｜芝刈り・目土・エアレーションと年間の流れ";
+const TITLE = "芝生の手入れ・メンテナンス｜芝刈りの頻度と高さ、目土・エアレーション・サッチングの時期";
 
 export const metadata: Metadata = {
   title: TITLE,
   description:
-    "張った後の芝生を維持するには、芝刈り・目土入れ・エアレーション・サッチングという定められた作業があります。暖地型と寒地型の違い、季節ごとの手順、自分で行う範囲と業者に任せる範囲の判断基準を解説します。",
+    "芝生の手入れは、芝刈り・目土入れ・エアレーション・サッチングの4つが中心です。芝刈りは1回に草丈の3分の1までが目安です。季節ごとの芝刈りの頻度と高さ、水やり、エアレーションの時期を、国土交通省と横浜市の資料をもとに整理します。",
   alternates: { canonical: PAGE_URL },
   openGraph: {
     images: OG_IMAGES,
@@ -27,10 +29,12 @@ const toc = [
   { id: "lawn-basics", label: "芝生の手入れは4つの作業に分けられます" },
   { id: "lawn-types", label: "暖地型と寒地型で手入れの時期が異なります" },
   { id: "lawn-mowing", label: "芝刈りの考え方と高さの決め方" },
+  { id: "lawn-freq", label: "芝刈りの頻度と高さの目安（季節別）" },
   { id: "lawn-season", label: "季節ごとの手入れの流れ" },
   { id: "lawn-trouble", label: "よくある失敗とその原因" },
   { id: "lawn-pro", label: "自分で行う範囲と、業者に任せたほうがよい範囲" },
   { id: "lawn-faq", label: "よくある質問" },
+  { id: "lawn-sources", label: "本ページで参照した資料" },
 ];
 
 const fourWorks = [
@@ -63,6 +67,28 @@ const grassTypes = [
   },
 ];
 
+const freqRows = [
+  ["3月〜5月", "10〜14日に1回以上", "25mm未満（4月から）"],
+  ["梅雨の期間中", "週1回", "25mm未満"],
+  ["梅雨明け〜9月前半", "5日に1回（月6回）", "25mm未満"],
+  ["9月後半〜10月下旬", "週1回（月4回）。10月下旬ごろがその年の最後", "25mm以上35mm未満"],
+  ["11月〜2月", "芝刈りの予定なし", "—"],
+];
+
+const levelRows = [
+  ["しっかり（芝を健全に育て、見た目も整える）", "10回以上", "3〜8回", "500〜4,500円程度"],
+  ["ほどほど（芝を主体に、雑草の混在を許す）", "5〜10回", "0〜1回", "100〜500円程度"],
+  ["らくらく（芝と雑草が混在する草地）", "0〜4回", "0〜1回", "50〜100円程度"],
+];
+
+const sources: Source[] = [
+  { org: "国土交通省", title: "芝生のチカラを活かしたまちのCOREのつくり方（令和2年3月・PDF）", url: "https://www.mlit.go.jp/toshi/park/content/001338582.pdf" },
+  { org: "都市再生機構（国土交通省の会議資料）", title: "URにおける芝生広場の整備・利活用について（PDF）", url: "https://www.mlit.go.jp/toshi/park/content/001319448.pdf" },
+  { org: "横浜市", title: "校庭・園庭芝生管理マニュアル 使われる草種、年間管理（PDF）", url: "https://www.city.yokohama.lg.jp/kurashi/machizukuri-kankyo/midori-koen/midori_up/3ryokuka/hoikuentouryokuka.files/0017_20240206.pdf" },
+  { org: "横浜市", title: "校庭・園庭芝生管理マニュアル 管理作業の説明1（PDF）", url: "https://www.city.yokohama.lg.jp/kurashi/machizukuri-kankyo/midori-koen/midori_up/3ryokuka/hoikuentouryokuka.files/0018_20240206.pdf" },
+  { org: "横浜市", title: "校庭・園庭芝生管理マニュアル 管理作業の説明2（PDF）", url: "https://www.city.yokohama.lg.jp/kurashi/machizukuri-kankyo/midori-koen/midori_up/3ryokuka/hoikuentouryokuka.files/0019_20240206.pdf" },
+];
+
 const seasonFlow = [
   {
     h: "芽吹く前（休眠から生育に移る時期）",
@@ -93,7 +119,7 @@ const troubles = [
   },
   {
     h: "水やりをしているのに元気がない",
-    b: "少量を毎日与えると、表面のみが湿って根が浅い位置にとどまります。その結果、乾燥に弱い芝になります。回数より、一度に十分な量を与えて土の深くまで届かせることを意識してください。土が踏み固められている場合は、水そのものが浸透していない可能性もあります。",
+    b: "横浜市のマニュアルは、水やりを「1回にたっぷり、回数は少なく」を基本としています。芝の下の土を手で握り、固まれば水やりは不要、崩れるようなら水を与える目安です。土が常に濡れている状態も芝を傷めるため、与えすぎも避けます。土が踏み固められている場合は、水そのものが浸透していない可能性もあります。",
   },
   {
     h: "特定の場所のみ薄くなる",
@@ -137,7 +163,7 @@ const faqs = [
   },
   {
     q: "芝刈りはどのくらいの間隔で行えばよいですか。",
-    a: "日数で決めるより、伸びた量で判断するほうが確実です。一度に葉を大きく減らすと芝が弱るため、伸びすぎる前に刈ることが基本です。生育の盛んな時期ほど間隔は短くなり、伸びが落ち着けば間隔は空きます。",
+    a: "1回に刈る量を草丈の3分の1までにとどめ、伸びすぎる前に刈るのが基本です。横浜市の校庭向けの目安（ティフトン419）は、春が10〜14日に1回以上、梅雨の間が週1回、梅雨明けから9月前半が5日に1回です。ノシバやコウライシバは、これより少ない頻度で足りるといわれています。",
   },
   {
     q: "エアレーションは毎年必要ですか。",
@@ -182,7 +208,7 @@ export default function LawnCarePage() {
 
       <header className="mt-2">
         <span className="label inline-block mb-3 text-primary">庭づくりガイド</span>
-        <h1 className="text-2xl sm:text-3xl font-bold leading-snug text-text-primary mb-4">{TITLE}</h1>
+        <h1 className="text-2xl sm:text-3xl font-bold leading-snug text-text-primary mb-4">{H1}</h1>
         <div className="flex items-center gap-3 text-sm text-text-muted mb-6">
           <time dateTime={UPDATED_ISO}>最終更新：{UPDATED_LABEL}</time>
           <span className="w-px h-3 bg-border" />
@@ -249,6 +275,9 @@ export default function LawnCarePage() {
           ))}
         </div>
         <p className="text-[15px] leading-8 text-text-secondary mt-5">
+          国土交通省のガイドラインは、必要な日照の目安を、夏芝（暖地型）が春から秋まで1日6〜8時間、冬芝（寒地型）が秋から春まで1日4〜6時間としています。
+        </p>
+        <p className="text-[15px] leading-8 text-text-secondary mt-5">
           本ページの季節ごとの流れは、住宅の庭で多く使用される暖地型を前提に、生育の段階に沿って記述しています。
           寒地型の場合は、よく育つ季節が入れ替わるものとして読み替えてください。
         </p>
@@ -263,8 +292,8 @@ export default function LawnCarePage() {
           葉は光合成を行う器官であるため、大きく減らせばその分体力を失います。伸びすぎてから一気に刈ると茶色くなるのは、このためです。
         </p>
         <p className="text-[15px] leading-8 text-text-secondary mb-5">
-          刈る高さそのものは、好みと使い方で決めて構いません。短く保つほど外観は整いますが、その分刈る頻度が上がり、乾燥にも弱くなります。
-          子どもやペットが走り回る庭であれば、やや高めに保つほうが芝は傷みにくくなります。
+          国土交通省のガイドラインは、草丈の上から3分の1を刈り、3分の2を残す方法を芝刈りの基本としています。芝が新しい葉を出す成長点は地表の近くにあり、低く刈りすぎると、枯れたり、生長が遅くなったりします。
+          たとえば草丈が6cmまで伸びた芝なら、1回で刈るのは2cmまでで、4cmを残します。
         </p>
         <div className="rounded-2xl border border-border bg-surface-alt p-5">
           <p className="text-[15px] leading-8 text-text-secondary">
@@ -272,6 +301,31 @@ export default function LawnCarePage() {
             弱っている時期の刈り込みは、回復する力を奪います。
           </p>
         </div>
+      </section>
+
+      <section id="lawn-freq" className="scroll-mt-20 mb-12">
+        <h2 className="text-xl font-bold text-text-primary border-l-4 border-primary pl-3 mb-5">
+          芝刈りの頻度と高さの目安（季節別）
+        </h2>
+        <p className="text-[15px] leading-8 text-text-secondary mb-5">
+          横浜市が校庭・園庭の芝生（ティフトン419）向けに示している目安です。ティフトン419は、伸びるのが速い夏芝（暖地型）です。
+        </p>
+        <DataTable head={["時期", "芝刈りの間隔", "刈り高"]} rows={freqRows} min={520} />
+        <p className="text-[15px] leading-8 text-text-secondary mt-5 mb-5">
+          ノシバやコウライシバは、横浜市の資料で、ティフトン419より芝刈りや肥料の頻度が少ないといわれる一方、傷んだときの回復力は劣るとされています。
+          都市再生機構の団地の芝生広場では、野芝・高麗芝を標準とし、4月中旬から11月下旬にかけて年3〜5回、高さ3〜5cmに刈っています。
+        </p>
+        <p className="text-[15px] leading-8 text-text-secondary mb-5">
+          年間の回数は、どこまで整えるかで変わります。国土交通省のガイドラインは、まちなかの芝生を3つの水準に分けています。
+        </p>
+        <DataTable head={["管理の水準", "芝刈り（年）", "肥料（年）", "維持費の目安（1㎡）"]} rows={levelRows} min={640} />
+        <p className="text-[15px] leading-8 text-text-secondary mt-5">
+          広場の管理を想定した目安で、家庭の庭を業者に頼む料金とは異なります。業者の料金は
+          <Link href="/guide/lawn-mowing-cost/" className="text-primary underline underline-offset-2 mx-1">
+            芝刈りを業者に頼む料金
+          </Link>
+          で整理しています。
+        </p>
       </section>
 
       <section id="lawn-season" className="scroll-mt-20 mb-12">
@@ -345,6 +399,10 @@ export default function LawnCarePage() {
           ))}
         </div>
         <p className="text-[15px] leading-8 text-text-secondary mt-5">
+          横浜市のマニュアルは、穴を開ける、切れ込みを入れる、砂をまく（目土）といった作業を「更新作業」と呼び、梅雨入りまでに行うとしています。
+          芝にとって一時的に大きな負担になるため、校庭では専門家の指導で計画し、専用の機械を使える管理業者に頼む扱いです。
+        </p>
+        <p className="text-[15px] leading-8 text-text-secondary mt-5">
           芝を新しく張る手順や道具は
           <Link href="/cost/diy/" className="text-primary underline underline-offset-2 mx-1">
             DIY庭づくりガイド
@@ -365,6 +423,13 @@ export default function LawnCarePage() {
             </div>
           ))}
         </div>
+      </section>
+
+      <section id="lawn-sources" className="scroll-mt-20 mb-12">
+        <h2 className="text-xl font-bold text-text-primary border-l-4 border-primary pl-3 mb-5">
+          本ページで参照した資料
+        </h2>
+        <SourceList sources={sources} checked={UPDATED_LABEL} subject="芝刈りの頻度と高さ、肥料、水やり、日照、更新作業の目安" />
       </section>
 
       <section className="mb-10">

@@ -7,8 +7,9 @@ import {
 } from "@/app/components/GuideParts";
 
 const PAGE_URL = "https://zouen-navi.com/guide/silver-center-weeding/";
-const UPDATED_LABEL = "2026年12月14日";
-const UPDATED_ISO = "2026-12-14";
+const UPDATED_LABEL = "2026年12月31日";
+const UPDATED_ISO = "2026-12-31";
+const CHECKED_LABEL = "2026年12月14日";
 const TITLE = "シルバー人材センターに草むしり・草刈りを頼む料金｜4センターの公式の時間単価を比較";
 const DESC =
   "シルバー人材センターの草むしり（手作業の除草）と草刈り（機械）の料金は、作業員1人の時間・日の単価×人数×作業時間で決まります。千葉市・松戸市・つくば市・金沢市の公式の単価、1人2時間の換算額、草の処分の扱いを2026年12月14日に確認して比べました。";
@@ -30,6 +31,7 @@ const toc = [
   { id: "sw-table", label: "4センターの草むしり・草刈りの単価" },
   { id: "sw-calc", label: "1人2時間の手作業に換算した額" },
   { id: "sw-dispose", label: "むしった草の処分と、引き受けない作業" },
+  { id: "sw-ukeoi", label: "草むしりは「請負」。当日の細かい指示はできない" },
   { id: "sw-check", label: "依頼の前に確認すること" },
   { id: "sw-faq", label: "よくある質問" },
   { id: "sw-sources", label: "本ページで参照した資料" },
@@ -88,6 +90,7 @@ const sources: Source[] = [
   { org: "公益社団法人松戸市シルバー人材センター", title: "お仕事の紹介", url: "https://webc.sjc.ne.jp/matsudo/job2_3" },
   { org: "公益社団法人つくば市シルバー人材センター", title: "家庭の仕事（お庭・植木の手入れ）", url: "https://www.tsukuba-sjc.or.jp/job/house/01.html" },
   { org: "公益社団法人金沢市シルバー人材センター", title: "よくあるご質問", url: "https://webc.sjc.ne.jp/kanazawa/job2_8" },
+  { org: "厚生労働省・公益社団法人全国シルバー人材センター事業協会", title: "シルバー人材センターの適正就業ガイドライン（2016年9月9日・PDF）", url: "https://www.mhlw.go.jp/file/05-Shingikai-12602000-Seisakutoukatsukan-Sanjikanshitsu_Roudouseisakutantou/shiryou7_2.pdf", checked: "2026年12月31日" },
 ];
 
 export default function SilverCenterWeedingPage() {
@@ -140,6 +143,15 @@ export default function SilverCenterWeedingPage() {
         </P>
       </Section>
 
+      <Section id="sw-ukeoi" title="草むしりは「請負」。当日の細かい指示はできない">
+        <P>
+          厚生労働省と全国シルバー人材センター事業協会のガイドライン（2016年9月）は、除草を、仕事の完成を目的とする「請負」の業務例に挙げています。請負では、会員が自らの裁量で作業を進めるため、依頼した人は会員に指揮命令できません。仕事の分担や段取りも、会員が管理します。
+        </P>
+        <P last>
+          作業の手順や時間を、当日に会員へ指示する頼み方は、請負の形に合いません。残したい草花や、草を取る範囲は、申し込みと見積もりのときにセンターへ伝えておきます。作業に必要な道具は、センターと会員の側で用意するのが請負の条件とされています。
+        </P>
+      </Section>
+
       <Section id="sw-check" title="依頼の前に確認すること">
         <Cards items={checkItems} alt />
         <After>
@@ -154,7 +166,7 @@ export default function SilverCenterWeedingPage() {
       </Section>
 
       <Section id="sw-sources" title="本ページで参照した資料">
-        <SourceList sources={sources} checked={UPDATED_LABEL} />
+        <SourceList sources={sources} checked={CHECKED_LABEL} />
       </Section>
 
       <Related
@@ -169,7 +181,7 @@ export default function SilverCenterWeedingPage() {
 
       <Cta
         text="シルバー人材センターの料金はセンターごとに異なります。人数・作業時間・草の処分の扱いを確認し、急ぐ場合や広い場所は業者の見積もりとも比べることをおすすめします。"
-        updatedLabel={UPDATED_LABEL}
+        updatedLabel={CHECKED_LABEL}
       />
     </article>
   );

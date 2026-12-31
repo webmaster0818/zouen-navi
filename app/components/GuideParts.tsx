@@ -8,7 +8,7 @@ import type { ReactNode } from "react";
 
 export type Item = { h: string; b: string };
 export type Faq = { q: string; a: string };
-export type Source = { org: string; title: string; url: string };
+export type Source = { org: string; title: string; url: string; checked?: string };
 export type RelatedLink = { href: string; label: string };
 
 export function L({ href, children }: { href: string; children: ReactNode }) {
@@ -99,16 +99,16 @@ export function FaqList({ faqs }: { faqs: Faq[] }) {
   );
 }
 
-export function SourceList({ sources, checked }: { sources: Source[]; checked: string }) {
+export function SourceList({ sources, checked, subject = "制度・団体に関する記述" }: { sources: Source[]; checked: string; subject?: string }) {
   return (
     <>
       <p className="text-[15px] leading-8 text-text-secondary mb-5">
-        本文の制度・団体に関する記述は、以下の公式ページの記載にもとづいています（{checked}確認）。最新の内容は、各機関のページにてご確認ください。
+        本文の{subject}は、以下の公式ページの記載にもとづいています（{checked}確認{sources.some((s) => s.checked) && "。確認日を添えた資料はその日に確認"}）。最新の内容は、各機関のページにてご確認ください。
       </p>
       <ul className="space-y-3">
         {sources.map((s) => (
           <li key={s.url} className="rounded-2xl border border-border bg-surface-alt p-4">
-            <p className="text-sm text-text-muted mb-1">{s.org}</p>
+            <p className="text-sm text-text-muted mb-1">{s.org}{s.checked && `（${s.checked}確認）`}</p>
             <a href={s.url} target="_blank" rel="noopener noreferrer" className="text-[15px] text-primary underline underline-offset-2">
               「{s.title}」
             </a>
