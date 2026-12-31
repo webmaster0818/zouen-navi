@@ -13,7 +13,7 @@ const TITLE = "芝生の手入れ・メンテナンス｜芝刈りの頻度と�
 export const metadata: Metadata = {
   title: TITLE,
   description:
-    "芝生の手入れは、芝刈り・目土入れ・エアレーション・サッチングの4つが中心です。芝刈りは1回に草丈の3分の1までが目安です。季節ごとの芝刈りの頻度と高さ、水やり、エアレーションの時期を、国土交通省と横浜市の資料をもとに整理します。",
+    "芝生の手入れは、芝刈り・目土入れ・エアレーション・サッチングの4つが中心です。芝刈りは1回に草丈の3分の1までが目安です。季節ごとの芝刈りの頻度と高さを国土交通省と横浜市の資料をもとに示し、手入れの流れと、業者に任せる範囲を整理します。",
   alternates: { canonical: PAGE_URL },
   openGraph: {
     images: OG_IMAGES,
@@ -85,8 +85,6 @@ const sources: Source[] = [
   { org: "国土交通省", title: "芝生のチカラを活かしたまちのCOREのつくり方（令和2年3月・PDF）", url: "https://www.mlit.go.jp/toshi/park/content/001338582.pdf" },
   { org: "都市再生機構（国土交通省の会議資料）", title: "URにおける芝生広場の整備・利活用について（PDF）", url: "https://www.mlit.go.jp/toshi/park/content/001319448.pdf" },
   { org: "横浜市", title: "校庭・園庭芝生管理マニュアル 使われる草種、年間管理（PDF）", url: "https://www.city.yokohama.lg.jp/kurashi/machizukuri-kankyo/midori-koen/midori_up/3ryokuka/hoikuentouryokuka.files/0017_20240206.pdf" },
-  { org: "横浜市", title: "校庭・園庭芝生管理マニュアル 管理作業の説明1（PDF）", url: "https://www.city.yokohama.lg.jp/kurashi/machizukuri-kankyo/midori-koen/midori_up/3ryokuka/hoikuentouryokuka.files/0018_20240206.pdf" },
-  { org: "横浜市", title: "校庭・園庭芝生管理マニュアル 管理作業の説明2（PDF）", url: "https://www.city.yokohama.lg.jp/kurashi/machizukuri-kankyo/midori-koen/midori_up/3ryokuka/hoikuentouryokuka.files/0019_20240206.pdf" },
 ];
 
 const seasonFlow = [
@@ -119,7 +117,7 @@ const troubles = [
   },
   {
     h: "水やりをしているのに元気がない",
-    b: "横浜市のマニュアルは、水やりを「1回にたっぷり、回数は少なく」を基本としています。芝の下の土を手で握り、固まれば水やりは不要、崩れるようなら水を与える目安です。土が常に濡れている状態も芝を傷めるため、与えすぎも避けます。土が踏み固められている場合は、水そのものが浸透していない可能性もあります。",
+    b: "水やりは、回数を増やすよりも、一度に十分な量を与えて土の深くまで湿らせます。土が踏み固められている場合は、水そのものが浸透していない可能性もあります。",
   },
   {
     h: "特定の場所のみ薄くなる",
@@ -163,7 +161,7 @@ const faqs = [
   },
   {
     q: "芝刈りはどのくらいの間隔で行えばよいですか。",
-    a: "1回に刈る量を草丈の3分の1までにとどめ、伸びすぎる前に刈るのが基本です。横浜市の校庭向けの目安（ティフトン419）は、春が10〜14日に1回以上、梅雨の間が週1回、梅雨明けから9月前半が5日に1回です。ノシバやコウライシバは、これより少ない頻度で足りるといわれています。",
+    a: "1回に刈る量を草丈の3分の1までにとどめ、伸びすぎる前に刈るのが基本です。横浜市の校庭向けの目安（ティフトン419）は、春が10〜14日に1回以上、梅雨の間が週1回、梅雨明けから9月前半が5日に1回です。",
   },
   {
     q: "エアレーションは毎年必要ですか。",
@@ -312,7 +310,6 @@ export default function LawnCarePage() {
         </p>
         <DataTable head={["時期", "芝刈りの間隔", "刈り高"]} rows={freqRows} min={520} />
         <p className="text-[15px] leading-8 text-text-secondary mt-5 mb-5">
-          ノシバやコウライシバは、横浜市の資料で、ティフトン419より芝刈りや肥料の頻度が少ないといわれる一方、傷んだときの回復力は劣るとされています。
           都市再生機構の団地の芝生広場では、野芝・高麗芝を標準とし、4月中旬から11月下旬にかけて年3〜5回、高さ3〜5cmに刈っています。
         </p>
         <p className="text-[15px] leading-8 text-text-secondary mb-5">
@@ -399,10 +396,6 @@ export default function LawnCarePage() {
           ))}
         </div>
         <p className="text-[15px] leading-8 text-text-secondary mt-5">
-          横浜市のマニュアルは、穴を開ける、切れ込みを入れる、砂をまく（目土）といった作業を「更新作業」と呼び、梅雨入りまでに行うとしています。
-          芝にとって一時的に大きな負担になるため、校庭では専門家の指導で計画し、専用の機械を使える管理業者に頼む扱いです。
-        </p>
-        <p className="text-[15px] leading-8 text-text-secondary mt-5">
           芝を新しく張る手順や道具は
           <Link href="/cost/diy/" className="text-primary underline underline-offset-2 mx-1">
             DIY庭づくりガイド
@@ -429,7 +422,7 @@ export default function LawnCarePage() {
         <h2 className="text-xl font-bold text-text-primary border-l-4 border-primary pl-3 mb-5">
           本ページで参照した資料
         </h2>
-        <SourceList sources={sources} checked={UPDATED_LABEL} subject="芝刈りの頻度と高さ、肥料、水やり、日照、更新作業の目安" />
+        <SourceList sources={sources} checked={UPDATED_LABEL} subject="芝刈りの頻度と高さ、肥料、日照の目安" />
       </section>
 
       <section className="mb-10">
