@@ -7,8 +7,8 @@ import {
 } from "@/app/components/GuideParts";
 
 const PAGE_URL = "https://zouen-navi.com/guide/pine-pruning-cost/";
-const UPDATED_LABEL = "2026年12月28日";
-const UPDATED_ISO = "2026-12-28";
+const UPDATED_LABEL = "2027年1月1日";
+const UPDATED_ISO = "2027-01-01";
 const META_TITLE = "松の剪定料金の相場｜高さ2〜3mは1本16,200〜20,000円、業者20社の中央値18,000円";
 const TITLE = "松の剪定を業者に頼む費用｜高さ別の単価と、掲載業者20社の1本あたりの料金を集計";
 const DESC =
@@ -93,7 +93,7 @@ const faqs: Faq[] = [
   },
   {
     q: "松の剪定は、ほかの庭木より高くなりますか。",
-    a: "高くなる傾向があります。お庭110番の料金表は庭木の剪定を3,300円〜/本（税込）としていますが、ミツモアの松の剪定の相場は2m以下でも1本9,900円からです。ただし、両者は表示の根拠が異なる（料金表の下限と、見積もり価格の平均）ため、単純な比較ではなく目安としてご覧ください。",
+    a: "高くなる傾向があります。お庭110番は庭木の剪定を4,000円〜/本（税込）としていますが、ミツモアの松の剪定の相場は2m以下でも1本9,900円からです。ただし、両者は表示の根拠が異なる（料金表の下限と、見積もり価格の平均）ため、単純な比較ではなく目安としてご覧ください。",
   },
   {
     q: "シルバー人材センターに頼むと安くなりますか。",
@@ -108,6 +108,7 @@ const faqs: Faq[] = [
 const sources: Source[] = [
   { org: "ミツモア", title: "松の剪定おすすめ業者【口コミ・費用で比較】（松の剪定の料金相場）", url: "https://meetsmore.com/services/pine-pruning" },
   { org: "お庭110番（草刈り110番）", title: "草刈り、剪定、伐採、芝刈りなどのお庭のお手入れに関するサービスの料金表", url: "https://www.kusakari-a.com/price/" },
+  { org: "お庭110番（草刈り110番）", title: "庭木の剪定、生垣の剪定・植込みの剪定などのサービスに対応", url: "https://www.kusakari-a.com/service-sentei/" },
   { org: "一般財団法人日本緑化センター", title: "松保護士制度（はじめに・松保護士とは）", url: "https://www.jpgreen.or.jp/matsu_hogoshi/hogoshi_1.html" },
 ];
 
@@ -196,7 +197,7 @@ export default function PinePruningCostPage() {
 
       <Section id="pp-other" title="一般的な庭木の剪定料金との差">
         <P last>
-          お庭110番の料金表では、庭木の剪定が3,300円〜/本（税込）、生垣の剪定が1,700円〜/m（税込）と表示されています（2026年12月28日確認）。ミツモアの松の剪定の相場は、最も低い2m以下の帯でも1本9,900円からです。松は芽や葉を1本ずつ整える作業が多く、樹形を保つ技術も必要になるため、ほかの庭木と同じ単価にはならないことが一般的です。見積もりで松だけ単価が高い場合は、松の作業内容（みどり摘み・もみあげなど）の説明を受けておくと安心です。
+          お庭110番の剪定のサービスページでは、庭木の剪定と生垣の剪定がいずれも4,000円〜/本（税込）と表示されています（2027年1月1日確認）。ミツモアの松の剪定の相場は、最も低い2m以下の帯でも1本9,900円からです。松は芽や葉を1本ずつ整える作業が多く、樹形を保つ技術も必要になるため、ほかの庭木と同じ単価にはならないことが一般的です。見積もりで松だけ単価が高い場合は、松の作業内容（みどり摘み・もみあげなど）の説明を受けておくと安心です。
         </P>
       </Section>
 
@@ -220,7 +221,7 @@ export default function PinePruningCostPage() {
       </Section>
 
       <Section id="pp-sources" title="本ページで参照した資料">
-        <SourceList sources={sources} checked="お庭110番は2026年12月28日、ほかは2026年11月22日" />
+        <SourceList sources={sources} checked="お庭110番は2027年1月1日、ほかは2026年11月22日" />
       </Section>
 
       <Related
@@ -236,7 +237,7 @@ export default function PinePruningCostPage() {
 
       <Cta
         text="松の剪定の費用は、高さ・本数・作業の内容で変わります。1本ごとの高さと依頼したい作業を伝えて、複数の業者から見積もりを取ることをおすすめします。"
-        updatedLabel="2026年11月22日（お庭110番の料金は2026年12月28日）"
+        updatedLabel="2026年11月22日（お庭110番の料金は2027年1月1日）"
       />
     </article>
   );

@@ -55,12 +55,12 @@ export default function PruningPricePage() {
 
         {/* Summary Box */}
         <div className="bg-white rounded-2xl shadow-md p-6 mb-6 border-l-4 border-[#15803D]">
-          <h2 className="font-bold text-gray-800 mb-3">剪定の公式料金（税込・下限、2026-10-25確認）</h2>
+          <h2 className="font-bold text-gray-800 mb-3">剪定の公式料金（税込・下限）</h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
             {[
               { label: "お庭レスキュープロ（旧お庭マスター） 植込み・庭木・生垣", price: "550円〜/本", src: "https://oniwa-master.info/servicelist/index.html" },
-              { label: "お庭110番 庭木の剪定", price: "3,300円〜/本", src: "https://www.kusakari-a.com/price/" },
-              { label: "お庭110番 生垣の剪定", price: "1,700円〜/m", src: "https://www.kusakari-a.com/price/" },
+              { label: "お庭110番 庭木の剪定", price: "4,000円〜/本", src: "https://www.kusakari-a.com/service-sentei/" },
+              { label: "お庭110番 生垣の剪定", price: "4,000円〜/本", src: "https://www.kusakari-a.com/service-sentei/" },
             ].map((item) => (
               <div key={item.label} className="bg-[#F0FDF4] rounded-xl p-3 text-center border border-green-100">
                 <p className="text-xs text-gray-500">{item.label}</p>
@@ -69,7 +69,7 @@ export default function PruningPricePage() {
               </div>
             ))}
           </div>
-          <p className="text-xs text-gray-400 mt-3">※各社公式の下限です。お庭110番の同じ料金ページには「剪定 4,000円〜/本」の表示もあり、「対応エリア・加盟店により記載価格や条件では対応できない場合がございます」と注記しています。木の高さ・樹種ごとの金額は、業者の見積もりで確認してください。</p>
+          <p className="text-xs text-gray-400 mt-3">※各社公式の下限です（お庭レスキュープロは2026-10-25、お庭110番は2027-01-01確認）。お庭110番は「対応エリア・加盟店により記載価格や条件では対応できない場合がございます」と注記しています。木の高さ・樹種ごとの金額は、業者の見積もりで確認してください。</p>
         </div>
 
         {/* Seasonal Guide */}

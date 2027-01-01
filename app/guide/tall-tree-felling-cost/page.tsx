@@ -7,11 +7,12 @@ import {
 } from "@/app/components/GuideParts";
 
 const PAGE_URL = "https://zouen-navi.com/guide/tall-tree-felling-cost/";
-const UPDATED_LABEL = "2026年11月22日";
-const UPDATED_ISO = "2026-11-22";
+const UPDATED_LABEL = "2027年1月1日";
+const CHECKED = "2026年11月22日";
+const UPDATED_ISO = "2027-01-01";
 const TITLE = "特殊伐採の費用｜高い木の伐採料金を高さ別の公式表示で確認し、クレーン・高所作業車を使う場合の確認点を整理";
 const DESC =
-  "高い木を伐採する費用を、くらしのマーケットの高さ別の相場（高さ5m以上 ¥15,000〜¥30,000）と、お庭110番・お庭レスキュープロの公式料金（2026年11月22日確認）で確認しました。特殊伐採・クレーン作業の料金は公式ページに記載がないため、見積もりの確認点と道路使用許可の手続きを整理します。";
+  "高い木を伐採する費用を、くらしのマーケットの高さ別の相場（高さ5m以上 ¥15,000〜¥30,000）と、お庭110番（伐採 8,200円〜/本）・お庭レスキュープロの公式料金で確認しました。特殊伐採・クレーン作業の料金は公式ページに記載がないため、見積もりの確認点と道路使用許可の手続きを整理します。";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -46,9 +47,9 @@ const priceRows: PriceRow[] = [
   },
   {
     company: "お庭110番（草刈り110番）",
-    shown: "伐採 5,500円〜/本（税込）",
+    shown: "伐採 8,200円〜/本、抜根 6,400円〜/本（税込）",
     height: "高さ別の記載なし",
-    note: "同じ料金ページの上部に「伐採・伐根 6,400円~/本(税込)」の表示もある。現地調査の後に見積もり",
+    note: "伐採・抜根のサービスページの表示（2027年1月1日確認）。料金ページの一覧は「伐採・伐根 6,400円〜/本」。現地調査の後に見積もり",
   },
   {
     company: "お庭レスキュープロ（旧お庭マスター）",
@@ -119,7 +120,8 @@ const faqs: Faq[] = [
 
 const sources: Source[] = [
   { org: "くらしのマーケット", title: "庭木の伐採・抜根を料金と口コミで比較！おすすめ事業者ランキング", url: "https://curama.jp/tree-felling/" },
-  { org: "お庭110番（草刈り110番）", title: "草刈り、剪定、伐採、芝刈りなどのお庭のお手入れに関するサービスの料金表", url: "https://www.kusakari-a.com/price/" },
+  { org: "お庭110番（草刈り110番）", title: "草刈り、剪定、伐採、芝刈りなどのお庭のお手入れに関するサービスの料金表", url: "https://www.kusakari-a.com/price/", checked: "2027年1月1日" },
+  { org: "お庭110番（草刈り110番）", title: "庭木の伐採、庭木の伐根などのサービスに対応", url: "https://www.kusakari-a.com/service-bassai-bakkon/", checked: "2027年1月1日" },
   { org: "お庭レスキュープロ（旧お庭マスター）", title: "サービス一覧", url: "https://oniwa-master.info/servicelist/index.html" },
   { org: "厚生労働省", title: "伐木作業等の安全対策の規制が変わります！（リーフレット）", url: "https://www.mhlw.go.jp/content/000524013.pdf" },
   { org: "警視庁", title: "道路使用許可申請手続きについて", url: "https://www.keishicho.metro.tokyo.lg.jp/tetsuzuki/kotsu/road_permission.html" },
@@ -134,7 +136,7 @@ export default function TallTreeFellingCostPage() {
 
       <GuideHeader title={TITLE} updatedIso={UPDATED_ISO} updatedLabel={UPDATED_LABEL}>
         2026年11月22日に確認した公式の表示では、高さ別の伐採料金を示しているのはくらしのマーケットのみで、相場は高さ3m未満が¥3,000〜¥9,000、高さ5m以上が¥15,000〜¥30,000でした。
-        お庭110番（伐採 5,500円〜/本・税込）とお庭レスキュープロ（3,300円〜/本・税込）は1本あたりの下限のみで、高さ別の料金はありません。
+        お庭110番（伐採 8,200円〜/本・税込、2027年1月1日確認）とお庭レスキュープロ（3,300円〜/本・税込）は1本あたりの下限のみで、高さ別の料金はありません。
         特殊伐採やクレーン作業の料金は、確認したいずれの公式ページにも記載がないため、総額は現地の見積もりで決まります。
         本ページでは、高い木で費用が上がる理由、クレーンを使う場合の手続き、見積もりで確認する項目を整理します。
       </GuideHeader>
@@ -170,7 +172,7 @@ export default function TallTreeFellingCostPage() {
           </table>
         </div>
         <After>
-          表示は2026年11月22日時点のもので、変更されることがあります。くらしのマーケットの金額は出店者の料金をもとにした相場の表示で、税込・税抜の表記はページ上にありません。
+          お庭110番の表示は2027年1月1日、ほかの2社の表示は2026年11月22日時点のもので、変更されることがあります。くらしのマーケットの金額は出店者の料金をもとにした相場の表示で、税込・税抜の表記はページ上にありません。
         </After>
         <Note>
           3社とも、特殊伐採・クレーン・高所作業車の料金は公式ページに記載がありませんでした。高い木の伐採では、表の金額は下限の目安にとどまります。
@@ -206,7 +208,7 @@ export default function TallTreeFellingCostPage() {
       </Section>
 
       <Section id="tt-sources" title="本ページで参照した資料">
-        <SourceList sources={sources} checked={UPDATED_LABEL} />
+        <SourceList sources={sources} checked={CHECKED} />
       </Section>
 
       <Related
@@ -222,7 +224,7 @@ export default function TallTreeFellingCostPage() {
 
       <Cta
         text="高い木の伐採費用は、高さだけでなく、周りの建物・電線との距離や作業車が入れるかで変わります。木の高さと周りの状況を伝えて、複数の業者から見積もりを取ることをおすすめします。"
-        updatedLabel={UPDATED_LABEL}
+        updatedLabel="2026年11月22日（お庭110番の料金は2027年1月1日）"
       />
     </article>
   );

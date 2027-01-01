@@ -15,11 +15,11 @@ const pruningSpecialists = companiesData.filter((c) =>
   ["oniwa-master", "oniwa-110", "smile-garden", "oniwa-madoguchi", "kurashi-market"].includes(c.slug)
 );
 
-// 掲載業者の公式料金（税込・下限）。2026-10-25 に各社の公式料金ページで確認した値だけを載せる
+// 掲載業者の公式料金（税込・下限）。お庭レスキュープロは2026-10-25、お庭110番は2027-01-01 に公式ページで確認した値だけを載せる
 const pricingTable = [
   { company: "お庭レスキュープロ（旧お庭マスター）", type: "植込み・庭木・生垣の剪定", price: "550円〜/本", src: "https://oniwa-master.info/servicelist/index.html" },
-  { company: "お庭110番", type: "庭木の剪定", price: "3,300円〜/本", src: "https://www.kusakari-a.com/price/" },
-  { company: "お庭110番", type: "生垣の剪定", price: "1,700円〜/m", src: "https://www.kusakari-a.com/price/" },
+  { company: "お庭110番", type: "庭木の剪定", price: "4,000円〜/本", src: "https://www.kusakari-a.com/service-sentei/" },
+  { company: "お庭110番", type: "生垣の剪定", price: "4,000円〜/本", src: "https://www.kusakari-a.com/service-sentei/" },
 ];
 
 export default function PruningRankingPage() {
@@ -64,7 +64,7 @@ export default function PruningRankingPage() {
               </tbody>
             </table>
           </div>
-          <p className="text-xs text-gray-400 mt-2">※2026-10-25確認。お庭110番の同じ料金ページには「剪定 4,000円〜/本」の表示もあり、「対応エリア・加盟店により記載価格や条件では対応できない場合がございます」と注記しています。木の高さごとの金額は、業者の見積もりで確認してください。</p>
+          <p className="text-xs text-gray-400 mt-2">※お庭レスキュープロは2026-10-25、お庭110番は2027-01-01確認。お庭110番は「対応エリア・加盟店により記載価格や条件では対応できない場合がございます」と注記しています。木の高さごとの金額は、業者の見積もりで確認してください。</p>
         </div>
 
         {/* Rankings */}

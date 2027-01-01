@@ -7,8 +7,9 @@ import {
 } from "@/app/components/GuideParts";
 
 const PAGE_URL = "https://zouen-navi.com/guide/abandoned-farmland-mowing/";
-const UPDATED_LABEL = "2026年11月21日";
-const UPDATED_ISO = "2026-11-21";
+const UPDATED_LABEL = "2027年1月1日";
+const CHECKED = "2026年11月21日";
+const UPDATED_ISO = "2027-01-01";
 const TITLE = "耕作放棄地の草刈り｜草刈りだけでは「遊休農地」の判断を避けられない理由と、業者に頼む場合の費用の目安";
 const DESC =
   "使っていない農地の草刈りについて、農地法の利用状況調査・利用意向調査の流れと、勧告を受けた遊休農地の固定資産税評価額が約1.8倍になる仕組みを、農林水産省・福岡市・箕面市の公式ページ（2026年11月21日確認）で整理しました。草刈りを業者に頼む場合の公式単価と面積別の計算例も掲載します。";
@@ -87,7 +88,7 @@ const faqs: Faq[] = [
   },
   {
     q: "耕作放棄地の草刈りを業者に頼むと、いくらかかりますか。",
-    a: "お庭110番の料金表（2026年11月21日確認）では、機械刈りが390円〜/㎡（税込）、草むしりが830円〜/㎡（税込）でした。機械刈りの単価で計算すると、300㎡で117,000円から、1,000㎡で390,000円からになります。草の状態、木や竹の有無、処分の有無で変わるため、現地の見積もりで確認してください。",
+    a: "お庭110番の料金表（2027年1月1日確認）では、草刈り・除草が163円〜/㎡（税込）です。この単価で計算すると、300㎡で48,900円から、1,000㎡で163,000円からになります。草の状態、木や竹の有無、処分の有無で変わるため、現地の見積もりで確認してください。",
   },
   {
     q: "相続した農地を使う予定がありません。どこに相談すればよいですか。",
@@ -99,7 +100,8 @@ const sources: Source[] = [
   { org: "農林水産省", title: "遊休農地対策について", url: "https://www.maff.go.jp/j/keiei/koukai/yukyu.html" },
   { org: "福岡市（農業委員会）", title: "遊休農地の発生防止対策について（農地利用状況調査と遊休農地利用意向調査）", url: "https://www.city.fukuoka.lg.jp/nogyo-iinkai/nogyoi/life/nougyou_iinkai/017_2_2_2.html" },
   { org: "箕面市", title: "農地法第32条（遊休農地の意向調査）について", url: "https://www.city.minoh.lg.jp/nougyou/nouchihou32.html" },
-  { org: "お庭110番（草刈り110番）", title: "草刈り、剪定、伐採、芝刈りなどのお庭のお手入れに関するサービスの料金表", url: "https://www.kusakari-a.com/price/" },
+  { org: "お庭110番（草刈り110番）", title: "草刈り、剪定、伐採、芝刈りなどのお庭のお手入れに関するサービスの料金表", url: "https://www.kusakari-a.com/price/", checked: "2027年1月1日" },
+  { org: "お庭110番（草刈り110番）", title: "草刈り、草むしり、除草、機械刈り・土壌改良すきこみなどのサービスに対応", url: "https://www.kusakari-a.com/service-kusakari-josou/", checked: "2027年1月1日" },
 ];
 
 export default function AbandonedFarmlandMowingPage() {
@@ -113,7 +115,7 @@ export default function AbandonedFarmlandMowingPage() {
         使っていない農地の草刈りは、雑草の広がりを抑える管理として大切ですが、それだけで農地法上の「遊休農地」の判断を避けられるとは限りません。
         箕面市は、1年以上作付けがなく、草刈り・耕起などの維持管理の状態や経営の意向から栽培の見込みがない農地を、利用意向調査の対象として挙げています。
         福岡市の案内では、農地中間管理機構との協議を勧告された遊休農地は、固定資産税評価額が約1.8倍になります。
-        本ページでは、調査から勧告までの流れと、草刈りを業者に頼む場合の公式単価・面積別の計算例を整理します（2026年11月21日確認）。
+        本ページでは、調査から勧告までの流れと、草刈りを業者に頼む場合の公式単価・面積別の計算例を整理します。
       </GuideHeader>
 
       <Toc toc={toc} />
@@ -146,28 +148,26 @@ export default function AbandonedFarmlandMowingPage() {
 
       <Section id="af-cost" title="草刈りを業者に頼む場合の費用の目安">
         <P>
-          お庭110番の料金表（2026年11月21日確認）には、機械刈り 390円〜/㎡（税込）、草むしり 830円〜/㎡（税込）と記載されています。
-          当サイトで、機械刈りの単価を面積にあてはめて計算しました。いずれも下限の単価による計算で、実際の金額は現地の見積もりで決まります。
+          お庭110番の料金表（2027年1月1日確認）には、草刈り・除草 163円〜/㎡（税込）と記載されています。草刈り機で刈り取る機械刈りと、手で根まで引き抜く草むしりを含む項目で、作業ごとの単価は示されていません。
+          当サイトで、この単価を面積にあてはめて計算しました。下限の単価による計算で、実際の金額は現地の見積もりで決まります。
         </P>
         <div className="overflow-x-auto rounded-2xl border border-border">
-          <table className="w-full text-sm min-w-[480px]">
+          <table className="w-full text-sm min-w-[320px]">
             <thead>
               <tr className="bg-surface-alt">
                 <th className="text-left font-semibold text-text-primary px-4 py-3 whitespace-nowrap">面積</th>
-                <th className="text-left font-semibold text-text-primary px-4 py-3">機械刈り（390円〜/㎡）で計算</th>
-                <th className="text-left font-semibold text-text-primary px-4 py-3">草むしり（830円〜/㎡）で計算</th>
+                <th className="text-left font-semibold text-text-primary px-4 py-3">草刈り・除草（163円〜/㎡）で計算</th>
               </tr>
             </thead>
             <tbody>
               {[
-                { a: "100㎡", m: "39,000円〜", h: "83,000円〜" },
-                { a: "300㎡", m: "117,000円〜", h: "249,000円〜" },
-                { a: "1,000㎡", m: "390,000円〜", h: "830,000円〜" },
+                { a: "100㎡", m: "16,300円〜" },
+                { a: "300㎡", m: "48,900円〜" },
+                { a: "1,000㎡", m: "163,000円〜" },
               ].map((r, idx) => (
                 <tr key={r.a} className={idx % 2 ? "bg-surface-alt" : "bg-surface"}>
                   <th scope="row" className="text-left align-top font-semibold text-text-primary px-4 py-3">{r.a}</th>
                   <td className="px-4 py-3 align-top text-text-secondary leading-7">{r.m}</td>
-                  <td className="px-4 py-3 align-top text-text-secondary leading-7">{r.h}</td>
                 </tr>
               ))}
             </tbody>
@@ -199,7 +199,7 @@ export default function AbandonedFarmlandMowingPage() {
       </Section>
 
       <Section id="af-sources" title="本ページで参照した資料">
-        <SourceList sources={sources} checked={UPDATED_LABEL} />
+        <SourceList sources={sources} checked={CHECKED} />
       </Section>
 
       <Related
@@ -213,7 +213,7 @@ export default function AbandonedFarmlandMowingPage() {
 
       <Cta
         text="広い農地の草刈りは、刈る範囲・草の状態・処分の有無で費用が大きく変わります。現地を見てもらったうえで、複数の業者から見積もりを取ることをおすすめします。"
-        updatedLabel={UPDATED_LABEL}
+        updatedLabel="2026年11月21日（お庭110番の料金は2027年1月1日）"
       />
     </article>
   );
