@@ -2,16 +2,16 @@ import type { Metadata } from "next";
 import { OG_IMAGES } from "@/app/lib/og";
 import Breadcrumb from "@/app/components/Breadcrumb";
 import {
-  After, Bullets, Cards, Cta, FaqList, GuideHeader, L, Note, P, Related, Section, SourceList, Toc, articleJsonLd,
+  After, Bullets, Cards, Cta, DataTable, FaqList, GuideHeader, L, Note, P, Related, Section, SourceList, Toc, articleJsonLd,
   type Faq, type Item, type Source,
 } from "@/app/components/GuideParts";
 
 const PAGE_URL = "https://zouen-navi.com/guide/mansion-planting/";
-const UPDATED_LABEL = "2026年11月22日";
-const UPDATED_ISO = "2026-11-22";
+const UPDATED_LABEL = "2027年1月1日";
+const UPDATED_ISO = "2027-01-01";
 const TITLE = "マンションの植栽管理｜管理組合が業者に頼む範囲を国の標準管理委託契約書・標準管理規約で確認";
 const DESC =
-  "マンションの植栽は、国土交通省のマンション標準管理委託契約書（令和7年12月改正）で管理対象の附属施設に含まれ、日常清掃の散水・除草とは別に、剪定・施肥・害虫駆除は「植栽管理業務」として追加または別契約が望ましいとされています（2026年11月22日確認）。管理組合が造園業者に依頼する際の確認点を整理します。";
+  "マンションの植栽は、国土交通省の標準管理委託契約書で管理対象に含まれ、散水・除草は日常清掃、剪定・施肥・害虫駆除は「植栽管理業務」として追加または別契約が望ましいとされています。管理費と修繕積立金の使い分け、伐採と総会の決議、業者に頼む際の確認点を整理します（2027年1月1日確認）。";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -29,6 +29,7 @@ export const metadata: Metadata = {
 const toc = [
   { id: "mp-who", label: "マンションの植栽は誰が管理するか" },
   { id: "mp-scope", label: "標準管理委託契約書での植栽の扱い" },
+  { id: "mp-money", label: "費用の出どころと総会の決議" },
   { id: "mp-order", label: "植栽管理を業者に依頼する際の確認点" },
   { id: "mp-resident", label: "居住者が植栽について相談したい場合" },
   { id: "mp-faq", label: "よくある質問" },
@@ -65,6 +66,28 @@ const scopeRows: Row[] = [
   },
 ];
 
+const moneyRows: string[][] = [
+  ["通常の管理に要する経費", "管理費（第27条）", "充当先に「清掃費、消毒費及びごみ処理費」「経常的な補修費」「委託業務費」などが挙げられている。剪定という語はない"],
+  ["特別の管理に要する経費", "修繕積立金（第28条）", "「一定年数の経過ごとに計画的に行う修繕」「敷地及び共用部分等の改良又は変更」などに限って取り崩せる"],
+  ["年間の予算と事業計画", "総会の決議（第48条第四号）", "収支予算及び事業計画は総会の決議を経る"],
+  ["修繕積立金を使う管理", "総会の決議（第48条第十号）", "特別の管理の実施と、それに充てる修繕積立金の取崩しは総会の決議を経る"],
+];
+
+const voteItems: Item[] = [
+  {
+    h: "通常の議事は、出席組合員の議決権の過半数で決めます",
+    b: "標準管理規約（単棟型）第47条は、議決権総数の過半数を有する組合員の出席で総会が成立し、議事は出席組合員の議決権の過半数で決するとしています。成立の要件は、令和7年の改正前は「議決権総数の半数以上」でした。",
+  },
+  {
+    h: "敷地の著しい変更は、各4分の3以上の賛成が必要です",
+    b: "敷地及び共用部分等の変更で、形状又は効用の著しい変更を伴うものは、組合員総数の過半数で議決権総数の過半数を有する組合員が出席し、出席組合員とその議決権の各4分の3以上で決します。植栽をなくして駐車場に変えるような計画がどちらに当たるかは、工事の具体的な内容で判断が分かれるため、管理会社などに確認します。",
+  },
+  {
+    h: "植樹の整備は、長期修繕計画の工事項目の例に入っています",
+    b: "国土交通省の長期修繕計画標準様式は、外構・附属施設の推定修繕工事項目に「植樹」の整備を挙げ、記載例では修繕周期を24〜28年としています。大きくなった木の植え替えなどを見込む場合は、長期修繕計画に項目があるかを確認します。",
+  },
+];
+
 const orderItems: Item[] = [
   {
     h: "いまの管理委託契約に、植栽管理業務が入っているかを確認します",
@@ -94,6 +117,10 @@ const tellItems: string[] = [
 
 const faqs: Faq[] = [
   {
+    q: "植栽の費用は、管理費と修繕積立金のどちらから出しますか。",
+    a: "国土交通省のマンション標準管理規約（単棟型）は、通常の管理に要する経費を管理費から、一定年数の経過ごとに計画的に行う修繕や敷地の改良・変更などの特別の管理に要する経費を修繕積立金から充てるとしています。どちらに当たるかは、各マンションの管理規約と予算で確認してください。",
+  },
+  {
     q: "マンションの植栽の剪定は、管理費に含まれていますか。",
     a: "マンションごとの管理委託契約によって異なります。国土交通省のマンション標準管理委託契約書では、植栽の散水・除草は日常清掃の業務として書かれ、剪定・施肥・消毒・害虫駆除等は「植栽管理業務」として追加するか別個の契約とすることが望ましいとされています。現在の契約書の別表で確認してください。",
   },
@@ -112,10 +139,11 @@ const faqs: Faq[] = [
 ];
 
 const sources: Source[] = [
-  { org: "国土交通省", title: "「マンション標準管理者事務委託契約書」、「マンション標準管理委託契約書」、管理業者管理者方式を採用した場合における「マンション標準管理規約（書き換え表）」の策定・改正について（令和７年１２月１２日）", url: "https://www.mlit.go.jp/tochi_fudousan_kensetsugyo/const/tochi_fudousan_kensetsugyo_const_tk3_000001_00095.html" },
+  { org: "国土交通省", title: "「マンション標準管理者事務委託契約書」、「マンション標準管理委託契約書」、管理業者管理者方式を採用した場合における「マンション標準管理規約（書き換え表）」の策定・改正について（令和７年１２月１２日）", url: "https://www.mlit.go.jp/tochi_fudousan_kensetsugyo/const/tochi_fudousan_kensetsugyo_const_tk3_000001_00095.html", checked: "2026年11月22日" },
   { org: "国土交通省", title: "マンション標準管理委託契約書及び同コメント（PDF）", url: "https://www.mlit.go.jp/tochi_fudousan_kensetsugyo/const/content/001972228.pdf" },
   { org: "国土交通省", title: "マンション標準管理規約", url: "https://www.mlit.go.jp/jutakukentiku/house/mansionkiyaku.html" },
-  { org: "国土交通省", title: "令和７年改正マンション標準管理規約（単棟型）及び同コメント（PDF）", url: "https://www.mlit.go.jp/jutakukentiku/house/content/002046031.pdf" },
+  { org: "国土交通省", title: "令和７年改正マンション標準管理規約（単棟型）及び同コメント（PDF）", url: "https://www.mlit.go.jp/jutakukentiku/house/content/002048162.pdf" },
+  { org: "国土交通省", title: "長期修繕計画標準様式、長期修繕計画作成ガイドライン及び同コメント（令和6年6月改定・PDF）", url: "https://www.mlit.go.jp/jutakukentiku/house/content/001747006.pdf" },
 ];
 
 export default function MansionPlantingPage() {
@@ -128,7 +156,8 @@ export default function MansionPlantingPage() {
       <GuideHeader title={TITLE} updatedIso={UPDATED_ISO} updatedLabel={UPDATED_LABEL}>
         マンションの敷地の植栽は、国土交通省のマンション標準管理規約で管理組合が管理する附属施設に含まれます。
         マンション標準管理委託契約書（令和7年12月12日改正）では、植栽の散水・除草は日常清掃の業務として書かれ、剪定・施肥・消毒・害虫駆除等は「植栽管理業務」として契約に追加するか、別個の契約とすることが望ましいとされています。
-        本ページでは、2026年11月22日に国土交通省の資料を開いて確認した植栽の扱いと、管理組合が造園業者に植栽管理を依頼する際の確認点を整理します。
+        費用について標準管理規約は、通常の管理に要する経費は管理費から、計画的な修繕や敷地の改良・変更などの経費は総会の決議を経て修繕積立金から充てるとしています。
+        本ページでは、国土交通省の資料（2027年1月1日確認）での植栽の扱いと、管理組合が造園業者に植栽管理を依頼する際の確認点を整理します。
       </GuideHeader>
 
       <Toc toc={toc} />
@@ -171,6 +200,16 @@ export default function MansionPlantingPage() {
         <Note>
           標準管理委託契約書は契約書のひな形です。実際の契約の内容は、各マンションの管理委託契約書と別表で確認してください。
         </Note>
+      </Section>
+
+      <Section id="mp-money" title="費用の出どころと総会の決議">
+        <P>
+          マンション標準管理規約（単棟型）では、通常の管理の経費と、特別の管理の経費で、充てるお金と手続きが分かれています。
+        </P>
+        <DataTable head={["内容", "充てるお金・手続き", "標準管理規約の記載"]} rows={moneyRows} min={600} />
+        <div className="mt-5">
+          <Cards items={voteItems} alt />
+        </div>
       </Section>
 
       <Section id="mp-order" title="植栽管理を業者に依頼する際の確認点">

@@ -2,13 +2,14 @@ import type { Metadata } from "next";
 import { OG_IMAGES } from "@/app/lib/og";
 import Breadcrumb from "@/app/components/Breadcrumb";
 import {
-  After, Bullets, Cards, Cta, FaqList, GuideHeader, L, Note, P, Related, Section, SourceList, Steps, Toc, articleJsonLd,
+  After, Bullets, Cards, Cta, DataTable, FaqList, GuideHeader, L, Note, P, Related, Section, SourceList, Steps, Toc, articleJsonLd,
   type Faq, type Item, type Source,
 } from "@/app/components/GuideParts";
 
 const PAGE_URL = "https://zouen-navi.com/guide/tree-doctor/";
-const UPDATED_LABEL = "2026年11月14日";
-const UPDATED_ISO = "2026-11-14";
+const UPDATED_LABEL = "2027年1月1日";
+const UPDATED_ISO = "2027-01-01";
+const CHECKED_LABEL = "2026年11月14日";
 const TITLE = "樹木医に相談する場面｜大切な庭木・古木の診断を依頼する前に確認すること";
 const DESC =
   "記念樹や古木など、残したい庭木の状態が気になる場合は、樹木医に診断を依頼する方法があります。日本緑化センターと日本樹木医会の公表情報をもとに、樹木医の資格の仕組み、相談を検討する場面、相談の窓口、依頼の前に準備すること、造園業者との役割の違いを整理します。";
@@ -29,6 +30,7 @@ export const metadata: Metadata = {
 const toc = [
   { id: "td-what", label: "樹木医とは" },
   { id: "td-when", label: "樹木医への相談を検討する場面" },
+  { id: "td-check", label: "樹木の点検と診断で調べる内容" },
   { id: "td-where", label: "相談の窓口" },
   { id: "td-prepare", label: "依頼の前に準備すること" },
   { id: "td-role", label: "樹木医と造園業者の役割の違い" },
@@ -72,6 +74,18 @@ const whenItems: Item[] = [
     h: "周囲の工事で、根が影響を受けた",
     b: "近くで工事を行い、根が切られたり、地面が覆われたりした木は、数年後に衰えが現れることがあります。工事の前後で木の状態を確認したい場合にも、相談を検討します。",
   },
+];
+
+const checkRows: string[][] = [
+  ["日常点検", "目視", "倒伏・落枝、落ちるおそれのある枯れ枝やぶら下がり枝、突出枝、樹体の不自然な傾斜など"],
+  ["定期点検", "徒歩による目視と、幹の揺らぎの確認", "樹幹の揺らぎ・不自然な傾斜・亀裂、樹幹や大枝や地際のキノコ、樹勢と樹形、支柱の腐朽や食い込み、舗装の根上がりなど"],
+  ["診断", "専門技術者などによる詳細な目視、打診、貫入、機器", "樹幹の開口空洞、腐朽部の露出、樹皮の枯死・欠損、穿孔害虫、根張り、打診音の異常、根系の異常、樹体内部の異常"],
+];
+
+const machineRows: string[][] = [
+  ["γ線透過量測定機", "放射線が木を通り抜ける量から腐朽の割合を予測する", "木を傷つけない。微弱なγ線を使う場合、測定できる直径は1.5m程度まで"],
+  ["弾性波速度測定機", "音が伝わる速度の低下から腐朽・空洞の程度を推測する", "断面を面で測定できる。センサーと一体の釘を打つため、木によっては使用を控える"],
+  ["貫入抵抗値測定機", "錐を貫入させたときの抵抗から腐朽を予測する", "測定時間が短い。木に傷がつき、測定できる直径は1m程度まで"],
 ];
 
 const whereItems: Item[] = [
@@ -118,6 +132,10 @@ const roleItems: Item[] = [
 ];
 
 const faqs: Faq[] = [
+  {
+    q: "樹木の診断では、どのようなことを調べますか。",
+    a: "国土交通省の都市公園の樹木の指針（案）の参考資料は、診断の項目として、樹幹の開口空洞、腐朽部の露出、樹皮の枯死・欠損、穿孔害虫、根張りの目視、打診音の異常、根系の異常、機器による樹体内部の確認を挙げています。庭木でどこまで調べるかは、依頼先に確認してください。",
+  },
   {
     q: "個人の庭木でも、樹木医に相談できますか。",
     a: "日本樹木医会は、樹木医を、天然記念物のような巨樹・名木から街路樹や庭木などの身近な樹木まで、傷んだり病気になった樹木の診断と樹勢回復に携わる専門家と説明しています。同会の樹木診断・治療受付窓口のフォームから申し込むことができます。対応の可否は、相談の内容と地域によって異なるため、申し込みの際に確認してください。",
@@ -166,6 +184,18 @@ const sources: Source[] = [
     title: "都道府県別支部紹介",
     url: "https://jumokui.jp/about/branch/",
   },
+  {
+    org: "国土交通省",
+    title: "都市公園の樹木の点検・診断に関する指針（案）（令和8年3月30日改訂・PDF）",
+    url: "https://www.mlit.go.jp/toshi/park/content/001414802.pdf",
+    checked: "2027年1月1日",
+  },
+  {
+    org: "国土交通省",
+    title: "都市公園の樹木の点検・診断に関する指針（案）参考資料（PDF）",
+    url: "https://www.mlit.go.jp/common/001203394.pdf",
+    checked: "2027年1月1日",
+  },
 ];
 
 export default function TreeDoctorPage() {
@@ -203,6 +233,22 @@ export default function TreeDoctorPage() {
           、根が構造物に影響している場合は
           <L href="/guide/tree-roots/">庭木の根が塀・舗装・排水に影響しているとき</L>
           で解説しています。
+        </After>
+      </Section>
+
+      <Section id="td-check" title="樹木の点検と診断で調べる内容">
+        <P>
+          国土交通省の「都市公園の樹木の点検・診断に関する指針（案）」は、樹木の確認を日常点検・定期点検・診断などに分けています。診断は、点検で見つかった異常の範囲や程度が不明な場合に、健全度を詳しく把握するために行うものです。公園の樹木を対象にした資料ですが、診断の依頼で何を調べるかを知る手がかりになります。
+        </P>
+        <DataTable head={["段階", "方法", "主な項目（高木）"]} rows={checkRows} min={600} />
+        <After>
+          樹体の内部の確認には機器を使います。指針の参考資料は、診断に使う主な機器を3つ挙げています。
+        </After>
+        <div className="mt-5">
+          <DataTable head={["機器", "調べ方", "特徴"]} rows={machineRows} min={600} />
+        </div>
+        <After>
+          指針は、伐採するかどうかなど重要な判断が必要な場合は、樹木に関する専門技術者の見解を踏まえることが望ましいとしています。倒伏の危険性が高いと判定された木でも、専門技術者が再生可能と判断した場合は、樹勢回復の措置を行い経過を観察することが望ましいとされています。
         </After>
       </Section>
 
@@ -248,7 +294,7 @@ export default function TreeDoctorPage() {
       </Section>
 
       <Section id="td-sources" title="本ページで参照した資料">
-        <SourceList sources={sources} checked={UPDATED_LABEL} />
+        <SourceList sources={sources} checked={CHECKED_LABEL} />
       </Section>
 
       <Related
@@ -265,7 +311,7 @@ export default function TreeDoctorPage() {
 
       <Cta
         text="木の状態に問題がない場合の毎年の手入れは、造園業者への依頼が一般的です。作業の内容を伝えて、業者に相談することをおすすめします。"
-        updatedLabel={UPDATED_LABEL}
+        updatedLabel={CHECKED_LABEL}
       />
     </article>
   );

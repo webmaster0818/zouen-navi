@@ -17,7 +17,7 @@ const CategoryIcon = ({ title }: { title: string }) => {
   return <svg xmlns="http://www.w3.org/2000/svg" className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>;
 };
 
-// 掲載業者の公式料金（税込・下限）。お庭レスキュープロは2026-11-02、お庭110番は2027-01-01 に公式ページの画面に出る値だけを載せる。
+// 掲載業者の公式料金（税込・下限）。いずれも2027-01-01 に公式ページの画面に出る値だけを載せる。
 // お庭110番の料金ページのHTMLには、画面に出ない古い表（class="all-none"＝display:none）がある。その値は載せない
 // 公式で確認できない幅（高さ別・面積別・処分費など）は載せない
 const OM = "https://oniwa-master.info/servicelist/index.html";
@@ -71,7 +71,7 @@ export default function PricePage() {
       <div className="max-w-4xl mx-auto px-4 py-8">
         <div className="text-center mb-8">
           <h1 className="text-2xl md:text-3xl font-bold text-gray-800 mt-3">造園・庭の手入れの費用（掲載業者の公式料金）</h1>
-          <p className="text-gray-500 mt-2">剪定・伐採・草刈り・植栽の公式料金（税込・下限。お庭レスキュープロは2026-11-02、お庭110番は2027-01-01確認）</p>
+          <p className="text-gray-500 mt-2">剪定・伐採・草刈り・植栽の公式料金（税込・下限。2027-01-01確認）</p>
         </div>
 
         {/* Answer */}
@@ -88,7 +88,7 @@ export default function PricePage() {
             <a href={OM} target="_blank" rel="noopener noreferrer" className="underline">【お庭レスキュープロ】サービス一覧</a>
             ・
             <a href={O110} target="_blank" rel="noopener noreferrer" className="underline">お庭110番 料金表</a>
-            （お庭レスキュープロは2026年11月2日、お庭110番は2027年1月1日確認）
+            （2027年1月1日確認）
           </p>
         </section>
 

@@ -7,8 +7,9 @@ import {
 } from "@/app/components/GuideParts";
 
 const PAGE_URL = "https://zouen-navi.com/guide/garden-designer-shikaku/";
-const UPDATED_LABEL = "2026年12月15日";
-const UPDATED_ISO = "2026-12-15";
+const UPDATED_LABEL = "2027年1月1日";
+const UPDATED_ISO = "2027-01-01";
+const CHECKED_LABEL = "2026年12月15日";
 const TITLE = "ガーデンデザイナーの資格｜RLA・エクステリアプランナー・グリーンアドバイザーの受験資格と合格率の比較";
 const DESC =
   "庭の設計・提案に関わる資格には、ランドスケープコンサルタンツ協会のRLA（登録ランドスケープアーキテクト）、日本エクステリア建設業協会のエクステリアプランナー、日本家庭園芸普及協会のグリーンアドバイザーがあります。対象分野、受験資格、合格率、受講・受験料を各団体の公式ページ（2026年12月15日確認）で比較します。";
@@ -151,6 +152,7 @@ export default function GardenDesignerShikakuPage() {
       <GuideHeader title={TITLE} updatedIso={UPDATED_ISO} updatedLabel={UPDATED_LABEL}>
         庭の設計・提案に関わる資格には、ランドスケープコンサルタンツ協会の「RLA（登録ランドスケープアーキテクト）」、日本エクステリア建設業協会の「エクステリアプランナー」、日本家庭園芸普及協会の「グリーンアドバイザー」があります。
         RLAは国土交通省の登録技術者資格に認定されたランドスケープ分野の資格、エクステリアプランナーは外構の設計・工事監理の資格、グリーンアドバイザーは園芸の知識を伝える資格です。
+        合格率は、RLA（2026年）が27.3％、1級エクステリアプランナー（令和7年度）が36.5％、2級（同）が61.4％、グリーンアドバイザー（2025年度）が86.54％です（2026年12月15日確認）。
         受験の条件は、2級エクステリアプランナーとグリーンアドバイザーが制限なし、1級エクステリアプランナーは建築士・造園施工管理技士などの指定資格が必要です。
       </GuideHeader>
 
@@ -212,7 +214,7 @@ export default function GardenDesignerShikakuPage() {
       </Section>
 
       <Section id="gd-sources" title="本ページで参照した資料">
-        <SourceList sources={sources} checked={UPDATED_LABEL} />
+        <SourceList sources={sources} checked={CHECKED_LABEL} />
       </Section>
 
       <Related
@@ -227,7 +229,7 @@ export default function GardenDesignerShikakuPage() {
 
       <Cta
         text="試験の日程・受験料・受験資格は年度ごとに変わることがあります。受験の前に、各団体の最新の案内を確認してください。"
-        updatedLabel={UPDATED_LABEL}
+        updatedLabel={CHECKED_LABEL}
       />
     </article>
   );

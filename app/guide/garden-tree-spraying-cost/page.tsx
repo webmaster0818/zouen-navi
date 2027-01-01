@@ -7,8 +7,9 @@ import {
 } from "@/app/components/GuideParts";
 
 const PAGE_URL = "https://zouen-navi.com/guide/garden-tree-spraying-cost/";
-const UPDATED_LABEL = "2026年12月15日";
-const UPDATED_ISO = "2026-12-15";
+const UPDATED_LABEL = "2027年1月1日";
+const UPDATED_ISO = "2027-01-01";
+const CHECKED_LABEL = "2026年12月15日";
 const TITLE = "庭木の消毒を業者に頼む費用｜公式料金4社の比較と、本数・大きさ別の総額の目安";
 const DESC =
   "庭木の消毒（薬剤散布）を業者に頼む費用を、沼山造園・お庭のこじま・ダスキン・くらしのマーケットの公式の料金表示（2026年12月15日確認）で比べました。散布面積の計算方法、庭の規模別の総額、樹幹注入や年間契約の料金、見積もりで確認する項目もご説明します。";
@@ -34,6 +35,7 @@ const toc = [
   { id: "ts-plan", label: "1回だけの依頼と年間契約の違い" },
   { id: "ts-extra", label: "料金が上がる条件" },
   { id: "ts-tell", label: "見積もりで伝えること・確認すること" },
+  { id: "ts-cert", label: "業者の資格と、薬剤の混ぜ方の確認" },
   { id: "ts-faq", label: "よくある質問" },
   { id: "ts-sources", label: "本ページで参照した資料" },
 ];
@@ -91,6 +93,21 @@ const tellItems: string[] = [
   "近隣への事前の周知を誰が行うか。",
 ];
 
+const certItems: Item[] = [
+  {
+    h: "国の通知が例に挙げる資格",
+    b: "農林水産省と環境省の通知は、地方公共団体が植栽の防除を委託するときの入札の資格要件の例として、指定の研修の受講や、農薬管理指導士、農薬適正使用アドバイザー、緑の安全管理士、技術士（農業部門・植物保護）等の資格を挙げています。家庭の庭の依頼に求められる条件ではありませんが、業者に農薬の資格や研修の有無を尋ねるときの手がかりになります。",
+  },
+  {
+    h: "複数の薬剤を現地で混ぜて使うか",
+    b: "通知は、公園や街路樹などの防除で、発生前の予防のためにいくつかの農薬を混ぜて使う「現地混用」は行わないこととし、有機リン系農薬同士の混用は決して行わないよう求めています。見積もりで、使う薬剤の数と、混ぜて使う場合の理由を確認します。",
+  },
+  {
+    h: "作業の記録の写しを受け取れるか",
+    b: "通知は、使用した年月日、場所と対象の植物、農薬の種類または名称、使用量または希釈倍数を記録して一定期間保管し、防除を委託している場合は記録の写しを委託者が保管するよう求めています。次の年に別の業者へ頼むときも、前回使った薬剤を伝えられます。",
+  },
+];
+
 const faqs: Faq[] = [
   {
     q: "庭木の消毒は1本だけでも頼めますか。",
@@ -120,7 +137,7 @@ const sources: Source[] = [
   { org: "ダスキン トータルグリーン", title: "松くい虫予防サービス", url: "https://www.duskin.jp/totalgreen/insect/tg000040/" },
   { org: "くらしのマーケット", title: "毛虫予防サービス", url: "https://curama.jp/caterpillar-prevention/" },
   { org: "お庭110番", title: "料金のご案内", url: "https://www.kusakari-a.com/price/" },
-  { org: "農林水産省・環境省", title: "住宅地等における農薬使用について", url: "https://www.maff.go.jp/j/nouyaku/n_tekisei/jutakuti/20130426tuchi.html" },
+  { org: "農林水産省・環境省", title: "住宅地等における農薬使用について", url: "https://www.maff.go.jp/j/nouyaku/n_tekisei/jutakuti/20130426tuchi.html", checked: "2027年1月1日" },
 ];
 
 function Table({ head, rows, min }: { head: string[]; rows: string[][]; min: string }) {
@@ -232,12 +249,16 @@ export default function GardenTreeSprayingCostPage() {
         </After>
       </Section>
 
+      <Section id="ts-cert" title="業者の資格と、薬剤の混ぜ方の確認">
+        <Cards items={certItems} />
+      </Section>
+
       <Section id="ts-faq" title="よくある質問">
         <FaqList faqs={faqs} />
       </Section>
 
       <Section id="ts-sources" title="本ページで参照した資料">
-        <SourceList sources={sources} checked={UPDATED_LABEL} />
+        <SourceList sources={sources} checked={CHECKED_LABEL} />
       </Section>
 
       <Related
@@ -252,7 +273,7 @@ export default function GardenTreeSprayingCostPage() {
 
       <Cta
         text="庭木の消毒の費用は、散布する面積・木の本数・周囲の環境で変わります。虫や症状の写真と木の大きさを伝えて、複数の業者から見積もりを取ることをおすすめします。"
-        updatedLabel={UPDATED_LABEL}
+        updatedLabel={CHECKED_LABEL}
       />
     </article>
   );

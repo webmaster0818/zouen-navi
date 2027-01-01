@@ -55,7 +55,7 @@ const priceRows: PriceRow[] = [
     company: "お庭レスキュープロ（旧お庭マスター）",
     shown: "伐採作業 3,300円（税込）～／本",
     height: "高さ別の記載なし",
-    note: "処分費・高所作業車・クレーンの料金の記載なし",
+    note: "サービス一覧の表示（2027年1月1日確認）。処分費・高所作業車・クレーンの料金の記載なし",
   },
 ];
 
@@ -122,7 +122,7 @@ const sources: Source[] = [
   { org: "くらしのマーケット", title: "庭木の伐採・抜根を料金と口コミで比較！おすすめ事業者ランキング", url: "https://curama.jp/tree-felling/" },
   { org: "お庭110番（草刈り110番）", title: "草刈り、剪定、伐採、芝刈りなどのお庭のお手入れに関するサービスの料金表", url: "https://www.kusakari-a.com/price/", checked: "2027年1月1日" },
   { org: "お庭110番（草刈り110番）", title: "庭木の伐採、庭木の伐根などのサービスに対応", url: "https://www.kusakari-a.com/service-bassai-bakkon/", checked: "2027年1月1日" },
-  { org: "お庭レスキュープロ（旧お庭マスター）", title: "サービス一覧", url: "https://oniwa-master.info/servicelist/index.html" },
+  { org: "お庭レスキュープロ（旧お庭マスター）", title: "サービス一覧", url: "https://oniwa-master.info/servicelist/index.html", checked: "2027年1月1日" },
   { org: "厚生労働省", title: "伐木作業等の安全対策の規制が変わります！（リーフレット）", url: "https://www.mhlw.go.jp/content/000524013.pdf" },
   { org: "警視庁", title: "道路使用許可申請手続きについて", url: "https://www.keishicho.metro.tokyo.lg.jp/tetsuzuki/kotsu/road_permission.html" },
 ];
