@@ -7,8 +7,9 @@ import {
 } from "@/app/components/GuideParts";
 
 const PAGE_URL = "https://zouen-navi.com/guide/silver-center/";
-const UPDATED_LABEL = "2026年10月17日";
-const UPDATED_ISO = "2026-10-17";
+const UPDATED_LABEL = "2027年1月2日";
+const UPDATED_ISO = "2027-01-02";
+const CHECKED_LABEL = "2026年10月17日";
 const TITLE = "庭の手入れをシルバー人材センターに依頼する場合｜依頼の流れと、造園業者との使い分け";
 const DESC =
   "庭の手入れの依頼先として、シルバー人材センターを検討する方もいます。全国シルバー人材センター事業協会の公表情報をもとに、センターの仕組み、依頼の流れと支払い、引き受けられない仕事、造園業者との使い分けの考え方、問い合わせの際に確認することを整理します。";
@@ -29,6 +30,7 @@ export const metadata: Metadata = {
 const toc = [
   { id: "sc-what", label: "シルバー人材センターの仕組み" },
   { id: "sc-flow", label: "依頼の流れと支払い" },
+  { id: "sc-sentei", label: "剪定を頼むときの決まり（請負・料金・保険）" },
   { id: "sc-limit", label: "引き受けられない仕事と、依頼の前提" },
   { id: "sc-compare", label: "造園業者との使い分けの考え方" },
   { id: "sc-ask", label: "問い合わせの際に確認すること" },
@@ -67,6 +69,25 @@ const flowItems: Item[] = [
   {
     h: "作業の完了後に支払います",
     b: "同協会の案内では、仕事の完了後に請求書が送られ、指定の期限までに指定の口座へ振り込む流れとしています。支払いの方法の詳細は、依頼するセンターに確認します。",
+  },
+];
+
+const senteiItems: Item[] = [
+  {
+    h: "剪定は「請負」で、当日に会員へ指示する頼み方はできません",
+    b: "厚生労働省と全国シルバー人材センター事業協会のガイドライン（2016年9月）は、植木の剪定を「請負」の業務例に挙げています。請負では会員が自らの裁量で作業を進めるため、依頼した人は会員に指揮命令できません。切ってほしい枝や残したい枝は、申し込みと見積もりのときにセンターへ伝えます。",
+  },
+  {
+    h: "料金は、民間の業者の価格に配慮して決めることとされています",
+    b: "同じガイドラインは、センターの料金について、同種の業務を行う民間の業者の価格に配慮し、著しく低い水準とならないように設定する必要があるとしています。安さだけを前提にせず、総額の見積もりを業者と比べます。",
+  },
+  {
+    h: "物を壊された場合などに備え、センターは賠償責任保険に加入します",
+    b: "同じガイドラインは、会員が作業中に他人の体や物に損害を与えた場合に補償する賠償責任保険に、センターが加入する必要があるとしています。一般的な内容の例は、物の損害が1事故につき1,000万円程度までです。補償の内容は、依頼するセンターに確認します。",
+  },
+  {
+    h: "会員が働く日数には目安があります",
+    b: "同じガイドラインは、臨時的・短期的な業務で会員が働く日数を、おおむね月10日程度以内としています。庭木の剪定などの請負で、会員がこの日数を恒常的に超えて働くことは、認められない例に挙げられています。",
   },
 ];
 
@@ -115,6 +136,10 @@ const askChecks: string[] = [
 
 const faqs: Faq[] = [
   {
+    q: "シルバー人材センターに庭木の剪定を頼むとき、切り方を当日に指示できますか。",
+    a: "厚生労働省と全国シルバー人材センター事業協会のガイドライン（2016年9月）は、植木の剪定を請負の業務例に挙げ、請負では依頼した人が会員に指揮命令できないとしています。切ってほしい枝や残したい枝は、申し込みと見積もりのときにセンターへ伝えてください。",
+  },
+  {
     q: "シルバー人材センターには、どのように依頼すればよいですか。",
     a: "全国シルバー人材センター事業協会の案内では、仕事を依頼したい市区町村のシルバー人材センターに申し込むこととしています。基本的には、自宅の所在地のセンターに依頼します。各センターの連絡先は、同協会のサイトで検索できます。",
   },
@@ -137,6 +162,12 @@ const faqs: Faq[] = [
 ];
 
 const sources: Source[] = [
+  {
+    org: "厚生労働省・公益社団法人全国シルバー人材センター事業協会",
+    title: "シルバー人材センターの適正就業ガイドライン（2016年9月9日・PDF）",
+    url: "https://www.mhlw.go.jp/file/05-Shingikai-12602000-Seisakutoukatsukan-Sanjikanshitsu_Roudouseisakutantou/shiryou7_2.pdf",
+    checked: "2027年1月2日",
+  },
   {
     org: "公益社団法人全国シルバー人材センター事業協会",
     title: "シルバー人材センターとは",
@@ -184,6 +215,17 @@ export default function SilverCenterPage() {
         <Steps items={flowItems} />
       </Section>
 
+      <Section id="sc-sentei" title="剪定を頼むときの決まり（請負・料金・保険）">
+        <Cards items={senteiItems} />
+        <After>
+          5つのセンターの剪定の単価と、剪定できる高さの上限は
+          <L href="/guide/silver-center-pine/">シルバー人材センターに松の剪定を頼む料金</L>
+          、草むしりの料金は
+          <L href="/guide/silver-center-weeding/">シルバー人材センターに草むしり・草刈りを頼む料金</L>
+          で比べています。
+        </After>
+      </Section>
+
       <Section id="sc-limit" title="引き受けられない仕事と、依頼の前提">
         <Cards items={limitItems} alt />
         <After>
@@ -227,7 +269,7 @@ export default function SilverCenterPage() {
       </Section>
 
       <Section id="sc-sources" title="本ページで参照した資料">
-        <SourceList sources={sources} checked={UPDATED_LABEL} />
+        <SourceList sources={sources} checked={CHECKED_LABEL} />
       </Section>
 
       <Related
@@ -244,7 +286,7 @@ export default function SilverCenterPage() {
 
       <Cta
         text="高い木の剪定や伐採、植栽の工事は、造園業者への依頼が適しています。作業の内容を伝えて、対応の範囲と費用を確認することをおすすめします。"
-        updatedLabel={UPDATED_LABEL}
+        updatedLabel={CHECKED_LABEL}
       />
     </article>
   );

@@ -2,10 +2,12 @@ import type { Metadata } from "next";
 import { OG_IMAGES } from "@/app/lib/og";
 import Link from "next/link";
 import Breadcrumb from "@/app/components/Breadcrumb";
+import { Cards, P, Section, SourceList, type Item, type Source } from "@/app/components/GuideParts";
 
 const PAGE_URL = "https://zouen-navi.com/guide/drainage/";
-const UPDATED_LABEL = "2026年9月20日";
-const UPDATED_ISO = "2026-09-20";
+const UPDATED_LABEL = "2027年1月2日";
+const UPDATED_ISO = "2027-01-02";
+const CHECKED_LABEL = "2026年9月20日";
 const TITLE = "庭の水はけが悪いときの原因と対処｜水たまり・ぬかるみの改善方法";
 
 export const metadata: Metadata = {
@@ -27,10 +29,13 @@ const toc = [
   { id: "drain-check", label: "最初に水が溜まっている場所を確認する" },
   { id: "drain-causes", label: "水はけが悪くなる4つの原因" },
   { id: "drain-test", label: "自分で行える簡単な確認方法" },
+  { id: "drain-level", label: "水はけが悪いとは、どの程度のことか" },
   { id: "drain-methods", label: "対処の選択肢とそれぞれが有効な条件" },
+  { id: "drain-work", label: "溝・暗渠・縦穴・土を耕す方法の違い" },
   { id: "drain-plant", label: "植栽を保護するという考え方" },
   { id: "drain-order", label: "業者に相談する際の伝え方" },
   { id: "drain-faq", label: "よくある質問" },
+  { id: "drain-sources", label: "本ページで参照した資料" },
 ];
 
 const causes = [
@@ -104,10 +109,46 @@ const methods = [
   },
 ];
 
+const workItems: Item[] = [
+  {
+    h: "溝を掘って地表の水を流す（開渠排水）",
+    b: "植える場所の周りに溝を設け、地表の水を流すとともに、外からの水の流入を防ぐ方法です。溝の途中に水がたまらないように施工します。",
+  },
+  {
+    h: "地中に管を入れて水を抜く（暗渠排水）",
+    b: "植える場所の下に中が空洞の管を入れ、地中の水を抜く方法です。工事の前に、排水管の位置と高さ、地中の埋設物を確認します。",
+  },
+  {
+    h: "水を通さない層に縦の穴をあける（縦穴排水）",
+    b: "水を通さない層がある木の周りに縦の穴を掘り、管を入れて水と空気の通りをよくする方法です。新潟県都市緑花センターのマニュアルは、穴をあけて下の層へ水をしみ込ませる方法について、地下水位が高い場所では逆効果になることがあるとしています。",
+  },
+  {
+    h: "土を耕して水の通りをよくする",
+    b: "国土交通省の仕様書では、表層を20cm程度耕す方法と、深さ40〜60cmの土の層が必要な場合に深く耕す方法を分けています。土の構造を悪くするおそれがあるため、雨の直後には耕さないとしています。",
+  },
+  {
+    h: "土に改良材を混ぜる・入れ替える",
+    b: "新潟県都市緑花センターのマニュアルは、粘りの強い土には、水と空気の通りをよくする改良材や砂を混ぜる必要があるとしています。大量の改良材が必要になることが多く、土の入れ替えで対応する場合もあるとしています。",
+  },
+];
+
+const sources: Source[] = [
+  {
+    org: "新潟県都市緑花センター",
+    title: "緑豊かな街路樹を育てる 街路樹植栽基盤整備マニュアル（平成19年6月・PDF）",
+    url: "https://www.greenery-niigata.or.jp/center/documents/manual01.pdf",
+  },
+  {
+    org: "国土交通省 都市局 公園緑地・景観課",
+    title: "公園緑地工事共通仕様書（令和8年6月・PDF）",
+    url: "https://www.mlit.go.jp/toshi/park/content/001743004.pdf",
+  },
+];
+
 const plantPoints = [
   {
     h: "根が常に濡れていると木は弱ります",
-    b: "水が引かない場所では、根が呼吸できない状態が続きます。葉の色が悪い、枝先が枯れ込むといった症状が、地面側の原因によるものであることは珍しくありません。木の手入れを重ねても改善しない場合は、原因が根の周辺にあります。",
+    b: "新潟県都市緑花センターのマニュアルは、水の引き方が1時間に10〜30mmの場所では枝枯れなどの湿害が生じるとしています。枝先が枯れ込む場合は、木の手入れだけでなく、地面の水の引き方も確認します。",
   },
   {
     h: "枯れた原因を地上部のみで判断しない",
@@ -147,6 +188,10 @@ const orderPoints = [
 ];
 
 const faqs = [
+  {
+    q: "暗渠を入れれば、庭の水はけは直りますか。",
+    a: "新潟県都市緑花センターのマニュアルは、下の層の地盤の排水が悪い場合に、暗渠などを設けて排水をよくする必要があるとしています。原因が表面の土にある場合や、敷地の外から水が流れ込んでいる場合は、別の対処が必要です。工事の前に、地中の埋設物と、水を流す先を確認してください。",
+  },
   {
     q: "土を入れ替えれば水はけは直りますか。",
     a: "表面の土が原因であれば改善しますが、下層に水を通さない層がある場合や、地面の形状が水を集めている場合は、表面のみを入れ替えても元に戻ります。まず、水が引かない範囲がどこまでか、どの程度の時間で引くのかを確認してから、改良する深さを決めてください。",
@@ -284,6 +329,18 @@ export default function DrainagePage() {
         </p>
       </section>
 
+      <Section id="drain-level" title="水はけが悪いとは、どの程度のことか">
+        <P>
+          新潟県都市緑花センターの街路樹のマニュアル（平成19年6月）は、植える場所の水はけを、水位が下がる速さで判定しています。直径15cm、深さ40cm以上の穴に水を注ぎ、専用の器具で、20〜40分後を目安に水位の下がり方を読み取ります。
+        </P>
+        <P>
+          1時間に100mm以上下がる場所は良好です。10〜30mmの場所では枝枯れなどの湿害が生じ、10mm以下の場所では、湿りすぎによって木が枯れるとしています。
+        </P>
+        <P last>
+          街路樹を植える場所を専用の器具で調べるときの基準です。庭の工事を業者に相談するときは、水の引き方を調べてもらえるかを確認します。
+        </P>
+      </Section>
+
       <section id="drain-methods" className="scroll-mt-20 mb-12">
         <h2 className="text-xl font-bold text-text-primary border-l-4 border-primary pl-3 mb-5">
           対処の選択肢とそれぞれが有効な条件
@@ -312,6 +369,13 @@ export default function DrainagePage() {
           で解説しています。
         </p>
       </section>
+
+      <Section id="drain-work" title="溝・暗渠・縦穴・土を耕す方法の違い">
+        <P>
+          国土交通省の公園緑地工事共通仕様書（令和8年6月）は、木や草を植える場所の排水を、溝・地中の管・縦穴の3つに分けています。見積書に出てくる言葉の意味を確認するときの参考になります。
+        </P>
+        <Cards items={workItems} />
+      </Section>
 
       <section id="drain-plant" className="scroll-mt-20 mb-12">
         <h2 className="text-xl font-bold text-text-primary border-l-4 border-primary pl-3 mb-5">
@@ -371,6 +435,10 @@ export default function DrainagePage() {
         </div>
       </section>
 
+      <Section id="drain-sources" title="本ページで参照した資料">
+        <SourceList sources={sources} checked={UPDATED_LABEL} subject="水はけの数値の目安と、排水・土の改良の方法に関する記述" />
+      </Section>
+
       <section className="mb-10">
         <h2 className="text-xl font-bold text-text-primary border-l-4 border-primary pl-3 mb-5">
           関連ページ
@@ -406,7 +474,7 @@ export default function DrainagePage() {
           掲載サービスを比較する
         </Link>
         <p className="mt-3 text-xs text-text-muted">
-          本ページにはPR（広告）を含む場合があります。掲載情報は{UPDATED_LABEL}時点のものです。
+          本ページにはPR（広告）を含む場合があります。掲載情報は{CHECKED_LABEL}時点のものです。
         </p>
       </div>
     </article>

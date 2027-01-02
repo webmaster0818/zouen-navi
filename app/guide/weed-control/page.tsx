@@ -2,10 +2,12 @@ import type { Metadata } from "next";
 import { OG_IMAGES } from "@/app/lib/og";
 import Link from "next/link";
 import Breadcrumb from "@/app/components/Breadcrumb";
+import { Cards, P, Section, SourceList, type Item, type Source } from "@/app/components/GuideParts";
 
 const PAGE_URL = "https://zouen-navi.com/guide/weed-control/";
-const UPDATED_LABEL = "2026年9月17日";
-const UPDATED_ISO = "2026-09-17";
+const UPDATED_LABEL = "2027年1月2日";
+const UPDATED_ISO = "2027-01-02";
+const CHECKED_LABEL = "2026年9月17日";
 const TITLE = "庭の雑草対策｜防草シート・グランドカバー・除草の選び方";
 
 export const metadata: Metadata = {
@@ -27,10 +29,12 @@ const toc = [
   { id: "weed-why", label: "抜いても生えてくる理由" },
   { id: "weed-methods", label: "5つの対策とそれぞれが有効な場所" },
   { id: "weed-matrix", label: "場所別の対策の選び方" },
+  { id: "weed-cover", label: "広い庭の除草の回数を減らす方法（公園の例）" },
   { id: "weed-sheet", label: "防草シートで失敗しやすい点" },
   { id: "weed-timing", label: "対策を講じる時期の考え方" },
   { id: "weed-pro", label: "自分で行う範囲と、業者に任せたほうがよい範囲" },
   { id: "weed-faq", label: "よくある質問" },
+  { id: "weed-sources", label: "本ページで参照した資料" },
 ];
 
 const methods = [
@@ -91,6 +95,29 @@ const placeMatrix = [
     place: "芝生の中",
     choice: "手取りと、芝の密度を上げる管理",
     note: "芝が薄い場所から雑草が入ります。抜くだけでなく、芝の手入れによって雑草の入る余地をなくす考え方が必要です。",
+  },
+];
+
+const coverItems: Item[] = [
+  {
+    h: "剪定枝のチップや砂利で覆う",
+    b: "剪定した枝を細かく砕いたチップや砂利で地面を覆うと、日光が土に届きにくくなり、雑草の発生を抑えられるとしています。",
+  },
+  {
+    h: "グランドカバーの植物を植える",
+    b: "タマリュウなど、地面を覆う植物を植えて雑草の発生を防ぐ方法も有効としています。",
+  },
+  {
+    h: "刈った草を堆肥にする場合は、完熟させてから使う",
+    b: "未熟な堆肥には雑草の種が生きたまま残り、堆肥から雑草が生えることがあるとしています。",
+  },
+];
+
+const sources: Source[] = [
+  {
+    org: "環境省 水・大気環境局 土壌環境課 農薬環境管理室",
+    title: "公園・街路樹等病害虫・雑草管理マニュアル（PDF）",
+    url: "https://www.env.go.jp/content/900542686.pdf",
   },
 ];
 
@@ -294,13 +321,22 @@ export default function WeedControlPage() {
         </p>
       </section>
 
+      <Section id="weed-cover" title="広い庭の除草の回数を減らす方法（公園の例）">
+        <P>
+          環境省の公園・街路樹等病害虫・雑草管理マニュアルは、除草剤を使わずに刈払機などで除草する場合、年に数回の作業が必要で、機械などの費用もかかることを難点に挙げています。そのうえで、除草の手間を減らす方法を示しています。公園の管理の資料ですが、広い庭で方法を選ぶときの参考になります。
+        </P>
+        <Cards items={coverItems} />
+        <p className="text-[15px] leading-8 text-text-secondary mt-5">
+          やむを得ず除草剤などの農薬をまく場合について、同じマニュアルに収められた国の通知（平成25年4月26日付け）は、ラベルに書かれた使用方法を守ること、風が弱いときに行うこと、事前に周辺の住民へ知らせること、使った日・場所・薬剤名・量を記録することを求めています。
+        </p>
+      </Section>
+
       <section id="weed-sheet" className="scroll-mt-20 mb-12">
         <h2 className="text-xl font-bold text-text-primary border-l-4 border-primary pl-3 mb-5">
           防草シートで失敗しやすい点
         </h2>
         <p className="text-[15px] leading-8 text-text-secondary mb-5">
-          防草シートは効果の高い方法ですが、「敷いたのに生えてきた」という声も少なくありません。
-          その原因はほぼ決まっており、次の5つのいずれかに該当します。
+          防草シートを敷いても草が生えてくる場合は、次の5つの点を確認します。
         </p>
         <div className="space-y-4">
           {sheetPitfalls.map((p, i) => (
@@ -362,6 +398,10 @@ export default function WeedControlPage() {
         </div>
       </section>
 
+      <Section id="weed-sources" title="本ページで参照した資料">
+        <SourceList sources={sources} checked={UPDATED_LABEL} subject="公園の除草の方法と、農薬を使うときの注意に関する記述" />
+      </Section>
+
       <section className="mb-10">
         <h2 className="text-xl font-bold text-text-primary border-l-4 border-primary pl-3 mb-5">
           関連ページ
@@ -398,7 +438,7 @@ export default function WeedControlPage() {
           掲載サービスを比較する
         </Link>
         <p className="mt-3 text-xs text-text-muted">
-          本ページにはPR（広告）を含む場合があります。掲載情報は{UPDATED_LABEL}時点のものです。
+          本ページにはPR（広告）を含む場合があります。掲載情報は{CHECKED_LABEL}時点のものです。
         </p>
       </div>
     </article>
